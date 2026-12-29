@@ -803,6 +803,38 @@
   .section-btn small{ font-size:.64rem; }
   .level .meta{ font-size:.68rem; gap:.3rem; }
   .flames{ gap:1px; }
+
+  /* ===== v13: temporizador en carta + nocturno violeta/magenta ===== */
+  :root{ --heat:#8b3dff; --heat2:#ff2e88; --bg:#08060f; }
+  body[data-level="0"]{ background:
+      radial-gradient(740px 540px at 85% -10%,rgba(139,61,255,.46),transparent 62%),
+      radial-gradient(640px 560px at -15% 80%,rgba(255,46,136,.28),transparent 60%),
+      radial-gradient(520px 420px at 55% 115%,rgba(255,49,49,.20),transparent 62%),#08060f; }
+  body[data-level="0"] .card{ border-color:rgba(168,85,247,.65);
+    box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 84px rgba(139,61,255,.45),inset 0 1px 0 rgba(255,255,255,.22); }
+  .level[data-level="0"]{ --lc:#c084fc; border-color:rgba(168,85,247,.45);
+    background:linear-gradient(140deg,rgba(139,61,255,.16),rgba(255,46,136,.08) 60%,rgba(0,0,0,.4)); }
+  .level[data-level="0"] .name{ color:#d8b4fe; }
+  .level[data-level="0"].active{ border-color:#a855f7;
+    background:linear-gradient(140deg,rgba(139,61,255,.58),rgba(255,46,136,.36) 60%,rgba(0,0,0,.3));
+    box-shadow:0 16px 44px rgba(139,61,255,.5), inset 0 1px 0 rgba(255,255,255,.3); }
+  .level[data-level="0"].active .name{ color:#fff; text-shadow:0 0 20px rgba(192,132,252,.95); }
+  .level[data-level="0"] .flames svg:nth-child(-n+4){ color:#c084fc; filter:drop-shadow(0 0 5px rgba(192,132,252,.85)); }
+  /* cuenta atrás visible en la carta */
+  .timer{ font-size:3.4rem; letter-spacing:.02em; }
+  .timer .t-unit{ font-size:1.5rem; color:var(--muted); margin-left:.15rem; }
+  .timer.done{ color:var(--red); text-shadow:0 0 34px rgba(255,49,49,.8); }
+  body[data-mode="cancion"] .vignette{ opacity:.3; }
+  body[data-mode="minijuegos"] .vignette{ opacity:.26; }
+  /* v14 canciones: carta un poco más compacta para que el botón
+     de pista/temporizador no quede bajo la barra fija en móvil */
+  body[data-mode="cancion"] .turn{ margin-top:.55rem; }
+  body[data-mode="cancion"] .turn .who{ font-size:clamp(2rem,8vw,3rem); }
+  body[data-mode="cancion"] .turn .who.long{ font-size:clamp(1.75rem,7vw,2.5rem); }
+  body[data-mode="cancion"] .cat{ margin-top:.65rem; }
+  body[data-mode="cancion"] .question{ margin-top:.65rem; font-size:clamp(1.5rem,6.2vw,2.25rem); }
+  body[data-mode="cancion"] .timer{ font-size:2.6rem; margin-top:.5rem; }
+  body[data-mode="cancion"] .instruction{ padding-top:.65rem; font-size:.94rem; }
 </style>
 </head>
 <body class="locked">
@@ -868,7 +900,6 @@
     <p class="get-note">Un solo archivo, sin enlace ni internet: se abre en cualquier móvil y se pasa por WhatsApp como documento.</p>
 
     <div class="home-foot">
-      <button class="sound-toggle" id="soundBtn" type="button">Sonido: sí</button>
       <button class="sound-toggle" id="waterBtn" type="button">Tragos: alcohol</button>
       <button class="sound-toggle" id="wakeBtn" type="button">Pantalla: encendida</button>
       <button class="reset" id="resetBtn" type="button">Reiniciar</button>
@@ -880,14 +911,8 @@
     <div class="game-top">
       <button class="back-btn" id="backBtn" type="button" aria-label="Volver">←</button>
       <div class="game-title" id="gameTitle">Sin <span>filtros</span></div>
-      <button class="sound-toggle game-sound" id="soundBtn2" type="button">Sonido: sí</button>
     </div>
     <div class="score-strip" id="scoreStrip"></div>
-
-    <div class="sections hidden" id="sectionsBox">
-      <p class="section-label"><span>Apartado</span><span style="letter-spacing:.05em;text-transform:none;font-weight:600;font-size:.8rem">Solo vosotros dos</span></p>
-      <div class="section-grid" id="sectionGrid"></div>
-    </div>
 
     <div class="levels hidden" id="levelsBox">
       <div class="level-grid" id="levelGrid" role="group" aria-label="Nivel: Destrucción o Basto"></div>
@@ -977,7 +1002,7 @@ var CATS = {
 
 /* ---------- SIN FILTROS: dos niveles, Destrucción y BASTO ---------- */
 var LEVELS = [
-  { name:"Destrucción", hint:"Ya a palo", heat:"#ff1a1a", heat2:"#ffb01a", cards:[
+  { name:"Destrucción", hint:"Ya a palo", heat:"#8b3dff", heat2:"#ff2e88", cards:[
     ["RETO","Susúrrale al oído a quien elija el grupo lo que le harías si estuvierais solos. O bebe un chupito fuerte.",4],
     ["RETO","Enseña una foto de tu galería que TÚ elijas y que te dé vergüenza. Si no quieres enseñar nada, bebe un chupito fuerte y tan amigos.",4],
     ["RETO","Redacta en voz alta el mensaje que le mandarías a tu ex borracho. No se envía nada: solo se lee y se juzga. O bebe un chupito fuerte.",4],
@@ -1242,7 +1267,8 @@ var EVENTS = [
   {t:"Todos beben 1 trago. Sin excepciones y sin negociar.", k:"all", n:1},
   {t:"Quien lea esta carta reparte 2 tragos como quiera. Poder absoluto.", k:"turnShare", n:2},
   {t:"El grupo elige a la víctima: bebe 2 tragos. Esto es una previa, no un spa.", k:"choose", n:2},
-  {t:"Regla de la casa: hasta el próximo evento, quien se ría primero en cada carta bebe 1 trago.", k:"rule", n:0}
+  {t:"Regla de la casa: hasta el próximo evento, quien se ría primero en cada carta bebe 1 trago.", k:"rule", n:0},
+  {t:"Los peces en el río: cantadla entre todos y cada vez que salga «beben», todo el mundo bebe 1 trago sin parar de cantar.", k:"peces", n:1}
 ];
 
 /* ============================================================
@@ -1250,7 +1276,7 @@ var EVENTS = [
    Íntimo y guarro para novios: vosotros dos y nadie más.
    ============================================================ */
 var COUPLE_LEVELS = [
-  { name:"Destrucción", hint:"Órdenes y tocar", heat:"#ff1a1a", heat2:"#ffb01a", cards:[
+  { name:"Destrucción", hint:"Órdenes y tocar", heat:"#8b3dff", heat2:"#ff2e88", cards:[
     ["RETO","Susúrrale a {a} al oído, con detalle, lo que le vas a hacer esta noche. O bebe un chupito fuerte.",4],
     ["RETO","Si {a} quiere: beso largo, de los que no se dan delante de nadie. Si alguno no quiere, bebe un chupito flojo.",3],
     ["RETO","Deja que {a} te haga una pregunta sin límites y respóndela mirándole a los ojos. O bebe un chupito flojo.",3],
@@ -1293,7 +1319,7 @@ var COUPLE_RETO = [
   ["Hazle a {a} un cumplido guarro mirándole a los ojos.",3],
   ["Imita a {a} cuando va borracho o borracha. Si {a} se reconoce, bebe {a}.",3],
   ["Confiesa tu fantasía con {a} mirándole a la cara.",4],
-  ["Si {a} acepta, masaje de un minuto donde {a} diga.",3],
+  ["Si {a} acepta, masaje de 20 segundos donde {a} diga.",3],
 ];
 /* [texto, tipo, tragos] self=tú · all=los dos · others=tu pareja · choose/share */
 var COUPLE_RULETA = [
@@ -1311,7 +1337,8 @@ var COUPLE_EVENTS = [
   "Regla: hasta el próximo evento, prohibido decir el nombre del otro. Quien lo diga, bebe 1 trago.",
   "Regla: todo se dice susurrando. Quien hable normal, bebe 1 trago.",
   "Los dos bebéis 1 trago y confesáis qué queréis esta noche.",
-  "Elegid entre los dos: beso o los dos bebéis 2 tragos."
+  "Elegid entre los dos: beso o los dos bebéis 2 tragos.",
+  "Los peces en el río: cantadla los dos y cada vez que salga «beben», los dos bebéis 1 trago sin parar de cantar."
 ];
 
 
@@ -1324,6 +1351,8 @@ var MODES = [
   { id:"pareja-minijuegos",ico:"swords", name:"Minijuegos", meta:"", coupleOnly:true, section:"minijuegos" },
   { id:"nunca",    ico:"ghost", name:"Yo nunca", meta:"A muerte, sin niveles", couple:true, big:true },
   { id:"ruleta",   ico:"wheel", name:"Ruleta", meta:"", couple:true, big:true },
+  { id:"minijuegos", ico:"swords", name:"Minijuegos", meta:"", big:true },
+  { id:"cancion",  ico:"music", name:"Adivina la canción", meta:"", couple:true, big:true },
   { id:"probable", ico:"crosshair", name:"¿Quién es más probable?", meta:"" },
   { id:"verdad",   ico:"chat", name:"Verdad o trago", meta:"" },
   { id:"reto",     ico:"target", name:"Reto o trago", meta:"" },
@@ -2032,7 +2061,7 @@ COUPLE_RETO.push(
 ["Si {a} quiere, beso largo y lento sin manos.",3],
 ["Deja que {a} te dé de beber mirándote a los ojos.",3],
 ["Describe en voz alta cómo quieres que {a} te toque.",4],
-["Si {a} acepta, masaje de un minuto donde {a} diga.",3],
+["Si {a} acepta, masaje de 20 segundos donde {a} diga.",3],
 ["Escribe un mensaje guarro para {a} y léeselo a la cara.",4],
 ["Confiesa tu fantasía con {a} mirándole a la cara.",4],
 ["Si {a} acepta, siéntate en sus piernas una ronda entera.",3]
@@ -2164,7 +2193,7 @@ COUPLE_LEVELS[0].cards.push(
 ["TOCA","Véndale los ojos a {a} o que los cierre: tócale por todo el cuerpo despacio.",3],
 ["TOCA","Masaje a {a} con crema o aceite si tenéis, donde {a} pida, una ronda.",3],
 ["TOCA","Besa a {a} por todo el cuerpo, bajando sin prisa hasta donde pida.",4],
-["TOCA","Tocaos mutuamente un minuto, mirándoos, sin hablar.",4],
+["TOCA","Tocaos mutuamente 20 segundos, mirándoos, sin hablar.",4],
 ["TOCA","Quítale a {a} toda la ropa despacio, si {a} quiere. Prenda a prenda.",4],
 ["TOCA","Toca a {a} hasta que te pida más… y para. Que te lo pida en voz alta.",3],
 ["TOCA","Un cubito de hielo o algo frío recorriendo el cuerpo de {a}, si quiere.",3],
@@ -2175,9 +2204,9 @@ COUPLE_LEVELS[0].cards.push(
 ["VERDAD","Ritmo y fuerza con {a}: di exactamente cómo lo quieres esta noche.",3],
 ["VERDAD","Tu fantasía más basta con {a}. Entera, sin recortar ni una parte.",4],
 ["CONFIESA","¿Dónde y cómo quieres acabar esta noche con {a}? Dilo mirándole.",4],
-["RETO","Delante del espejo: besaos y tocaos un minuto mirándoos.",4],
+["RETO","Delante del espejo: besaos y tocaos 20 segundos mirándoos.",4],
 ["RETO","Roleplay: desconocidos que se acaban de conocer. Ligad y acabad besándoos.",3],
-["RETO","Cinco minutos mandando tú: dale órdenes suaves a {a}. Luego cambia.",4],
+["RETO","20 segundos mandando tú: dale órdenes suaves a {a}. Luego cambia.",4],
 ["RETO","Susúrrale órdenes a {a} al oído mientras le tocas donde más le gusta.",4],
 );
 
@@ -2195,7 +2224,7 @@ COUPLE_LEVELS[1].cards.push(
 ["TOCA","Hielo recorriendo el cuerpo de {a} y luego tu boca calentando el mismo sitio.",4],
 ["TOCA","Si tenéis un juguete, úsalo con {a} donde más le guste. Si no, elige uno para comprar.",4],
 ["TOCA","Ata las manos de {a} suave con un pañuelo, si quiere, y tocaos con palabra de parar.",4],
-["TOCA","Cinco minutos mandando tú con las manos: {a} solo puede decir «más» o «para».",4],
+["TOCA","20 segundos mandando tú con las manos: {a} solo puede decir «más» o «para».",4],
 ["TOCA","Quítale a {a} la ropa con la boca o muy despacio con las manos, prenda a prenda.",4],
 ["TOCA","Acaricia el interior de los muslos de {a} sin llegar, hasta que te lo pida.",4],
 ["TOCA","Cuello de {a}: besos, mordisquitos y susurros guarros hasta dejarle sin fuerzas.",4],
@@ -2213,16 +2242,16 @@ COUPLE_LEVELS[1].cards.push(
 ["CONFIESA","Lo que nunca te atreviste a pedir a {a} en la cama. Pídelo ahora.",4],
 ["RETO","Striptease completo para {a}, despacio y mirándole. O bebe un chupito fuerte.",4],
 ["RETO","Ducha juntos ahora mismo, si los dos queréis. Si no, hora puesta y bebe un chupito fuerte.",4],
-["RETO","Delante del espejo: tocaos y besaos mirándoos, un minuto entero.",4],
+["RETO","Delante del espejo: tocaos y besaos mirándoos, 20 segundos.",4],
 ["RETO","Roleplay basto: desconocidos en un bar que acaban en casa. Actuadlo.",4],
-["RETO","Diez minutos mandando tú: órdenes suaves a {a} y palabra de parar clara.",4],
+["RETO","20 segundos mandando tú: órdenes suaves a {a} y palabra de parar clara.",4],
 ["RETO","Desnudaos mutuamente muy despacio, sin reíros y sin apartar la mirada.",4],
 ["RETO","Bailad pegados desnudos o en ropa interior una canción entera.",4],
 ["RETO","Susúrrale órdenes a {a} mientras le tocas donde más le pone.",4],
-["RETO","Orden: encima de la otra persona un minuto entero, sin manos, pegado al labio y sin apartar la mirada.",4],
+["RETO","Orden: encima de la otra persona 20 segundos, sin manos, pegado al labio y sin apartar la mirada.",4],
 ["RETO","Hazle sexo oral a {a} o pídeselo claro, si los dos queréis. O bebe un chupito fuerte.",4],
 ["RETO","Tocaos mutuamente mirándoos a los ojos hasta que uno pida pasar a la cama.",4],
-["RETO","Véndale los ojos a {a} y déjale en tus manos cinco minutos, con palabra de parar.",4],
+["RETO","Véndale los ojos a {a} y déjale en tus manos 20 segundos, con palabra de parar.",4],
 ["RETO","Mensaje guarro a {a} desde otra habitación: que venga a buscarte si quiere.",4],
 ["RETO","Acabad la partida en la cama: di en voz alta qué va a pasar primero.",4]
 );
@@ -2298,7 +2327,7 @@ GROUP_LEVEL_EXTRA.mixto[1].push(
 );
 COUPLE_LEVELS[0].cards.push(
 ["VERDAD","¿Qué orden quieres darme esta noche, encima o al oído? Dila mirándome y que conste.",3],
-["TOCA","Orden: acerca tu boca a la de {a} sin tocarla, espera diez segundos y que {a} decida si hay beso.",2],
+["TOCA","Orden: acerca tu boca a la de {a} sin tocarla, espera 10 segundos y que {a} decida si hay beso.",2],
 ["VERDAD","¿Dónde quieres que {a} te toque esta noche y cómo, despacio o sin avisar?",3],
 ["CONFIESA","Tu fantasía con {a} en un sitio de la casa donde nunca lo habéis hecho. Detalles y hora.",3],
 ["VERDAD","¿Qué te calienta más de {a} cuando estáis pegados y no podéis hacer nada?",3],
@@ -2392,7 +2421,7 @@ RETO.push(
 ["Actúa tu reacción al despertar en una cama desconocida. Sin palabras, solo gestos.",3],
 ["Redacta en voz alta tu perfil de ligar en 10 segundos, vendiéndote sin vergüenza.",3],
 ["Imita a {a} intentando ligar borracho. Si el grupo lo adivina, bebe {a}.",3],
-["Cuenta tu peor cita en 30 segundos, con final incluido. Si te pasas, bebes 2 tragos más.",3],
+["Cuenta tu peor cita en 20 segundos, con final incluido. Si te pasas, bebes 2 tragos más.",3],
 ["Di tres nombres de tus contactos con los que has tenido algo. De memoria, sin móvil.",4],
 );
 RULETA.push(
@@ -2503,7 +2532,7 @@ GROUP_LEVEL_EXTRA.chicos[1].push(
 ["CONFIESA","Tu noche más basta con una tía: sitio, cómo empezó y cómo acabó. Sin adornarlo."],
 ["SEÑALA","¿Quién crees que es el más basto en la cama de la mesa? Señalad y que confirme con un detalle o beba 3."],
 ["VERDAD","¿Qué es lo más guarro que te ha pedido una tía y dijiste que sí?"],
-["RETO","Competición: flexiones contra {a}, a ver quién hace más en 30 segundos. El perdedor bebe un chupito flojo.",3],
+["RETO","Competición: flexiones contra {a}, a ver quién hace más en 20 segundos. El perdedor bebe un chupito flojo.",3],
 ["CONFIESA","La fantasía que más te pone y nunca has pedido. Dila delante de los colegas."],
 ["NOMBRE","La tía de tu entorno con la que repetirías esta noche sin pensarlo. Nombre o bebe un chupito fuerte.",4]
 );
@@ -2516,7 +2545,7 @@ GROUP_PROBABLE_EXTRA.chicos.push(
 "¿Quién es más probable que pierda un pulso y la dignidad esta noche?"
 );
 GROUP_RETO_EXTRA.chicos.push(
-["Flexiones contra {a}: 30 segundos, el grupo cuenta. El perdedor bebe un chupito flojo.",3],
+["Flexiones contra {a}: 20 segundos, el grupo cuenta. El perdedor bebe un chupito flojo.",3],
 ["Imita a {a} intentando ligar borracho. Si lo adivinan, bebe {a}.",3]
 );
 GROUP_DUELO_EXTRA.chicos.push(
@@ -2634,7 +2663,7 @@ LEVELS[0].cards.push(
 COUPLE_LEVELS[0].cards.push(
 ["TOCA","Orden: a partir de ahora, todo lo que digas a {a} se lo dices pegado a su labio. Empieza confesando qué quieres esta noche.",3],
 ["CONFIESA","El recuerdo vuestro que más te calienta solo de pensarlo: cuéntalo despacio, mirando a {a}, sin saltarte la parte buena.",3],
-["RETO","Roleplay rápido: desconocidos en un bar que se desean. Ligad un minuto como si no os conocierais.",2],
+["RETO","Roleplay rápido: desconocidos en un bar que se desean. Ligad 20 segundos como si no os conocierais.",2],
 );
 
 /* --- Extras por grupo · Destrucción, con nombres de la mesa --- */
@@ -2791,7 +2820,7 @@ RETO.push(
 ["Di en voz alta el texto exacto que le mandarías ahora a tu casi algo. No se envía: se juzga. O bebe un chupito flojo.",3],
 ["Imita cómo suenas pidiendo perdón a las 5 de la mañana. Actuación completa o bebe un chupito flojo.",3],
 ["Brinda por tu peor ex contando en una frase por qué fue el peor. Sin reírte o bebe un chupito flojo.",3],
-["Cuenta tu noche más vergonzosa en 30 segundos, con final incluido. O bebe un chupito flojo.",3],
+["Cuenta tu noche más vergonzosa en 20 segundos, con final incluido. O bebe un chupito flojo.",3],
 ["Deja que el grupo elija una canción y baila en el centro como última canción de discoteca. O bebe un chupito flojo.",3]
 );
 DUELO.push(
@@ -2966,7 +2995,7 @@ COUPLE_LEVELS[0].cards.push(
 ["MINIJUEGO","Duelo de miradas pegados, sin besaros y sin reíros. El primero que se ría o bese, bebe 2 tragos.",2],
 ["MINIJUEGO","Memoria: di 4 sitios donde os habéis liado o queréis liaros. {a} los repite en orden. Si falla uno, bebe 2 tragos.",2],
 ["MINIJUEGO","Guerra de pulgares, manos agarradas. Quien pierda, bebe 2 tragos.",2],
-["MINIJUEGO","Aguanta sin tocar: 30 segundos mirándoos pegados sin tocaros. El primero que toque, bebe 2 tragos.",2],
+["MINIJUEGO","Aguanta sin tocar: 20 segundos mirándoos pegados sin tocaros. El primero que toque, bebe 2 tragos.",2],
 ["MINIJUEGO","Duelo de brindis guarros, uno cada uno mirándoos. El que se ría primero, bebe 2 tragos.",2],
 ["MINIJUEGO","Carrera de vasos sin manos: agua o refresco, solo con la boca. Quien acabe último, bebe 2 tragos.",2],
 ["CONFIESA","Di qué es lo que más te pone de {a} cuando estáis a solas y quieres que haga más a menudo."],
@@ -3030,12 +3059,12 @@ COUPLE_RETO.push(
 ["Duelo de miradas pegados sin besaros. El primero que se ría, bebe un chupito flojo.",3],
 ["Susúrrale a {a} lo que le vas a hacer esta noche mientras le acaricias la espalda, si {a} quiere. O bebe un chupito flojo.",3],
 ["Besa a {a} en tres sitios que no sean la boca, si {a} quiere. O bebe un chupito flojo.",3],
-["Masaje de 60 segundos a {a} donde {a} elija, si {a} quiere. O bebe un chupito flojo.",3],
+["Masaje de 20 segundos a {a} donde {a} elija, si {a} quiere. O bebe un chupito flojo.",3],
 ["Di tres órdenes para esta noche, en orden y sin reírte. O bebe un chupito flojo.",3],
 ["Actúa cómo le pedirías a {a} algo basto si no hubiera vergüenza. O bebe un chupito flojo.",3],
 ["Bailad pegados una canción entera sin hablar, si los dos queréis. O bebe un chupito flojo.",3],
 ["Tócate el sitio donde quieres que {a} te bese esta noche. O bebe un chupito flojo.",3],
-["Deja que {a} elija: beso largo, masaje de un minuto o susurrarte un deseo. Si no quieres ninguna, bebe un chupito flojo.",3]
+["Deja que {a} elija: beso largo, masaje de 20 segundos o susurrarte un deseo. Si no quieres ninguna, bebe un chupito flojo.",3]
 );
 COUPLE_RULETA.push(
 ["Los dos bebéis 1 trago y os decís un deseo al oído.","all",1],
@@ -3176,7 +3205,7 @@ RETO.push(
 ["Brinda por tu peor mañana de resaca contándola en una frase. O bebe un chupito flojo.",3],
 ["Actúa tu peor rechazo en una discoteca, las dos voces. O bebe un chupito flojo.",3],
 ["Imita cómo pides repetir a la mañana siguiente desayunando. O bebe un chupito flojo.",3],
-["Cuenta tu ligue más raro en 30 segundos. O bebe un chupito flojo.",3],
+["Cuenta tu ligue más raro en 20 segundos. O bebe un chupito flojo.",3],
 ["Haz tu entrada de festival como si acabaras de llegar y ya la hubieras liado. O bebe un chupito flojo.",3],
 ["Di tres nombres de tu agenda con los que has tenido algo, de memoria. O bebe un chupito flojo.",3],
 ["Imita cómo finges que no conoces a alguien con quien te liaste. O bebe un chupito flojo.",3],
@@ -3190,7 +3219,7 @@ RETO.push(
 ["Imita tu cara cuando te dejan en visto después de una noche. O bebe un chupito flojo.",3],
 ["Di en voz alta lo que le dirías a tu crush si entrara ahora. O bebe un chupito flojo.",3],
 ["Baila en el centro como última canción de feria. O bebe un chupito flojo.",3],
-["Cuenta tu mayor vergüenza en vacaciones en 30 segundos. O bebe un chupito flojo.",3],
+["Cuenta tu mayor vergüenza en vacaciones en 20 segundos. O bebe un chupito flojo.",3],
 ["Imita a alguien de la mesa cuando le gusta una persona. Si lo adivinan, bebe esa persona.",3],
 ["Brinda por tu ligue de verano diciendo su nombre. O bebe un chupito flojo.",3],
 ["Actúa cómo negocias quedarte a dormir en casa de alguien. O bebe un chupito flojo.",3],
@@ -3467,7 +3496,7 @@ COUPLE_LEVELS[1].cards.push(
 ["RETO","Escribe a {a} un mensaje guarro desde la otra habitación y espera su respuesta. O bebe un chupito flojo.",3],
 ["CONFIESA","Tu fantasía con {a} que te calienta solo de pensarla. Cuéntala entera."],
 ["VERDAD","¿Cómo quieres que te lo haga esta noche: con la boca, con las manos o encima?"],
-["TOCA","Deja que {a} te toque donde quiera, por encima de la ropa, 30 segundos sin moverte. O bebe un chupito flojo.",3],
+["TOCA","Deja que {a} te toque donde quiera, por encima de la ropa, 20 segundos sin moverte. O bebe un chupito flojo.",3],
 ["CONFIESA","Di qué orden quieres dar a {a} esta noche y cómo quieres que la cumpla."],
 ["VERDAD","¿Qué es lo más cerdo que quieres probar con {a} esta semana? Pon día."]
 );
@@ -3505,6 +3534,163 @@ VERDAD.push(
 );
 DILEMA.push(["Que tu ex te escriba queriendo volver esta noche","Que tu crush te escriba por fin esta noche"]);
 
+
+/* ============================================================
+   v14 — ADIVINA LA CANCIÓN + SIGUE LA LETRA.
+   Leyendo la letra sin ritmo no se reconoce nada: quien lleva
+   la carta la CANTA o la tararea con su ritmo («si lo lees
+   plano, no vale»). Por eso los textos son arranques o ganchos
+   que se reconocen cantados, cortos. Sin audio ni enlaces:
+   el canto lo pone la mesa.
+   CANCIONES: [gancho cantado, título, artista] · 15 s, con
+   pista por capas (inicial del artista → respuesta).
+   SIGUE: [cantar y parar antes del gancho, cómo sigue,
+   título, artista] · 10 s, con capas (qué canción es →
+   cómo sigue).
+   Libre, Cuéntame y Un beso y una flor se quedan por el
+   gancho: esta generación se las sabe cantadas. Fuera la
+   cola de verbena de padres; dentro Gasolina, Travesuras,
+   Columbia, Polaris, Madrid City, Un año más y villancicos.
+   ============================================================ */
+var CANCIONES = [
+["Sí, sabes que ya llevo…","Despacito","Luis Fonsi y Daddy Yankee"],
+["Voy caminando por la vida…","Caminando por la vida","Melendi"],
+["Dejaré mi tierra por ti…","Un beso y una flor","Nino Bravo"],
+["Era una mañana triste…","Por la raja de tu falda","Estopa"],
+["Cuánto más vueltas le doy…","Jardín con enanitos","Melendi"],
+["Ella es callaíta…","Callaita","Bad Bunny"],
+["Baby, ¿qué más? Hace rato…","Provenza","Karol G"],
+["La que te dijo que un vacío…","TQG","Karol G y Shakira"],
+["No fue culpa tuya ni tampoco mía…","Monotonía","Shakira y Ozuna"],
+["Perdón, ya cogí otro avión…","BZRP Music Sessions #53","Shakira"],
+["Baby, ya yo me enteré…","Dákiti","Bad Bunny y Jhay Cortez"],
+["Tití me preguntó si tengo muchas…","Tití me preguntó","Bad Bunny"],
+["Hace tiempo que no agarro a nadie…","Ojitos lindos","Bad Bunny"],
+["Yo no sé si es el alcohol…","Yonaguni","Bad Bunny"],
+["Tú no eres una santa…","La santa","Bad Bunny y Daddy Yankee"],
+["Baby, no me llames…","Despechá","Rosalía"],
+["Dios nos libre del dinero…","Con altura","Rosalía y J Balvin"],
+["El viento soba tu cabello…","Todo de ti","Rauw Alejandro"],
+["Te vi con él, te noté rara…","La bachata","Manuel Turizo"],
+["Quédate, que la noche sin ti…","BZRP Music Sessions #52","Quevedo"],
+["Hoy se bebe, hoy se gasta…","Pepas","Farruko"],
+["¿Cómo te llamas, baby?…","Con calma","Daddy Yankee"],
+["Yo te miro y se me corta…","Bailando","Enrique Iglesias"],
+["Dime si es verdad…","El perdón","Nicky Jam y Enrique Iglesias"],
+["La noche está para un reguetón…","Hasta el amanecer","Nicky Jam"],
+["Si necesita reguetón, dale…","Ginza","J Balvin"],
+["Si el ritmo te lleva a mover…","Mi gente","J Balvin"],
+["Estoy enamorado de los cuatro…","Felices los 4","Maluma"],
+["Deja de mentirte…","Hawái","Maluma"],
+["A mí me gustan mayores…","Mayores","Becky G"],
+["Si tú me llama', nos vamo'…","Sin pijama","Becky G y Natti Natasha"],
+["Tengo la camisa negra…","La camisa negra","Juanes"],
+["A Dios le pido que si me muero…","A Dios le pido","Juanes"],
+["Voy a reír, voy a bailar…","Vivir mi vida","Marc Anthony"],
+["La mano arriba, cintura sola…","Danza Kuduro","Don Omar"],
+["Llegó el momento, caen las murallas…","Waka Waka","Shakira"],
+["Ay, amor, me duele tanto…","La tortura","Shakira"],
+["Tiritas pa' este corazón partío…","Corazón partío","Alejandro Sanz"],
+["Me gustan los aviones, me gustas tú…","Me gustas tú","Manu Chao"],
+["En la vida conocí mujer igual…","La flaca","Jarabe de Palo"],
+["Depende, de qué depende…","Depende","Jarabe de Palo"],
+["Aquí me tiene bien clavado…","Clavado en un bar","Maná"],
+["Pensé que era un buen momento…","20 de enero","La Oreja de Van Gogh"],
+["Te voy a escribir la canción…","La playa","La Oreja de Van Gogh"],
+["Entre las dudas y el azar…","Princesas","Pereza"],
+["Cuerpo a cuerpo, cara a cara…","Vino tinto","Estopa"],
+["Fui a la orilla del río…","Tu calorro","Estopa"],
+["La gente me señala…","A quién le importa","Alaska y Dinarama"],
+["Marta me llamó a las seis…","Marta, Sebas, Guille y los demás","Amaral"],
+["Estoy cansado de salir de noche…","Besos","El Canto del Loco"],
+["Te puedes vender…","Entre dos tierras","Héroes del Silencio"],
+["Sobreviviré, buscaré un hogar…","Sobreviviré","Mónica Naranjo"],
+/* los de siempre, por el gancho cantado */
+["Cuéntame cómo te ha ido…","Cuéntame","Fórmula V"],
+["Libre, como el sol cuando amanece…","Libre","Nino Bravo"],
+["A ella le gusta la gasolina…","Gasolina","Daddy Yankee"],
+["Ella me levantó, ella me levantó…","Ella me levantó","Daddy Yankee"],
+["Ay, vamos, ay, vamos, a pegarnos un poquito más…","Ay vamos","J Balvin"],
+["Dime si con él te pasa lo que te pasa conmigo…","Travesuras","Nicky Jam"],
+["Y nos fuimos en una, empezamo' a la una…","Columbia","Quevedo"],
+["Estoy en mi peak, ando en un Polaris…","Polaris","Saiko"],
+["Quiero que sepas que no te he olvida'o…","Madrid City","Ana Mena"],
+["Ave María, ¿cuándo serás mía?…","Ave María","David Bisbal"],
+["No sé si quedan amigos ni si existe el amor…","Peter Pan","El Canto del Loco"],
+["En un día de estos en que suelo pensar…","Rosas","La Oreja de Van Gogh"],
+["Soldadito marinero, conociste a una sirena…","Soldadito marinero","Fito & Fitipaldis"],
+["Aserejé, ja, de je, de jebe…","Aserejé","Las Ketchup"],
+["Yo quiero bailar toda la noche…","Yo quiero bailar","Sonia y Selena"],
+["En la Puerta del Sol, como el año que fue…","Un año más","Mecano"],
+/* villancicos: se cantan entre todos, el ritmo lo sabe todo el mundo */
+["Ande, ande, ande, la Marimorena…","La Marimorena","Villancico popular"],
+["Campana sobre campana, y sobre campana una…","Campana sobre campana","Villancico popular"],
+["Alegría, alegría, alegría, que ha nacido Dios…","Alegría que ha nacido Dios","Villancico popular"]
+];
+
+/* SIGUE LA LETRA: cantar con ritmo y parar antes del gancho.
+   La mesa tiene 10 segundos para cantar cómo sigue. */
+var SIGUE = [
+["Libre, como el sol cuando amanece, yo soy…","libre como el mar","Libre","Nino Bravo"],
+["Cuéntame cómo te ha ido, si has conocido…","la felicidad","Cuéntame","Fórmula V"],
+["Dejaré mi tierra por ti, dejaré mis campos y me iré…","lejos de aquí","Un beso y una flor","Nino Bravo"],
+["Pasito a pasito, suave, suavecito…","nos vamos pegando poquito a poquito","Despacito","Luis Fonsi y Daddy Yankee"],
+["A ella le gusta la gasolina…","dame más gasolina","Gasolina","Daddy Yankee"],
+["Ay, vamos, ay, vamos…","a pegarnos un poquito más","Ay vamos","J Balvin"],
+["Dime si con él te pasa…","lo que te pasa conmigo","Travesuras","Nicky Jam"],
+["Y nos fuimos en una, empezamo' a la una…","y con la nota rápida…","Columbia","Quevedo"],
+["Quiero que sepas que no te he olvida'o…","que me he compra'o un vestido","Madrid City","Ana Mena"],
+["Por eso esperaba con la carita empapada…","a que llegaras con rosas","Rosas","La Oreja de Van Gogh"],
+["Soldadito marinero, conociste a una sirena…","de esas que dicen te quiero si ven la cartera llena","Soldadito marinero","Fito & Fitipaldis"],
+["Aserejé, ja, de je, de jebe…","tu de jebere seibiunouva","Aserejé","Las Ketchup"],
+["Yo quiero bailar toda la noche…","baila, baila, bailando va","Yo quiero bailar","Sonia y Selena"],
+["En la Puerta del Sol, como el año que fue…","otra vez el champán y las uvas","Un año más","Mecano"],
+["Voy caminando por la vida, sin pausa pero sin prisa…","procurando no hacer ruido, vestido con una sonrisa","Caminando por la vida","Melendi"],
+["Ella es callaíta, pero pa'l sexo es atrevida…","yo sé, marihuana y bebida","Callaita","Bad Bunny"],
+["Baby, ¿qué más? Hace rato que no sé nada de ti…","estaba con alguien, pero ya estoy free","Provenza","Karol G"],
+["La que te dijo que un vacío se llena con otra persona…","te miente","TQG","Karol G y Shakira"],
+["Perdón, ya cogí otro avión, aquí no vuelvo, no te quiero ver…","llora, pero no me llames","BZRP Music Sessions #53","Shakira"],
+["Baby, no me llames, que yo estoy ocupá'…","olvidando tus males","Despechá","Rosalía"],
+["Dios nos libre del dinero…","volverme viral","Con altura","Rosalía y J Balvin"],
+["Hoy se bebe, hoy se gasta…","hoy se fuma como un rasta","Pepas","Farruko"],
+["A mí me gustan mayores…","de esos que llaman señores","Mayores","Becky G"],
+["Tengo la camisa negra porque negra tengo el alma…","yo por ti perdí la calma","La camisa negra","Juanes"],
+["Voy a reír, voy a bailar, vivir mi vida…","la la la la","Vivir mi vida","Marc Anthony"],
+["La mano arriba, cintura sola…","da media vuelta, danza kuduro","Danza Kuduro","Don Omar"],
+["Me gustan los aviones, me gustas tú…","me gusta viajar, me gustas tú","Me gustas tú","Manu Chao"],
+["Pensé que era un buen momento, por fin se hacía realidad…","todo lo que un día soñé","20 de enero","La Oreja de Van Gogh"],
+["Entre las dudas y el azar…","se cuela un rayo de sol","Princesas","Pereza"],
+["La gente me señala, me apunta con el dedo…","susurra a mis espaldas y a mí me importa un bledo","A quién le importa","Alaska y Dinarama"],
+["Sobreviviré, buscaré un hogar…","entre los escombros de mi soledad","Sobreviviré","Mónica Naranjo"],
+["Ande, ande, ande, la Marimorena, ande, ande, ande…","que es la Nochebuena","La Marimorena","Villancico popular"],
+["Campana sobre campana, y sobre campana una…","asómate a la ventana, verás al Niño en la cuna","Campana sobre campana","Villancico popular"],
+["Alegría, alegría, alegría…","que ha nacido Dios","Alegría que ha nacido Dios","Villancico popular"]
+];
+
+/* --- v13: más minijuegos en persona, para todos los grupos --- */
+LEVELS[0].cards.push(
+["MINIJUEGO","Sin decir sí ni no: {a} te hace preguntas durante 15 segundos. Si dices sí o no, bebes 2 tragos.",2],
+["MINIJUEGO","Categoría relámpago: {a} dice una categoría. Di 5 cosas de esa categoría en 10 segundos. Si te quedas en blanco, bebes 2 tragos.",2],
+["MINIJUEGO","Imita a {a} durante 10 segundos sin decir su nombre. Si la mesa adivina quién es, bebe {a}. Si no, bebes tú 2 tragos.",2],
+["MINIJUEGO","Duelo de trabalenguas contra {a}: «tres tristes tigres» tres veces seguidas, rápido. Quien se trabe primero, bebe 2 tragos.",2],
+["MINIJUEGO","Carrera de soplar: una servilleta en el centro de la mesa, tú contra {a}, solo soplando. Quien la eche por el lado del otro, gana. El perdedor bebe 2 tragos.",2],
+["MINIJUEGO","Guerra de pulgares contra {a}, manos agarradas. Quien pierda, bebe 2 tragos.",2]
+);
+LEVELS[1].cards.push(
+["MINIJUEGO","Duelo de baile contra {a}: 15 segundos cada uno, sin vergüenza. La mesa vota. El perdedor bebe un chupito flojo.",3],
+["MINIJUEGO","Sentadilla contra la pared contra {a}: 15 segundos sin bajar ni subir. El primero que se rinda, bebe un chupito flojo.",3],
+["MINIJUEGO","Sin reírte ni hablar: {a} tiene 15 segundos para hacerte reír solo con caras. Si te ríes, bebes un chupito flojo. Si aguantas, bebe {a}.",3],
+["MINIJUEGO","Trío a muerte: tú, {a} y {b}, piedra, papel o tijera hasta que quede uno. Los dos que caigan, beben un chupito flojo.",3]
+);
+COUPLE_LEVELS[0].cards.push(
+["MINIJUEGO","Sin decir sí ni no durante 15 segundos: {a} pregunta lo que quiera. Si dices sí o no, bebes 2 tragos.",2],
+["MINIJUEGO","Imita a {a} durante 10 segundos, tal cual es en casa. Si {a} se reconoce y se ríe, bebe {a}. Si no, bebes tú 2 tragos.",2]
+);
+COUPLE_LEVELS[1].cards.push(
+["MINIJUEGO","Duelo de baile pegados: 15 segundos cada uno, mirándoos. El que se ría primero, bebe un chupito flojo.",3],
+["MINIJUEGO","Aguanta sin besar: 15 segundos pegados, labio contra labio sin tocar. El primero que bese, bebe un chupito flojo.",3]
+);
+
 /* Sin duplicadas: se limpia cada mazo y los extras de grupo contra su base. */
 (function(){
   function dedupe(arr, key, against){
@@ -3537,7 +3723,7 @@ DILEMA.push(["Que tu ex te escriba queriendo volver esta noche","Que tu crush te
 
 /* --- Adaptación por grupo: en solo chicos / solo chicas no se asume
        que nadie se líe dentro del grupo ni la orientación de nadie. --- */
-var INTRA_RE = /liar[ií]as con alguien de (esta|la) mesa|con qui[eé]n de esta mesa|alguien de esta mesa|alguien de aqu[ií]|de la mesa de m[aá]s a menos follable|ordena a (los de )?la mesa|besar a \{a\}|besando a \{a\}|liarte con \{a\}|liar[ií]as con \{a\}|sus[uú]rrale al o[ií]do a \{a\}|sus[uú]rrale a \{a\}|piernas de \{a\}|en sus piernas|bail\w* pegad\w* (a|con) \{a\}|cumplido guarro a \{a\}|tres cosas que te gustan de su cuerpo|si \{a\} y t[uú] estuvierais solos|si \{a\} te escribiera|desaparecer un rato|te pone m[aá]s de esta mesa|con qui[eé]n de aqu[ií] te liar[ií]as|acabar[ií]a en la cama de qui[eé]n|sea tu pareja un mes|te desee en secreto|deseado a alguien de (esta mesa|aqu[ií])|mirado el culo|pensado en alguien de (esta mesa|aqu[ií])|pensado en \{a\} de forma guarra|querido liarme con \{a\}|mirado a \{a\} pensando|algo guarro con alguien de aqu[ií]|tensi[oó]n si os quedarais solos|besar a una persona de la mesa|cosquillas|abrazo de 30 segundos/i;
+var INTRA_RE = /liar[ií]as con alguien de (esta|la) mesa|con qui[eé]n de esta mesa|alguien de esta mesa|alguien de aqu[ií]|de la mesa de m[aá]s a menos follable|ordena a (los de )?la mesa|besar a \{a\}|besando a \{a\}|liarte con \{a\}|liar[ií]as con \{a\}|sus[uú]rrale al o[ií]do a \{a\}|sus[uú]rrale a \{a\}|piernas de \{a\}|en sus piernas|bail\w* pegad\w* (a|con) \{a\}|cumplido guarro a \{a\}|tres cosas que te gustan de su cuerpo|si \{a\} y t[uú] estuvierais solos|si \{a\} te escribiera|desaparecer un rato|te pone m[aá]s de esta mesa|con qui[eé]n de aqu[ií] te liar[ií]as|acabar[ií]a en la cama de qui[eé]n|sea tu pareja un mes|te desee en secreto|deseado a alguien de (esta mesa|aqu[ií])|mirado el culo|pensado en alguien de (esta mesa|aqu[ií])|pensado en \{a\} de forma guarra|querido liarme con \{a\}|mirado a \{a\} pensando|algo guarro con alguien de aqu[ií]|tensi[oó]n si os quedarais solos|besar a una persona de la mesa|cosquillas|abrazo de 20 segundos/i;
 /* Solo chicos / solo chicas: nada de mal rollo entre presentes.
    Señalarse en plan gracioso y picante sobre gente de fuera;
    fuera cuernos, ex de amigos, secretos que rayen y líos del grupo. */
@@ -3597,7 +3783,7 @@ var groupType = "mixto"; /* mixto | chicos | chicas | pareja */
 var players = groupPlayers;
 function isCouple(){ return coupleMode; }
 function activeLevels(){ return coupleMode ? COUPLE_LEVELS : LEVELS; }
-var turn = 0, mode = "filtros", level = 0, drawn = 0, busy = false, soundOn = true;
+var turn = 0, mode = "filtros", level = 0, drawn = 0, busy = false;
 var coupleSection = "todo"; /* todo | tocar | preguntas | retos | minijuegos */
 var COUPLE_SECTIONS = [
   {id:"todo",      ico:"flame", name:"Todo junto", desc:"Mezcla de todo, con órdenes"},
@@ -3627,6 +3813,7 @@ var ruletaTimer = null, upTimer = null;
 function stopRuleta(){ if(ruletaTimer){ clearInterval(ruletaTimer); ruletaTimer=null; } if(cardEl) cardEl.classList.remove("spinning"); busy=false; }
 var current = null; /* carta actual */
 var decks = {}, lastIdx = {};
+var cancionDraws = 0; /* cartas del modo canción: Los peces entra cada 8 */
 
 function shuffled(n){ var a=[],i,j,t; for(i=0;i<n;i++)a.push(i); for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;} return a; }
 function deckFor(key, size){
@@ -3655,10 +3842,10 @@ function fill(text, aIdx, bIdx){
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 
-/* ================= SONIDO + VIBRACIÓN ================= */
+/* ================= PITIDO DEL TEMPORIZADOR + VIBRACIÓN =================
+   Sin sonidos de interfaz: solo suena el pitido al acabar el tiempo. */
 var audioCtx = null;
 function tone(freq, dur, type, slideTo, delay, vol){
-  if(!soundOn) return;
   try{
     if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==="suspended") audioCtx.resume();
@@ -3672,13 +3859,14 @@ function tone(freq, dur, type, slideTo, delay, vol){
     o.start(t0); o.stop(t0+dur+0.02);
   }catch(e){}
 }
-function sfxDraw(){ var b=300+((mode==="filtros"||mode==="pareja")?level*170:0);
-  tone(b,.18,"triangle",b*2.2,0,.10); tone(b*2,.14,"sine",b*3,.06,.07); }
-function sfxBasto(){ tone(115,.55,"sawtooth",36,0,.15); tone(58,.75,"sine",30,.04,.2); tone(880,.16,"square",null,.02,.045); }
-function sfxDrink(){ tone(420,.22,"sine",140,0,.14); tone(300,.2,"sine",110,.12,.12); }
-function sfxLevel(){ tone(440,.14,"triangle",null,0,.11); tone(587,.14,"triangle",null,.1,.11); tone(880,.26,"triangle",1320,.2,.12); }
-function sfxTick(){ tone(900,.05,"square",null,0,.045); }
-function sfxWin(){ tone(523,.14,"triangle",null,0,.11); tone(659,.14,"triangle",null,.11,.11); tone(784,.3,"triangle",1046,.22,.12); }
+function sfxDraw(){} function sfxBasto(){} function sfxDrink(){}
+function sfxLevel(){} function sfxTick(){} function sfxWin(){}
+/* Pitido final: tres tonos cortos y uno largo, imposible no oírlo. */
+function beepTimer(){
+  tone(1046,.16,"square",null,0,.14);
+  tone(1046,.16,"square",null,.22,.14);
+  tone(1568,.5,"square",null,.44,.16);
+}
 function buzz(p){ if(navigator.vibrate) navigator.vibrate(p); }
 
 /* ================= DOM ================= */
@@ -3708,6 +3896,7 @@ var ICONS = {
   pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.8 3.6a2.1 2.1 0 0 1 3 3L8.5 17.9 4 19.5l1.6-4.5z"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M15.5 5.4a3.5 3.5 0 0 1 0 6.2M17.8 14.2A6.2 6.2 0 0 1 21.2 20"/></svg>',
   beer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h11V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20z"/><path d="M16.5 11h2.2a2.8 2.8 0 0 1 0 5.6h-2.2"/><path d="M5.5 8.5a2.6 2.6 0 0 1 .6-5.1 3.4 3.4 0 0 1 6-1.2 3 3 0 0 1 4.4 2.4 2.4 2.4 0 0 1 0 3.9"/></svg>',
+  music:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5V5l12-2.5V16"/><circle cx="6" cy="18.5" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
   cocktail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h17L12 13z"/><path d="M12 13v7M7.5 20.5h9"/><path d="M16.5 4.5 19 2"/></svg>'
 };
 function icon(name){ return ICONS[name] || ICONS.flame; }
@@ -3815,6 +4004,8 @@ function renderModes(){
     if(m.id==="dilema") meta = (adaptPool(DILEMA,function(d){return d.join(" ");}).length+GROUP_DILEMA_EXTRA[groupType].length)+" dilemas";
     if(m.id==="paranoia") meta = (adaptPool(PARANOIA).length+GROUP_PARANOIA_EXTRA[groupType].length)+" preguntas";
     if(m.id==="patata") meta = (PATATA.length+GROUP_PATATA_EXTRA[groupType].length)+" categorías · 10 s";
+    if(m.id==="minijuegos") meta = minijuegosPool().length+" minijuegos en persona";
+    if(m.id==="cancion") meta = (CANCIONES.length+SIGUE.length)+" cartas cantando · 10-15 s";
     var b=document.createElement("button");
     b.type="button"; b.className="mode"+(m.featured?" featured":m.big?" big":"");
     b.innerHTML = '<span class="m-ico" aria-hidden="true">'+icon(m.ico)+'</span>' +
@@ -3823,26 +4014,6 @@ function renderModes(){
     grid.appendChild(b);
   });
   $("modeCount").textContent = list.length+" modos";
-}
-function renderSections(){
-  var grid=$("sectionGrid"); if(!grid) return;
-  grid.innerHTML="";
-  COUPLE_SECTIONS.forEach(function(s){
-    var b=document.createElement("button");
-    b.type="button";
-    b.className="section-btn"+(s.id==="todo"?" wide":"")+(s.id===coupleSection?" active":"");
-    b.setAttribute("aria-pressed", s.id===coupleSection?"true":"false");
-    b.innerHTML = '<span class="s-ico" aria-hidden="true">'+icon(s.ico)+'</span>'+esc(s.name)+
-      '<small>'+couplePool(level,s.id).length+' cartas</small>';
-    b.title = s.desc;
-    b.addEventListener("click", function(){
-      if(busy || s.id===coupleSection) return;
-      coupleSection=s.id;
-      $("gameTitle").innerHTML = esc(s.name).replace(/(\S+)$/,"<span>$1</span>");
-      renderSections(); renderLevels(); sfxLevel(); buzz(20); drawCard(false);
-    });
-    grid.appendChild(b);
-  });
 }
 function renderLevels(){
   var grid=$("levelGrid"); grid.innerHTML="";
@@ -3863,18 +4034,30 @@ function renderLevels(){
     });
     grid.appendChild(b);
   });
-  if(mode==="pareja") renderSections();
 }
 function applyHeat(){
-  var heat = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat : "#ff1a1a";
-  var heat2 = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat2 : "#ffb01a";
+  var heat = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat : "#8b3dff";
+  var heat2 = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat2 : "#ff2e88";
   if(mode==="ruleta"){ heat="#ff3131"; heat2="#ffb01a"; }
   if(mode==="duelo"){ heat="#ff2e63"; heat2="#ff7a1a"; }
+  if(mode==="cancion"){ heat="#8b3dff"; heat2="#ff2e88"; }
+  if(mode==="minijuegos"){ heat="#ff2e63"; heat2="#8b3dff"; }
   document.documentElement.style.setProperty("--heat", heat);
   document.documentElement.style.setProperty("--heat2", heat2);
   document.body.dataset.mode = mode;
   if(mode==="filtros"||mode==="pareja") document.body.dataset.level = level;
   else document.body.removeAttribute("data-level");
+}
+function minijuegosPool(){
+  var pool = [], seen = {};
+  function add(cards){
+    cards.forEach(function(c){
+      if(c[0]==="MINIJUEGO" && !seen[c[1]]){ seen[c[1]]=1; pool.push(c); }
+    });
+  }
+  LEVELS.forEach(function(l){ add(adaptPool(l.cards, function(c){ return c[1]; })); });
+  GROUP_LEVEL_EXTRA[groupType].forEach(function(a){ add(a); });
+  return pool;
 }
 function modeName(id){ for(var i=0;i<MODES.length;i++) if(MODES[i].id===id) return MODES[i].name; return id; }
 
@@ -3883,21 +4066,20 @@ function startMode(id){
                     "pareja-preguntas":"preguntas","pareja-retos":"retos",
                     "pareja-minijuegos":"minijuegos"};
   if(sectionIds[id]){ coupleSection = sectionIds[id]; id = "pareja"; }
-  if(coupleMode && ["pareja","nunca","ruleta","custom"].indexOf(id)<0) id="pareja";
+  if(coupleMode && ["pareja","nunca","ruleta","cancion","custom"].indexOf(id)<0) id="pareja";
   if(!coupleMode && id==="pareja") id="filtros";
-  mode=id; drawn=0; current=null; stopPatata(); stopRuleta();
+  mode=id; drawn=0; cancionDraws=0; current=null; stopPatata(); stopCardTimer(); stopRuleta();
   if(id==="filtros"||id==="pareja") level = 0;
   homeView.classList.add("hidden"); gameView.classList.remove("hidden");
   window.scrollTo(0,0);
   $("gameTitle").innerHTML = esc(id==="pareja" ? sectionName(coupleSection) : modeName(id)).replace(/(\S+)$/,"<span>$1</span>");
   $("levelsBox").classList.toggle("hidden", id!=="filtros" && id!=="pareja");
-  $("sectionsBox").classList.toggle("hidden", id!=="pareja");
   applyHeat(); renderScoreStrip(); if(id==="filtros"||id==="pareja") renderLevels(); requestWake();
   buzz(20); sfxDraw();
   drawCard(false);
 }
 function goHome(){
-  stopPatata(); stopRuleta(); hideBasto(); busy=false;
+  stopPatata(); stopCardTimer(); stopRuleta(); hideBasto(); busy=false;
   document.body.removeAttribute("data-level");
   document.body.removeAttribute("data-mode");
   document.documentElement.style.removeProperty("--heat");
@@ -3923,11 +4105,24 @@ function setCard(o){
   questionEl.className = "question" + (o.text.length>92 ? " long" : "");
   instrEl.innerHTML = waterize(o.instruction);
   drinkPill.innerHTML = glassSVG + esc(waterize(o.pill));
+  stopCardTimer();
   timerEl.className = "timer"; timerEl.textContent = "";
+  var tSecs = o.timerSecs || parseTimerSecs(o.text);
+  if(tSecs && !o.extraLabel){
+    o.extraLabel = "Empezar · " + tSecs + " segundos";
+    o.timerArm = tSecs;
+  } else if(tSecs && o.autoTimer){
+    o.timerAuto = tSecs;
+  } else if(tSecs && !o.autoTimer && mode!=="patata"){
+    o.timerShow = tSecs;
+  }
   cardNoEl.textContent = "Carta " + (drawn<10?"0":"") + drawn;
   cardModeEl.textContent = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].name : modeName(mode);
   current = o;
   renderWhoDrinks(o);
+  if(o.timerArm){ showTimer(o.timerArm, false); armTimerButton(o.timerArm); }
+  else if(o.timerAuto){ runCardTimer(o.timerAuto, o.onTimerDone); }
+  else if(o.timerShow){ showTimer(o.timerShow, false); }
   renderControls(o);
   cardEl.classList.remove("deal","shake"); void cardEl.offsetWidth; cardEl.classList.add("deal");
 }
@@ -3951,6 +4146,65 @@ function renderControls(o){
   drawLabel.textContent = mode==="ruleta" ? "Girar" : "Otra";
 }
 
+
+/* ================= TEMPORIZADOR DE CARTA =================
+   Carta con tiempo («20 segundos pegado a…»): la cuenta atrás se ve
+   en la carta y al acabar suena el pitido y vibra el móvil.
+   Nadie cuenta segundos a ojo. */
+var cardTimer = null, cardTimerLeft = 0;
+function parseTimerSecs(text){
+  var m = String(text||"").match(/(\d+|cinco|diez|quince|veinte|treinta)\s*segundos/i);
+  if(!m) return 0;
+  var words = {cinco:5, diez:10, quince:15, veinte:20, treinta:30};
+  var n = words[m[1].toLowerCase()] || parseInt(m[1],10);
+  return Math.max(3, Math.min(30, n||0));
+}
+function stopCardTimer(){
+  if(cardTimer){ clearInterval(cardTimer); cardTimer=null; }
+}
+function showTimer(secs, done){
+  timerEl.className = "timer on" + (done ? " done" : (secs<=3 ? " danger" : ""));
+  timerEl.innerHTML = done ? "¡FIN!" : secs + '<span class="t-unit">s</span>';
+}
+function runCardTimer(secs, onDone){
+  stopCardTimer();
+  cardTimerLeft = secs;
+  showTimer(cardTimerLeft, false);
+  cardTimer = setInterval(function(){
+    cardTimerLeft--;
+    if(cardTimerLeft<=0){
+      stopCardTimer();
+      showTimer(0, true);
+      beepTimer(); buzz([140,70,140,70,260]);
+      showToast("Se acabó <span>el tiempo</span>","",1300);
+      if(onDone) onDone();
+      return;
+    }
+    showTimer(cardTimerLeft, false);
+    if(cardTimerLeft<=3) buzz(15);
+  },1000);
+}
+/* Botón grande bajo la carta: empezar / parar / otra vez. */
+function armTimerButton(secs){
+  var running = false;
+  wdExtra.textContent = "Empezar · " + secs + " segundos";
+  wdExtra.onclick = function(){
+    if(busy) return;
+    if(running){
+      running = false; stopCardTimer(); showTimer(secs, false);
+      wdExtra.textContent = "Empezar · " + secs + " segundos";
+      buzz(15); return;
+    }
+    running = true;
+    wdExtra.textContent = "Parar el temporizador";
+    buzz(20);
+    runCardTimer(secs, function(){
+      running = false;
+      wdExtra.textContent = "Otra vez · " + secs + " segundos";
+    });
+  };
+}
+
 function stopPatata(){
   if(patataTimer){ clearInterval(patataTimer); patataTimer=null; }
   if(timerEl){ timerEl.className="timer"; timerEl.textContent=""; }
@@ -3959,8 +4213,13 @@ function drawEvent(){
   drawn++;
   if(coupleMode){
     var t = fillGender(COUPLE_EVENTS[deckFor("cpeventos", COUPLE_EVENTS.length)]);
-    setCard({ eyebrow:"Evento", who:"¡Alto!", cat:"Evento", text:t,
-      instruction:"Ahora mismo, entre vosotros dos. <b>Sin negociar.</b>", pill:"Entre los dos, ahora" });
+    var isPeces = t.indexOf("Los peces en el río")===0;
+    setCard({ eyebrow:isPeces?"Villancico de beber":"Evento", who:isPeces?"Los dos a cantar":"¡Alto!",
+      cat:isPeces?"Los peces en el río":"Evento", text:t,
+      instruction:isPeces ? "Cantadla <b>los dos</b>. <b>Cada «beben», los dos bebéis "+drinkLabel(1)+"</b> sin parar de cantar."
+                          : "Ahora mismo, entre vosotros dos. <b>Sin negociar.</b>",
+      pill:isPeces ? "Cada «beben» = "+drinkLabel(1)+" para los dos" : "Entre los dos, ahora",
+      timerSecs:isPeces?30:0 });
     deckInfo.textContent = drawn+" cartas";
     doFlash(); sfxLevel(); buzz([40,40,80]);
     return;
@@ -3979,6 +4238,12 @@ function drawEvent(){
     turn=0; o.pill="Nuevo orden"; renderScoreStrip();
   }
   else if(ev.k==="choose"){ o.pill="La víctima bebe "+drinkLabel(ev.n); }
+  else if(ev.k==="peces"){
+    o.eyebrow="Villancico de beber"; o.who="Todos a cantar"; o.cat="Los peces en el río";
+    o.instruction="Cantadla <b>entre todos</b>, una vuelta al estribillo y basta. <b>Cada «beben», todo el mundo bebe "+drinkLabel(1)+"</b> sin parar de cantar.";
+    o.pill="Cada «beben» = "+drinkLabel(1)+" para todos";
+    o.timerSecs=30;
+  }
   setCard(o);
   deckInfo.textContent = drawn+" cartas";
   doFlash(); sfxLevel(); buzz([40,40,80]);
@@ -3986,7 +4251,7 @@ function drawEvent(){
 }
 function drawCard(advance){
   if(busy) return;
-  stopPatata();
+  stopPatata(); stopCardTimer();
   var every = 6;
   if(advance && drawn>0 && (drawn+1)%every===0 && ["ruleta","patata"].indexOf(mode)<0){
     if(mode!=="duelo") turn=(turn+1)%players.length;
@@ -4181,6 +4446,109 @@ function drawCard(advance){
     });
     deckInfo.textContent = "Quedan "+deckLeft(poolKey("ranking"));
   }
+  else if(mode==="minijuegos"){
+    var poolMj = minijuegosPool();
+    var mj = poolMj[deckFor(poolKey("minijuegos"), poolMj.length)];
+    var mjAmt = mj[2]||2;
+    setCard({
+      eyebrow:"Minijuego", who:player, cat:"Minijuegos",
+      text: fill(mj[1], a, b),
+      instruction:"En persona, sin móvil. <b>Quien pierda bebe "+drinkLabel(mjAmt)+".</b>",
+      pill:"Quien pierda bebe "+drinkLabel(mjAmt)
+    });
+    deckInfo.textContent = "Quedan "+deckLeft(poolKey("minijuegos"));
+  }
+  else if(mode==="cancion"){
+    /* Los peces en el río entra fijo cada pocas cartas: se canta
+       entre todos y cada «beben» bebe todo el mundo. Sin audio:
+       el ritmo de este villancico lo sabe toda la mesa. */
+    cancionDraws++;
+    if(cancionDraws%8===4){
+      setCard({
+        eyebrow:"Villancico de beber", who:"Todos a cantar", cat:"Los peces en el río",
+        text:"«Pero mira cómo beben… Beben y beben y vuelven a beber…»",
+        instruction:"Cantadla <b>entre todos</b>, con palmas si hace falta. <b>Cada vez que salga «beben», todo el mundo bebe "+drinkLabel(1)+"</b> sin parar de cantar. Una vuelta al estribillo y basta. Quien se salte un trago o se pierda, bebe "+drinkLabel(2)+" extra al acabar.",
+        pill:"Cada «beben» = "+drinkLabel(1)+" para todos",
+        timerSecs:30
+      });
+      deckInfo.textContent = "Villancico · a cantar";
+    } else {
+    var totalSongs = CANCIONES.length + SIGUE.length;
+    var songIdx = deckFor(poolKey("cancion"), totalSongs);
+    var isSigue = songIdx >= CANCIONES.length;
+    var song = isSigue ? SIGUE[songIdx - CANCIONES.length] : CANCIONES[songIdx];
+    var stage = 0;
+    if(isSigue){
+      /* Sigue la letra: cantar con ritmo, parar antes del gancho
+         y 10 segundos para que la mesa cante cómo sigue. Capas:
+         empieza el tiempo → pista (qué canción es) → cómo sigue. */
+      setCard({
+        eyebrow:"Sigue la letra", who:player, cat:"Sigue la letra · 10 s",
+        text:"«"+song[0]+"»",
+        instruction: coupleMode
+          ? "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo con el ritmo, si lo lees plano no vale</b>. Para donde pone los puntos: <b>"+esc(pname(a))+"</b> tiene 10 segundos para cantar cómo sigue. Si no lo clava, bebe "+drinkLabel(2)+"."
+          : "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo con el ritmo, si lo lees plano no vale</b>. Para donde pone los puntos: los demás tenéis 10 segundos para cantar cómo sigue. Si nadie lo clava, bebéis todos menos "+esc(player)+" "+drinkLabel(2)+".",
+        pill: coupleMode ? "Si "+pname(a)+" no sigue, bebe "+drinkLabel(2)
+                         : "Si nadie sigue, beben los demás "+drinkLabel(2),
+        timerSecs:10,
+        extraLabel:"He parado · empieza el tiempo",
+        extraFn:function(){
+          stage++;
+          if(stage===1){
+            runCardTimer(10);
+            wdExtra.textContent = "Pista: qué canción es";
+            buzz(20);
+          } else if(stage===2){
+            instrEl.innerHTML = waterize("Es <b>«"+esc(song[2])+"»</b> de <b>"+esc(song[3])+"</b>. Venga, cantad cómo sigue antes de que acabe el tiempo.");
+            wdExtra.textContent = "Ver cómo sigue";
+            buzz(15);
+          } else {
+            stopCardTimer();
+            timerEl.className="timer"; timerEl.textContent="";
+            instrEl.innerHTML = waterize("Seguía: <b>«…"+esc(song[1])+"»</b> — «"+esc(song[2])+"» de "+esc(song[3])+". "+
+              (coupleMode ? "Si "+esc(pname(a))+" no lo ha cantado, bebe "+drinkLabel(2)+"."
+                          : "Quien no lo haya cantado, bebe "+drinkLabel(2)+"."));
+            wdExtra.classList.add("hidden"); whoDrinks.classList.add("hidden");
+            buzz([30,30,60]);
+          }
+        }
+      });
+    } else {
+      /* Adivina: gancho cantado o tarareado, nunca leído plano.
+         Capas: pista (inicial del artista) → respuesta. */
+      setCard({
+        eyebrow:"Adivina la canción", who:player, cat:"Adivina · 15 segundos",
+        text:"«"+song[0]+"»",
+        instruction: coupleMode
+          ? "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo o tararéalo con el ritmo, si lo lees plano no vale</b>. <b>"+esc(pname(a))+"</b>: título o artista en 15 segundos. Si no acierta, bebe "+drinkLabel(2)+"."
+          : "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo o tararéalo con el ritmo, si lo lees plano no vale</b>. Los demás: título o artista en 15 segundos. Si nadie acierta, bebéis todos menos "+esc(player)+" "+drinkLabel(2)+".",
+        pill: coupleMode ? "Si no acierta "+pname(a)+", bebe "+drinkLabel(2)
+                         : "Si nadie acierta, beben los demás "+drinkLabel(2),
+        timerSecs:15, autoTimer:true,
+        extraLabel:"Pista",
+        extraFn:function(){
+          stage++;
+          if(stage===1){
+            instrEl.innerHTML = waterize(song[2]==="Villancico popular"
+              ? "Pista: es un <b>villancico</b> de toda la vida. Seguid cantándolo, que el tiempo corre."
+              : "Pista: el artista empieza por <b>"+esc(song[2].charAt(0))+"</b>. Seguid cantándola, que el tiempo corre.");
+            wdExtra.textContent = "Ver respuesta";
+            buzz(15);
+          } else {
+            stopCardTimer();
+            timerEl.className="timer"; timerEl.textContent="";
+            instrEl.innerHTML = waterize("Era <b>«"+esc(song[1])+"»</b> de <b>"+esc(song[2])+"</b>. "+
+              (coupleMode ? "Si "+esc(pname(a))+" no la ha dicho, bebe "+drinkLabel(2)+"."
+                          : "Quien no la haya dicho, bebe "+drinkLabel(2)+"."));
+            wdExtra.classList.add("hidden"); whoDrinks.classList.add("hidden");
+            buzz([30,30,60]);
+          }
+        }
+      });
+    }
+    deckInfo.textContent = "Quedan "+deckLeft(poolKey("cancion"));
+    }
+  }
   else if(mode==="ruleta"){
     spinRuleta();
     return;
@@ -4193,7 +4561,7 @@ function drawCard(advance){
 function startPatata(){
   stopPatata();
   patataLeft=10;
-  timerEl.className="timer on"; timerEl.textContent=patataLeft;
+  timerEl.className="timer on"; timerEl.innerHTML=patataLeft+'<span class="t-unit">s</span>';
   patataTimer=setInterval(function(){
     patataLeft--;
     if(patataLeft<=0){
@@ -4203,12 +4571,12 @@ function startPatata(){
       wdExtra.classList.add("hidden"); whoDrinks.classList.add("hidden");
       cardEl.classList.remove("shake"); void cardEl.offsetWidth; cardEl.classList.add("shake");
       turn=loser; renderScoreStrip();
-      showToast(esc(pname(loser))+" <span>bebe "+esc(waterize(drinkLabel(2)))+"</span>","Se le acabó el tiempo.",1200); sfxDrink();
+      showToast(esc(pname(loser))+" <span>bebe "+esc(waterize(drinkLabel(2)))+"</span>","Se le acabó el tiempo.",1200); beepTimer(); buzz([140,70,260]);
       return;
     }
-    timerEl.textContent=patataLeft;
+    timerEl.innerHTML=patataLeft+'<span class="t-unit">s</span>';
     timerEl.className="timer on"+(patataLeft<=3?" danger":"");
-    sfxTick(); if(patataLeft<=3) buzz(15);
+    if(patataLeft<=3) buzz(15);
   },1000);
 }
 function nextPatata(){
@@ -4233,6 +4601,7 @@ function spinRuleta(){
   cardNoEl.textContent = "Carta " + (drawn<10?"0":"") + drawn;
   cardModeEl.textContent = "Ruleta";
   whoDrinks.classList.add("hidden");
+  stopCardTimer(); timerEl.className="timer"; timerEl.textContent="";
   btnRow.className="btn-row hidden";
   drawLabel.textContent="Girando…";
   cardEl.classList.add("spinning");
@@ -4243,7 +4612,7 @@ function spinRuleta(){
   var iv=setInterval(function(){
     whoEl.textContent = pname(Math.floor(Math.random()*players.length));
     fitWho(whoEl.textContent);
-    sfxTick(); buzz(8);
+    buzz(8);
     if(++ticks>=total){
       clearInterval(iv); ruletaTimer=null;
       cardEl.classList.remove("spinning");
@@ -4335,7 +4704,7 @@ $("shuffleBtn").addEventListener("click", function(){
 });
 
 function resetNight(){
-  stopPatata(); stopRuleta(); hideBasto(); busy=false;
+  stopPatata(); stopCardTimer(); stopRuleta(); hideBasto(); busy=false;
   if(upTimer){ clearTimeout(upTimer); upTimer=null; }
   turn=0; level=0; drawn=0; decks={}; lastIdx={}; current=null;
   applyHeat(); renderPlayers(); renderScoreStrip();
@@ -4346,17 +4715,6 @@ function resetNight(){
 }
 $("resetBtn").addEventListener("click", resetNight);
 $("resetBtn2").addEventListener("click", resetNight);
-
-function toggleSound(){
-  soundOn=!soundOn;
-  var label = "Sonido: " + (soundOn?"sí":"no");
-  $("soundBtn").textContent = label;
-  var b2=$("soundBtn2"); if(b2) b2.textContent = label;
-  if(soundOn) sfxDraw();
-  buzz(12);
-}
-$("soundBtn").addEventListener("click", toggleSound);
-$("soundBtn2").addEventListener("click", toggleSound);
 
 document.addEventListener("keydown", function(e){
   if(gameView.classList.contains("hidden") || e.repeat) return;
@@ -4404,11 +4762,9 @@ function appHTML(){
   if(q("toast")) q("toast").classList.remove("show");
   if(q("bastoWarn")){ q("bastoWarn").classList.remove("show"); q("bastoWarn").setAttribute("aria-hidden","true"); }
   if(body){ body.removeAttribute("data-level"); body.removeAttribute("data-mode"); }
-  if(q("soundBtn")) q("soundBtn").textContent = "Sonido: sí";
-  if(q("soundBtn2")) q("soundBtn2").textContent = "Sonido: sí";
   if(q("flash")) q("flash").classList.remove("go");
   /* Privacidad: nada de esta sesión viaja en el archivo compartido. */
-  ["playerList","scoreStrip","modeGrid","contextSeg","sectionGrid","levelGrid","customList"].forEach(function(id){
+  ["playerList","scoreStrip","modeGrid","contextSeg","levelGrid","customList"].forEach(function(id){
     if(q(id)) q(id).innerHTML = "";
   });
   if(q("customCount")) q("customCount").textContent = "0";
@@ -4470,7 +4826,7 @@ function setGroup(id){
   coupleMode = id==="pareja";
   if(coupleMode!==wasCouple) players = coupleMode ? couplePlayers : groupPlayers;
   turn = 0; drawn = 0; current = null; decks = {}; lastIdx = {};
-  if(coupleMode && ["pareja","nunca","ruleta","custom"].indexOf(mode)<0) mode="pareja";
+  if(coupleMode && ["pareja","nunca","ruleta","cancion","custom"].indexOf(mode)<0) mode="pareja";
   if(!coupleMode && mode==="pareja") mode="filtros";
   renderPickers(); renderPlayers(); renderModes(); renderScoreStrip();
   var g = GROUPS.filter(function(x){ return x.id===id; })[0];
