@@ -601,6 +601,208 @@
     .card.deal .turn,.card.deal .cat,.card.deal .question,.card.deal .instruction,.card.deal .drink-pill,
     .basto-warn.show .bw-big,.level.basto.active .name,body[data-level="4"] .vignette{animation:none}
   }
+
+  /* ===== v12: dos niveles, carta protagonista, home en dos toques ===== */
+  :root{ --heat:#ff1a1a; --heat2:#ffb01a; }
+  .wrap{ padding-top:.9rem; padding-bottom:1rem; }
+
+  /* --- home: portada compacta, grupo y modo primero --- */
+  .poster{ padding:1.25rem 1.15rem 1.15rem; }
+  .poster h1{ font-size:clamp(3.4rem,15vw,5.6rem); margin-top:.6rem; }
+  .poster .sub{ margin-top:.55rem; font-size:1.05rem; }
+  .poster-badges{ margin-top:.85rem; }
+  .poster-badges span{ display:inline-flex; align-items:center; gap:.38rem; }
+  .poster-badges svg{ width:14px; height:14px; color:var(--red); flex:none; }
+  .stamp{ min-width:3.1rem; height:3.1rem; font-size:1.25rem; }
+  .step-label{ margin:1.3rem 0 .6rem; font-size:1.32rem; }
+  .group-grid button{ min-height:5.8rem; }
+  .group-grid .g-ico{ margin-bottom:.4rem; color:#ffd9de; }
+  .group-grid .g-ico svg{ width:2rem; height:2rem; display:block; }
+  .player-row{ min-height:3.35rem; }
+  .player-row input{ font-size:1.12rem; padding:.45rem 0; }
+  .player-row .pencil{ display:inline-flex; color:var(--muted); }
+  .player-row .pencil svg{ width:17px; height:17px; }
+  .add-row input{ padding:.8rem 1rem; }
+  .add-row button{ padding:.8rem 1.15rem; }
+
+  /* --- modos con jerarquía: Sin filtros, Yo nunca y Ruleta grandes --- */
+  .mode{ min-height:6.3rem; justify-content:flex-end; }
+  .mode .m-ico{ width:2.8rem; height:2.8rem; border-radius:15px; color:#ffd9de; }
+  .mode .m-ico svg{ width:1.5rem; height:1.5rem; }
+  .mode .m-name{ font-size:1.08rem; }
+  .mode.big{ min-height:8.4rem; }
+  .mode.big .m-ico{ width:3.9rem; height:3.9rem; border-radius:19px; }
+  .mode.big .m-ico svg{ width:2.1rem; height:2.1rem; }
+  .mode.big .m-name{ font-size:1.62rem; }
+  .mode.featured{ min-height:8.4rem; }
+  .mode.featured .m-ico{ color:#fff; }
+  .mode.featured .m-ico svg{ width:2.5rem; height:2.5rem; }
+  @media (max-width:640px){
+    .mode{ min-height:5.9rem; }
+    .mode.big,.mode.featured{ min-height:7.9rem; }
+    .mode.big .m-name{ font-size:1.42rem; }
+    .mode .m-name{ font-size:1rem; }
+  }
+
+  /* --- descargar/compartir: pequeños, al final --- */
+  .get-row{ margin-top:1.4rem; }
+  .get-btn{ min-height:3.15rem; font-size:1.02rem; padding:.65rem .85rem; border-radius:16px;
+    display:flex; align-items:center; gap:.55rem; }
+  .get-btn svg{ width:19px; height:19px; flex:none; }
+  .get-note{ font-size:.8rem; margin-top:.45rem; }
+  details.custom-box summary{ display:flex; align-items:center; gap:.5rem; }
+  details.custom-box summary svg{ width:17px; height:17px; color:var(--red); flex:none; }
+  .bw-kicker{ display:flex; align-items:center; justify-content:center; gap:.5rem; }
+  .bw-kicker svg{ width:17px; height:17px; }
+
+  /* --- juego: pantalla completa, sin scroll borracho --- */
+  #gameView{ display:flex; flex-direction:column; gap:.65rem; min-height:calc(100dvh - 1.9rem); }
+  .game-top{ gap:.6rem; flex-wrap:nowrap; }
+  .back-btn{ padding:.45rem .85rem; min-height:2.45rem; flex:none; }
+  .game-title{ font-size:clamp(1.35rem,5.4vw,1.9rem); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .game-sound{ flex:none; padding:.4rem .7rem; min-height:2.45rem; font-size:.72rem; }
+  .score-strip{ margin-top:0; gap:.35rem; }
+  .score-chip{ min-height:2.2rem; font-size:.86rem; padding:.32rem .72rem; }
+
+  /* apartados de pareja: fila compacta */
+  .sections{ margin-top:0; }
+  .sections .section-label{ display:none; }
+  .section-grid{ grid-template-columns:repeat(4,1fr); gap:.45rem; }
+  .section-btn,.section-btn.wide{ grid-column:auto; min-height:3.7rem; padding:.55rem .4rem;
+    font-size:.98rem; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; }
+  .section-btn .s-ico{ display:inline-flex; margin:0; color:#ffd9de; }
+  .section-btn .s-ico svg{ width:1.3rem; height:1.3rem; }
+  .section-btn small{ margin-top:0; font-size:.68rem; font-weight:800; letter-spacing:.04em; }
+  .section-btn.active .s-ico{ color:#fff; }
+  @media (max-width:480px){ .section-btn,.section-btn.wide{ font-size:.88rem; min-height:3.5rem; } }
+
+  /* interruptor grande Destrucción | Basto */
+  .levels{ margin-top:0; }
+  .level-grid{ grid-template-columns:1fr 1fr; gap:.6rem; }
+  .level{ min-height:5.1rem; padding:.72rem .95rem; border-radius:19px; gap:.22rem; }
+  .level .name{ font-size:clamp(1.35rem,6vw,1.7rem); letter-spacing:.03em; }
+  .level.basto{ grid-column:auto; }
+  .level.basto .name{ font-size:clamp(1.35rem,6vw,1.7rem); letter-spacing:.09em; }
+  .level .hint2{ font-size:.74rem; font-weight:700; line-height:1.3; color:var(--muted); }
+  .level.basto .hint2{ color:#ffb3c0; }
+  .level.active .hint2{ color:#ffe9d9; }
+  .level .meta{ font-size:.74rem; }
+  .level[data-level="0"]{ --lc:#ffb01a; border-color:rgba(255,122,26,.5);
+    background:linear-gradient(140deg,rgba(255,26,26,.20),rgba(255,176,26,.10) 60%,rgba(0,0,0,.35)); }
+  .level[data-level="0"] .name{ color:#ffb01a; }
+  .level[data-level="0"].active{ border-color:#ff7a1a;
+    background:linear-gradient(140deg,rgba(255,26,26,.52),rgba(255,122,26,.34) 60%,rgba(0,0,0,.3));
+    box-shadow:0 16px 44px rgba(255,90,26,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+  .level[data-level="0"].active .name{ color:#fff; text-shadow:0 0 20px rgba(255,122,26,.9); }
+  .level[data-level="1"]{ --lc:#ff0d33; }
+  .level .flames svg{ width:14px; height:14px; color:#4a405f; filter:none; }
+  .level[data-level="0"] .flames svg:nth-child(-n+4){ color:#ffb01a; filter:drop-shadow(0 0 5px rgba(255,176,26,.8)); }
+  .level[data-level="1"] .flames svg{ color:#ff0d33; filter:drop-shadow(0 0 5px rgba(255,13,51,.8)); }
+  @media (min-width:720px){ .level-grid{ grid-template-columns:1fr 1fr; } .level .name,.level.basto .name{ font-size:1.7rem; } }
+
+  /* carta protagonista: casi toda la pantalla */
+  .stage{ flex:1; min-height:0; width:100%; max-width:780px; margin:0 auto; gap:.65rem; }
+  .card-scene{ flex:1; display:flex; min-height:0; }
+  .card{ flex:1; min-height:0; padding:1.15rem 1.2rem 1.25rem; }
+  .turn{ margin-top:.75rem; }
+  .turn .who{ font-size:clamp(2.3rem,9.5vw,3.7rem); }
+  .turn .who.long{ font-size:clamp(1.9rem,7.6vw,2.9rem); }
+  .turn .who.xlong{ font-size:clamp(1.55rem,6.2vw,2.3rem); }
+  .cat{ margin-top:.85rem; }
+  .question{ margin-top:.85rem; font-size:clamp(1.7rem,7vw,2.6rem); }
+  .question.long{ font-size:clamp(1.42rem,5.9vw,2.1rem); }
+  .instruction{ padding-top:.95rem; }
+  .timer{ font-size:3.6rem; margin-top:.7rem; }
+  .who-drinks{ order:1; padding:.65rem .8rem; }
+  .foot{ order:2; font-size:.74rem; }
+  .foot .reset{ padding:.25rem .2rem; font-size:.78rem; }
+
+  /* botones fijos abajo: Otra grande + Sube a Basto */
+  .controls{ order:3; display:flex; gap:.6rem; position:sticky; bottom:0; z-index:30;
+    padding:.6rem 0 calc(.3rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:linear-gradient(to top, rgba(7,4,9,.95) 76%, rgba(7,4,9,0)); }
+  #drawBtn{ flex:1.55; min-height:4.35rem; font-size:1.55rem; }
+  .btn-row{ flex:1; display:flex; }
+  .btn-row.hidden{ display:none; }
+  #upBtn{ flex:1; min-height:4.35rem; border-radius:18px; padding:.6rem .5rem; }
+  #upBtn .up-txt{ display:flex; flex-direction:column; align-items:center; gap:.1rem; line-height:1.12; }
+  #upBtn #upLabel{ font-family:Impact,"Arial Narrow Bold","Roboto Condensed",sans-serif;
+    font-size:1.22rem; letter-spacing:.05em; text-transform:uppercase; }
+  #upBtn small{ font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#ff9d9d; }
+  #upBtn.at-top{ border-style:dashed; background:rgba(255,13,51,.16); }
+  @media (max-width:640px){
+    .card{ min-height:0; padding:1.05rem 1.05rem 1.15rem; }
+    #drawBtn{ min-height:4.1rem; font-size:1.4rem; }
+    #upBtn{ min-height:4.1rem; }
+    #upBtn #upLabel{ font-size:1.08rem; }
+    .btn-ghost svg{ display:block; }
+  }
+
+  /* ambiente por nivel: 0 Destrucción, 1 Basto */
+  body[data-level="0"]{ background:
+      radial-gradient(740px 540px at 85% -10%,rgba(255,26,26,.42),transparent 62%),
+      radial-gradient(640px 560px at -15% 80%,rgba(255,122,26,.26),transparent 60%),
+      radial-gradient(520px 420px at 55% 115%,rgba(255,46,99,.24),transparent 62%),#090308; }
+  body[data-level="1"]{ background:
+      radial-gradient(760px 560px at 85% -10%,rgba(230,0,35,.5),transparent 62%),
+      radial-gradient(680px 600px at -15% 82%,rgba(255,13,51,.34),transparent 60%),
+      radial-gradient(520px 420px at 55% 115%,rgba(255,46,136,.3),transparent 62%),#0a0205; }
+  body[data-level="0"] .vignette{ opacity:.55; }
+  body[data-level="1"] .vignette{ opacity:.9; animation:bastoGlow 2.1s ease-in-out infinite alternate; }
+  body[data-level="0"] .card{ border-color:rgba(255,122,26,.6);
+    box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 84px rgba(255,90,26,.42),inset 0 1px 0 rgba(255,255,255,.22); }
+  body[data-level="1"] .card{ border-color:rgba(255,13,51,.75);
+    box-shadow:0 30px 76px rgba(0,0,0,.7),0 0 96px rgba(255,13,51,.52),inset 0 1px 0 rgba(255,255,255,.26); }
+  body[data-level="1"] .card::before{ content:"BASTO"; font-size:6.8rem; right:.04em; bottom:.02em;
+    transform:rotate(-8deg); -webkit-text-stroke:2px rgba(255,13,51,.22); }
+  body[data-level="1"] .question{ text-shadow:0 0 26px rgba(255,13,51,.4); }
+  @media (max-width:640px){ body[data-level="1"] .card::before{ font-size:4.6rem; } }
+  @media (prefers-reduced-motion:reduce){ body[data-level="1"] .vignette{ animation:none; } }
+
+  /* --- v12.1: ajustes de encaje tras probar en móvil --- */
+  .level-grid>*{ min-width:0; }
+  .level{ min-width:0; padding:.62rem .82rem; min-height:4.7rem; }
+  .level .name,.level.basto .name{ font-size:clamp(1.22rem,5.6vw,1.6rem); }
+  .level .hint2{ font-size:.7rem; }
+  .level .meta{ white-space:normal; flex-wrap:wrap; gap:.35rem; }
+  .score-chip{ min-height:2rem; padding:.28rem .68rem; font-size:.83rem; }
+  #drawBtn{ padding:.45rem 1rem; min-height:3.95rem; }
+  #upBtn{ min-height:3.95rem; padding:.45rem .4rem; }
+  .controls{ padding-top:.5rem; }
+  .foot .reset{ min-height:0; padding:.15rem .2rem; }
+  .mode{ padding:.85rem .8rem; gap:.4rem; min-height:5.6rem; }
+  .mode .m-ico{ width:2.45rem; height:2.45rem; border-radius:13px; }
+  .mode .m-ico svg{ width:1.32rem; height:1.32rem; }
+  .mode.big{ min-height:8.2rem; }
+  .mode.big .m-ico{ width:3.9rem; height:3.9rem; border-radius:19px; }
+  .mode.big .m-ico svg{ width:2.1rem; height:2.1rem; }
+  .group-grid button{ min-height:5.2rem; padding:.85rem; }
+  .group-grid .g-ico svg{ width:1.7rem; height:1.7rem; }
+  .group-grid button small{ font-size:.8rem; }
+  .get-row{ grid-template-columns:1fr 1fr; }
+  .get-btn{ font-size:.95rem; gap:.42rem; padding:.6rem .7rem; min-height:3rem; }
+  .player-row{ min-height:3.1rem; }
+  .step-label{ margin:1.15rem 0 .55rem; }
+  @media (max-width:480px){ .get-row{ grid-template-columns:1fr 1fr; } .get-btn{ font-size:.9rem; } }
+
+  .level{ gap:.18rem; min-height:4.35rem; }
+  .level .name,.level.basto .name{ font-size:clamp(1.1rem,5vw,1.6rem); white-space:nowrap; letter-spacing:.02em; }
+  .level .meta{ font-size:.72rem; flex-wrap:nowrap; }
+  .level .flames svg{ width:12px; height:12px; }
+
+  .level[data-level="0"]{ background:linear-gradient(140deg,rgba(255,26,26,.10),rgba(255,176,26,.05) 60%,rgba(0,0,0,.4)); border-color:rgba(255,122,26,.35); }
+  .level[data-level="0"] .name{ color:#ff9d5c; }
+  .level[data-level="0"].active{ background:linear-gradient(140deg,rgba(255,26,26,.52),rgba(255,122,26,.34) 60%,rgba(0,0,0,.3)); }
+  .level[data-level="0"].active .name{ color:#fff; }
+  .level.basto.active{ background:linear-gradient(130deg,rgba(255,13,51,.62),rgba(255,46,136,.36) 60%,rgba(0,0,0,.28)); }
+  #upBtn #upLabel{ font-size:1.05rem; line-height:1.05; }
+
+  .section-grid>*{ min-width:0; }
+  .section-btn,.section-btn.wide{ min-width:0; font-size:.84rem; min-height:3.35rem; padding:.5rem .3rem; }
+  .section-btn .s-ico svg{ width:1.15rem; height:1.15rem; }
+  .section-btn small{ font-size:.64rem; }
+  .level .meta{ font-size:.68rem; gap:.3rem; }
+  .flames{ gap:1px; }
 </style>
 </head>
 <body class="locked">
@@ -631,14 +833,8 @@
       <div class="poster-top"><span class="stamp">+18</span><span class="poster-tag">Previa · Noche · Sin vergüenza</span></div>
       <h1><span class="sin">Sin</span><span class="filtros">Filtros<em>.</em></span></h1>
       <p class="sub">Si no respondes, <b>bebes</b>.</p>
-      <div class="poster-badges"><span>🔥 Empieza fuerte</span><span>🙊 Yo nunca a muerte</span><span>🎡 Ruleta de tragos</span></div>
+      <div class="poster-badges"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Destrucción de entrada</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5v10.5l2.6-2.6 2.4 2.4 2.5-2.5 2.5 2.5 2.4-2.4 2.6 2.6V10A7.5 7.5 0 0 0 12 2.5z"/><path d="M9.2 10h.01M14.8 10h.01" stroke-width="2.8"/></svg> Yo nunca a muerte</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg> Ruleta de tragos</span></div>
     </header>
-
-    <div class="get-row">
-      <button class="get-btn main" id="downloadBtn" type="button">⬇ Descargar la app<small>Un solo archivo · sin enlace · sin internet</small></button>
-      <button class="get-btn alt" id="shareFileBtn" type="button">Enviar a un amigo<small>Por WhatsApp, como documento</small></button>
-    </div>
-    <p class="get-note">Se descarga como un archivo y se abre en cualquier móvil. Envíalo tal cual: nadie necesita enlace ni actualizar nada.</p>
 
     <p class="step-label"><span class="step-n">1</span> ¿Quiénes sois?</p>
     <div class="group-grid" id="contextSeg" role="group" aria-label="Tipo de grupo"></div>
@@ -656,7 +852,7 @@
     <div class="mode-grid" id="modeGrid"></div>
 
     <details class="custom-box">
-      <summary>✎ Vuestras cartas (<span id="customCount">0</span>)</summary>
+      <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.8 3.6a2.1 2.1 0 0 1 3 3L8.5 17.9 4 19.5l1.6-4.5z"/></svg> Vuestras cartas (<span id="customCount">0</span>)</summary>
       <div class="add-row" style="margin-top:.7rem">
         <input id="customInput" type="text" maxlength="140" placeholder="Vuestra pregunta…" aria-label="Texto de vuestra carta" autocomplete="off">
         <button id="customAddBtn" type="button">Añadir</button>
@@ -664,6 +860,12 @@
       <p class="hint">Escribe <b>{nombre}</b> y sale un jugador al azar.</p>
       <div class="custom-list" id="customList"></div>
     </details>
+
+    <div class="get-row">
+      <button class="get-btn main" id="downloadBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> Descargar la app</button>
+      <button class="get-btn alt" id="shareFileBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg> Enviar a un amigo</button>
+    </div>
+    <p class="get-note">Un solo archivo, sin enlace ni internet: se abre en cualquier móvil y se pasa por WhatsApp como documento.</p>
 
     <div class="home-foot">
       <button class="sound-toggle" id="soundBtn" type="button">Sonido: sí</button>
@@ -688,8 +890,7 @@
     </div>
 
     <div class="levels hidden" id="levelsBox">
-      <p class="section-label" style="margin-top:.2rem"><span>Nivel</span><span id="levelHint" style="letter-spacing:.05em;text-transform:none;font-weight:600;font-size:.8rem"></span></p>
-      <div class="level-grid" id="levelGrid"></div>
+      <div class="level-grid" id="levelGrid" role="group" aria-label="Nivel: Destrucción o Basto"></div>
     </div>
 
     <div class="stage">
@@ -723,7 +924,7 @@
         <div class="btn-row" id="btnRow">
           <button class="btn-ghost btn-up" id="upBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-            <span>Sube el nivel</span>
+            <span class="up-txt"><span id="upLabel">Sube a Basto</span><small id="upSub">Sin vuelta atrás</small></span>
           </button>
         </div>
       </div>
@@ -740,7 +941,7 @@
 
 <div class="basto-warn" id="bastoWarn" role="alert" aria-hidden="true">
   <div class="bw-inner">
-    <div class="bw-kicker">⚠ Último aviso</div>
+    <div class="bw-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 22 20H2z"/><path d="M12 10v4.5M12 17.2h.01" stroke-width="2.6"/></svg> Último aviso</div>
     <div class="bw-big">Basto</div>
     <p class="bw-sub">Ahora sí. Sin vuelta atrás.<br>Lo que salga aquí se niega mañana.</p>
     <div class="bw-tap">Toca para seguir</div>
@@ -773,81 +974,9 @@ var CATS = {
   "GUERRA":   "Chicos contra chicas. <b>Quien pierda, bebe.</b>"
 };
 
-/* ---------- SIN FILTROS: 4 niveles, empieza ya fuerte ---------- */
+/* ---------- SIN FILTROS: dos niveles, Destrucción y BASTO ---------- */
 var LEVELS = [
-  { name:"Fuerte", hint:"Aquí no hay calentamiento", heat:"#c22bff", heat2:"#ff2e63", cards:[
-    ["NOMBRE","¿Con quién de esta mesa te liarías esta noche si nadie se enterase nunca? Di un nombre o bebe 3."],
-    ["SEÑALA","¿Quién del grupo tiene más pinta de ser bueno en la cama? Señalad a la vez y justificad la fama."],
-    ["VERDAD","¿Has pensado alguna vez en alguien de esta mesa de forma guarra? ¿Quién?"],
-    ["NOMBRE","¿A quién le enviarías una foto comprometida ahora mismo, sin pensarlo?"],
-    ["CONFIESA","Última persona con la que te liaste y luego hiciste como que no había pasado nada."],
-    ["SEÑALA","¿Quién es más probable que tenga un ligue secreto ahora mismo y no lo haya contado a nadie de aquí?"],
-    ["VERDAD","¿Has stalkeado a un ex esta semana? Sé honesto, que se te nota en la cara."],
-    ["NOMBRE","Nombre que te viene a la cabeza cuando alguien dice «tu casi algo». Sin pensar."],
-    ["CONFIESA","Lo más atrevido que has hecho solo por gustarle a alguien."],
-    ["SEÑALA","¿Quién de aquí liga bastante más de lo que admite?"],
-    ["VERDAD","¿Has usado a alguien para darle celos a otra persona? ¿Funcionó?"],
-    ["CONFIESA","Tu peor ghosting: a quién, y por qué desapareciste como un cobarde."],
-    ["SEÑALA","¿Quién se pone más cariñoso y peligroso con dos copas encima?"],
-    ["VERDAD","¿Has revisado el móvil de alguien sin su permiso? ¿Encontraste lo que buscabas?"],
-    ["CONFIESA","¿Qué es lo que más te pone y casi nunca dices en voz alta?"],
-    ["NOMBRE","Si {a} y tú estuvierais solos y borrachos esta noche, ¿pasaría algo? Responde mirando a {a}."],
-    ["SEÑALA","¿Quién es más probable que acabe besando a un desconocido esta noche?"],
-    ["CONFIESA","El lío que más vergüenza te da recordar. Nombre o inicial, tú eliges, pero cuéntalo."],
-    ["VERDAD","¿Has mandado un mensaje borracho del que te arrepentiste al despertar? ¿A quién?"],
-    ["SEÑALA","¿Quién del grupo tiene más pinta de infiel? Señalad y que se defienda."],
-    ["CONFIESA","¿Has tenido un sueño guarro con alguien conocido? ¿Con quién?"],
-    ["NOMBRE","¿A quién de esta mesa le darías un beso ahora mismo si no hubiera consecuencias?"]
-  ]},
-  { name:"Muy guarro", hint:"Nombres, sitios y vergüenza", heat:"#ff2e63", heat2:"#ff3131", cards:[
-    ["CONFIESA","Lugar más guarro donde lo has hecho, y con quién. Sin adornarlo."],
-    ["VERDAD","¿Qué es lo más cerdo que te han pedido… y dijiste que sí?"],
-    ["CONFIESA","¿Has hecho un trío o te han propuesto uno alguna vez? Cuenta cómo fue o cómo casi fue."],
-    ["SEÑALA","¿Quién de aquí crees que dura menos? Señalad a la vez, sin piedad."],
-    ["CONFIESA","Tu fantasía más guarra, esa que nunca le has contado a nadie. Hasta ahora."],
-    ["VERDAD","¿Has enviado una foto desnudo o desnuda alguna vez? ¿A quién, y sigue existiendo?"],
-    ["NOMBRE","¿Con quién de esta mesa habría más tensión si os quedarais solos en una habitación?"],
-    ["VERDAD","¿Has tenido algo con dos personas que se conocen entre ellas?"],
-    ["CONFIESA","Lo más lejos que has llegado en una primera cita. Con quién fue, si te atreves."],
-    ["CONFIESA","¿Te han hecho alguna propuesta que te dejó pensando varios días? ¿Cuál era?"],
-    ["VERDAD","¿Has fingido alguna vez en la cama? ¿Cuándo, y con quién? La inicial vale."],
-    ["NOMBRE","Persona de tu pasado con la que repetirías sin pensarlo. ¿Y por qué no lo haces?"],
-    ["CONFIESA","¿Has estado a punto de liarte con alguien prohibido? ¿Quién era para ti esa persona?"],
-    ["VERDAD","La ropa interior que llevas hoy: ¿de gala o de batalla? Color y a otra cosa."],
-    ["CONFIESA","Tu mayor «esto no lo cuento ni borracho». Pues cuéntalo borracho."],
-    ["VERDAD","¿Has grabado o te han grabado alguna vez en un momento comprometido? ¿Ese vídeo sigue existiendo?"],
-    ["CONFIESA","Última vez que te despertaste en una cama que no era la tuya. ¿Dónde y con quién?"],
-    ["NOMBRE","Si esta noche alguien de aquí te propusiera desaparecer un rato, ¿quién tendría más posibilidades de convencerte?"],
-    ["CONFIESA","Gusto raro o fetiche que tienes y que sabe muy poca gente."],
-    ["VERDAD","¿Has tenido algo con alguien mucho mayor o mucho menor que tú? Edades, sin nombres si quieres."],
-    ["CONFIESA","Tu mayor vergüenza en la cama. Esa que todavía te persigue por las noches."],
-    ["SEÑALA","¿Quién de la mesa crees que tiene el historial más guarro en el móvil ahora mismo?"]
-  ]},
-  { name:"Sin piedad", hint:"Esto ya rompe amistades", heat:"#ff3131", heat2:"#ff7a1a", cards:[
-    ["NOMBRE","Si tuvieras que acostarte con alguien de esta mesa para salvar al resto, ¿con quién y por qué?"],
-    ["NOMBRE","¿Qué ex te llevarías a la cama otra vez esta misma noche? Nombre, sin dudar."],
-    ["VERDAD","¿Has deseado alguna vez a la pareja de un amigo o amiga? ¿De quién?"],
-    ["RETO","Ordena a los de la mesa de más a menos follable, en voz alta y mirándolos. Si no, bebe 3.",3],
-    ["VERDAD","¿Te has liado con alguien pensando en otra persona? ¿En quién pensabas?"],
-    ["CONFIESA","¿Has sido el cuerno de alguien o te han puesto los cuernos y lo sabes? Cuenta tu versión."],
-    ["NOMBRE","¿Quién de aquí sería tu última opción en una isla desierta… y quién la primera?"],
-    ["SEÑALA","¿Quién es más probable que se haya liado con alguien de esta mesa y no lo sepamos?"],
-    ["VERDAD","¿Has pagado, o te han pagado, alguna vez por algo más que una copa?"],
-    ["CONFIESA","El mensaje más guarro que has enviado en tu vida. Léelo o recítalo de memoria."],
-    ["NOMBRE","Si {a} te escribiera esta noche a las 4 de la mañana «ven», ¿irías? Responde delante de {a}."],
-    ["VERDAD","¿Has deseado a alguien de esta mesa estando en una relación? ¿A quién?"],
-    ["CONFIESA","¿Qué es lo peor que has hecho por sexo o por un ligue? Sin maquillarlo."],
-    ["SEÑALA","¿Quién crees que miente más sobre su vida sexual? Señalad y que confiese una."],
-    ["NOMBRE","Di el nombre de la persona con la que más te arrepientes de haberte liado. Y por qué."],
-    ["VERDAD","¿Has tenido algo con alguien y luego has hablado mal de esa persona con el grupo?"],
-    ["CONFIESA","¿Cuál es tu número real? El de personas con las que has estado. Sin redondear a tu favor."],
-    ["NOMBRE","¿A quién de aquí le has mirado el culo alguna vez disimulando?"],
-    ["VERDAD","¿Te liarías con {a} si {b} no estuviera en la mesa? Explica tu respuesta mirando a los dos."],
-    ["CONFIESA","La propuesta más sucia que has hecho tú. ¿Te dijeron que sí?"],
-    ["SEÑALA","¿Quién acabaría en la cama de quién si esta noche se fuera de madre? Señalad a la pareja."],
-    ["VERDAD","¿Has pensado en alguien de aquí mientras estabas con otra persona? Nombre o bebe 3."]
-  ]},
-  { name:"Destrucción", hint:"Mañana nadie se acuerda de nada", heat:"#ff1a1a", heat2:"#ffb01a", cards:[
+  { name:"Destrucción", hint:"Ya a palo", heat:"#ff1a1a", heat2:"#ffb01a", cards:[
     ["RETO","Susúrrale al oído a quien elija el grupo lo que le harías si estuvierais solos. O bebe 5.",5],
     ["RETO","Enseña una foto de tu galería que TÚ elijas y que te dé vergüenza. Si no quieres enseñar nada, bebe 5 y tan amigos.",5],
     ["RETO","Redacta en voz alta el mensaje que le mandarías a tu ex borracho. No se envía nada: solo se lee y se juzga. O bebe 5.",5],
@@ -1169,38 +1298,7 @@ var EVENTS = [
    Íntimo y guarro para novios: vosotros dos y nadie más.
    ============================================================ */
 var COUPLE_LEVELS = [
-  { name:"Fuerte", hint:"Vosotros dos, sin rodeos", heat:"#ff2e88", heat2:"#ff3131", cards:[
-    ["CONFIESA","Mira a {a}: ¿qué es lo que más te pone de {a} y casi nunca se lo dices?"],
-    ["VERDAD","¿Cuándo fue la última vez que miraste a {a} pensando algo guarro sin decir nada? ¿Qué pensaste?"],
-    ["CONFIESA","Una fantasía con {a} que todavía no habéis hecho. Cuéntala entera."],
-    ["VERDAD","¿Qué parte del cuerpo de {a} te vuelve loco o loca? Dilo tocando esa parte, si {a} quiere."],
-    ["CONFIESA","El momento más guarro que habéis tenido juntos. Tu versión, sin recortar."],
-    ["VERDAD","¿Has tenido un sueño guarro con {a}? Cuéntalo como si fuera una película."],
-    ["CONFIESA","¿Qué quieres que {a} te haga esta noche y no te atreves a pedir sin dos copas encima?"],
-    ["VERDAD","¿Qué es lo que {a} hace en la cama que más te gusta? Sin vergüenza, que está delante."],
-    ["VERDAD","¿Dónde te gustaría liarte con {a} fuera de casa? Sitio concreto."],
-    ["CONFIESA","¿Qué mensaje guarro le mandarías a {a} ahora mismo si estuvierais en habitaciones distintas? Léelo."],
-    ["VERDAD","¿Qué es lo primero que pensaste de {a} en plan guarro cuando os conocisteis?"]
-  ]},
-  { name:"Muy guarro", hint:"Ya no hay vergüenza", heat:"#ff2e63", heat2:"#ff3131", cards:[
-    ["CONFIESA","Lugar de la casa donde todavía no lo habéis hecho y quieres probar con {a}. ¿Cuándo?"],
-    ["VERDAD","¿Qué es lo más cerdo que quieres probar con {a} y no has propuesto nunca?"],
-    ["CONFIESA","Tu fantasía más guarra con {a} de protagonista. Detalles, que {a} escucha."],
-    ["VERDAD","¿Has pensado en {a} mientras estabas solo o sola? ¿Qué imaginaste?"],
-    ["CONFIESA","¿Qué ropa quieres que {a} se ponga —o se quite— esta noche?"],
-    ["VERDAD","¿Qué es lo que {a} te hace que te deja sin fuerzas? Nómbralo."],
-    ["CONFIESA","La vez que más a punto estuvisteis de liarla en un sitio donde os podían pillar."],
-    ["VERDAD","¿Te pone que {a} te hable guarro? Dile exactamente qué quieres oír."],
-    ["VERDAD","¿Qué parte de ti quieres que {a} bese más y nunca se lo pides?"],
-    ["CONFIESA","Confiesa qué miras de {a} cuando se está cambiando y cree que no le ves."],
-    ["VERDAD","Si esta noche solo pudierais hacer una cosa guarra, ¿cuál eliges con {a}?"]
-  ]},
-  { name:"Sin piedad", hint:"Secretos de pareja", heat:"#ff3131", heat2:"#ff7a1a", cards:[
-    ["VERDAD","¿Qué es lo que nunca te atreves a pedirle a {a} en la cama? Pídelo ahora."],
-    ["CONFIESA","Tu mayor vergüenza en la cama con {a}. Esa que todavía recuerdas."],
-    ["VERDAD","¿Qué secreto tuyo, si {a} lo supiera, cambiaría algo entre vosotros?"],
-  ]},
-  { name:"Destrucción", hint:"Esta noche pasa algo", heat:"#ff1a1a", heat2:"#ffb01a", cards:[
+  { name:"Destrucción", hint:"Órdenes y tocar", heat:"#ff1a1a", heat2:"#ffb01a", cards:[
     ["RETO","Susúrrale a {a} al oído, con detalle, lo que le vas a hacer esta noche. O bebe 5.",5],
     ["RETO","Si {a} quiere: beso largo, de los que no se dan delante de nadie. Si alguno no quiere, bebe 4.",4],
     ["RETO","Deja que {a} te haga una pregunta sin límites y respóndela mirándole a los ojos. O bebe 4.",4],
@@ -1305,22 +1403,22 @@ var COUPLE_EVENTS = [
 
 
 var MODES = [
-  { id:"filtros",  ico:"🔥", name:"Sin filtros", meta:"88 cartas", featured:true },
-  { id:"pareja",   ico:"🔥", name:"Todo junto", meta:"", featured:true, coupleOnly:true, section:"todo" },
-  { id:"pareja-tocar",     ico:"✋", name:"Tocar", meta:"", coupleOnly:true, section:"tocar" },
-  { id:"pareja-preguntas", ico:"💬", name:"Preguntas", meta:"", coupleOnly:true, section:"preguntas" },
-  { id:"pareja-retos",     ico:"🎯", name:"Retos", meta:"", coupleOnly:true, section:"retos" },
-  { id:"nunca",    ico:"🙊", name:"Yo nunca", meta:"A muerte, sin niveles", couple:true },
-  { id:"probable", ico:"👉", name:"¿Quién es más probable?", meta:"30 preguntas" },
-  { id:"verdad",   ico:"💬", name:"Verdad o trago", meta:"30 preguntas" },
-  { id:"reto",     ico:"🎯", name:"Reto o trago", meta:"30 retos" },
-  { id:"ruleta",   ico:"🎡", name:"Ruleta", meta:"18 penitencias", couple:true },
-  { id:"duelo",    ico:"⚔️", name:"Duelo", meta:"24 duelos" },
-  { id:"ranking",  ico:"🏆", name:"Ranking", meta:"Ordenad y debatid" },
-  { id:"dilema",   ico:"🤔", name:"Dilema", meta:"24 dilemas" },
-  { id:"paranoia", ico:"🕵️", name:"Paranoia", meta:"20 preguntas" },
-  { id:"patata",   ico:"🥔", name:"Patata caliente", meta:"24 categorías" },
-  { id:"custom",   ico:"✎", name:"Vuestras cartas", meta:"Las vuestras", couple:true }
+  { id:"filtros",  ico:"flame", name:"Sin filtros", meta:"", featured:true },
+  { id:"pareja",   ico:"flame", name:"Todo junto", meta:"", featured:true, coupleOnly:true, section:"todo" },
+  { id:"pareja-tocar",     ico:"heart", name:"Tocar", meta:"", coupleOnly:true, section:"tocar" },
+  { id:"pareja-preguntas", ico:"chat", name:"Preguntas", meta:"", coupleOnly:true, section:"preguntas" },
+  { id:"pareja-retos",     ico:"target", name:"Retos", meta:"", coupleOnly:true, section:"retos" },
+  { id:"nunca",    ico:"ghost", name:"Yo nunca", meta:"A muerte, sin niveles", couple:true, big:true },
+  { id:"ruleta",   ico:"wheel", name:"Ruleta", meta:"", couple:true, big:true },
+  { id:"probable", ico:"crosshair", name:"¿Quién es más probable?", meta:"" },
+  { id:"verdad",   ico:"chat", name:"Verdad o trago", meta:"" },
+  { id:"reto",     ico:"target", name:"Reto o trago", meta:"" },
+  { id:"duelo",    ico:"swords", name:"Duelo", meta:"" },
+  { id:"ranking",  ico:"trophy", name:"Ranking", meta:"Ordenad y debatid" },
+  { id:"dilema",   ico:"scale", name:"Dilema", meta:"" },
+  { id:"paranoia", ico:"eye", name:"Paranoia", meta:"" },
+  { id:"patata",   ico:"timer", name:"Patata caliente", meta:"" },
+  { id:"custom",   ico:"pencil", name:"Vuestras cartas", meta:"Las vuestras", couple:true }
 ];
 
 
@@ -1330,56 +1428,7 @@ var MODES = [
    conocerse, calentarse y desearse.
    ============================================================ */
 
-/* --- Sin filtros: +14 por nivel (36 por nivel) --- */
 LEVELS[0].cards.push(
-["NOMBRE","¿A quién de tus contactos le escribirías ahora borracho si no hubiera consecuencias?"],
-["CONFIESA","Tu crush secreto ahora mismo. Nombre o inicial, y por qué te tiene así."],
-["SEÑALA","¿Quién se pone más tonto o tonta cuando le gusta alguien?"],
-["VERDAD","¿Has besado a alguien y luego has hecho como que no te acordabas?"],
-["CONFIESA","La cita más rara que has tenido y cómo acabó la noche."],
-["NOMBRE","¿Quién de tu pasado te sigue poniendo nervioso o nerviosa cuando aparece?"],
-["SEÑALA","¿Quién tiene más peligro con el móvil cuando va borracho?"],
-["VERDAD","¿Has stalkeado a la nueva pareja de un ex? ¿Qué encontraste?"],
-["CONFIESA","Lo más ridículo que has hecho para impresionar a un ligue."],
-["NOMBRE","Nombre de la persona que te gustaría que te escribiera esta noche."],
-["SEÑALA","¿Quién es más probable que se líe con su crush esta semana?"],
-["VERDAD","¿Has dicho «te quiero» sin sentirlo, o te lo han dicho a ti?"],
-["CONFIESA","Tu peor frase ligando. Recítala tal cual la dijiste."],
-["VERDAD","¿Qué es lo primero que miras de alguien que te gusta?."]
-);
-LEVELS[1].cards.push(
-["CONFIESA","Sitio más incómodo donde te has liado y quién casi os pilla."],
-["VERDAD","¿Qué te han hecho en la cama que te dejó pensando varios días?"],
-["CONFIESA","Una fantasía que te da vergüenza admitir delante de esta mesa."],
-["SEÑALA","¿Quién crees que es más guarro o guarra en la intimidad?"],
-["VERDAD","¿Has enviado un audio guarro alguna vez? ¿A quién?"],
-["CONFIESA","La vez que más rápido pasaste de conocer a alguien a liarte."],
-["NOMBRE","¿Con qué famoso o famosa tendrías una noche sin pensarlo?"],
-["VERDAD","¿Te han dejado en visto después de una noche juntos? Cuenta."],
-["CONFIESA","Lo que más te pone que te digan al oído. Dilo en voz alta."],
-["VERDAD","¿Has tenido algo con alguien sabiendo que tenía pareja?"],
-["CONFIESA","Tu mayor «casi nos pillan» en un sitio público."],
-["SEÑALA","¿Quién guarda más fotos comprometidas en el móvil?"],
-["VERDAD","¿Qué parte de tu cuerpo te gusta que te miren?"],
-["CONFIESA","El mensaje más atrevido que te han mandado. Recítalo de memoria."]
-);
-LEVELS[2].cards.push(
-["NOMBRE","Di el nombre de tu ex más tóxico y la peor cosa que hizo."],
-["VERDAD","¿Has vuelto con alguien solo por el sexo? ¿Con quién?"],
-["CONFIESA","Lo peor que has hecho estando en una relación. Sin maquillarlo."],
-["SEÑALA","¿Quién sería capaz de liarse con el ex de un amigo o amiga?"],
-["VERDAD","¿Has deseado a alguien prohibido de verdad? ¿Quién era para ti esa persona?"],
-["CONFIESA","¿Cuántas personas de tu pasado volverían si les escribes hoy? Di nombres."],
-["NOMBRE","¿A quién le debes una disculpa por cómo le trataste ligando?"],
-["VERDAD","¿Has mentido sobre tu edad, tu trabajo o tu situación para ligar?"],
-["CONFIESA","La noche que más te arrepientes de haber acabado con alguien."],
-["SEÑALA","¿Quién tiene un secreto sexual que esta mesa no conoce?"],
-["VERDAD","¿Te liarías con tu mejor amigo o amiga si te lo propusiera?"],
-["CONFIESA","¿Qué es lo más guarro que has buscado en internet esta semana?"],
-["NOMBRE","Nombre que aparece en tus sueños más guarros últimamente."],
-["VERDAD","¿Has pagado una copa, una cena o un viaje solo por ligar? ¿Funcionó?"]
-);
-LEVELS[3].cards.push(
 ["RETO","Lee en voz alta el último mensaje que le mandaste a un ligue. O bebe 4.",4],
 ["RETO","Di en voz alta lo que le dirías a tu crush si entrara ahora por la puerta. O bebe 4.",4],
 ["CONFIESA","Confiesa tu mayor secreto de esta noche: lo que quieres que pase y con quién."],
@@ -1870,56 +1919,11 @@ EVENTS.push(
    «amiga, date cuenta», ex a las 4am. Chicos de 20: gym,
    postureo, exagerar, no rendir borracho, grupo de WhatsApp
    de barbaridades. Mixto: chicos contra chicas, que se piquen.
-   Cartas por nivel (Fuerte → BASTO) y por modo.
+   Cartas por nivel (Destrucción y BASTO) y por modo.
    Nadie manda nada a nadie.
    ============================================================ */
 var GROUP_LEVEL_EXTRA = {
 chicas: [
-/* Fuerte */
-[
-["CONFIESA","La última story que subiste pensando en una persona concreta. ¿Para quién era la indirecta? Nombre."],
-["VERDAD","¿Has mirado hoy el perfil de tu ex… o el de su nueva? Di cuál de los dos y cuántas veces esta semana."],
-["SEÑALA","¿Quién de aquí manda capturas al grupo antes de contestar cualquier mensaje de un tío? Señalad a la que no contesta sin comité."],
-["CONFIESA","Crush actual que tus amigas ya saben… y el que NO saben. Ese segundo es el que queremos."],
-["VERDAD","¿Has fingido que no te gusta alguien que te gusta muchísimo? ¿Quién, y por qué el teatro?"],
-["SEÑALA","¿Quién liga más de esta mesa y encima hace como que no se da cuenta? Señalad y que aguante los celos sanos."],
-["CONFIESA","La foto que tienes en la galería, te encanta y jamás subirías. ¿Qué se ve y por qué no sale?"],
-["NOMBRE","Amigo del grupo de los chicos con el que has pensado «uff» alguna vez. Nombre, que aquí no están."],
-["VERDAD","¿Has salido de casa sin sujetador aposta para provocar un poco? ¿Funcionó?"],
-["SEÑALA","¿Quién acabará esta noche descalza, con los tacones en la mano y el maquillaje corrido?"],
-["CONFIESA","Tu «amiga, date cuenta» más reciente: ¿a quién se lo dijiste y te hizo caso o no?"],
-["VERDAD","¿Has valorado a un ligue con tus amigas como si fuera un examen, nota y todo? ¿Qué nota sacó el último?"]
-],
-/* Muy guarro */
-[
-["CONFIESA","Ligue de fiesta del que ni recuerdas el nombre. ¿Dónde fue y qué pasó exactamente?"],
-["VERDAD","¿Has ido al baño de la discoteca en manada solo para cotillear de un tío? ¿Qué se decidió ahí dentro?"],
-["CONFIESA","El mensaje que escribiste borracha a las 4 de la mañana y borraste antes de enviar. Recítalo."],
-["SEÑALA","¿Quién de aquí llora borracha por el mismo de siempre? Señalad y que diga su nombre en voz alta."],
-["VERDAD","¿Has besado a alguien en una fiesta solo para darle celos a otro que estaba mirando? ¿A quién querías picar?"],
-["SEÑALA","¿Quién es la más dramática de la mesa con un ligue? Señalad y que haga su escena en 10 segundos."],
-["NOMBRE","Ex o casi algo que si te escribe esta noche «¿duermes?», contestas aunque jures que no."],
-["VERDAD","¿Has fingido estar sobria delante de alguien que te gustaba yendo como una cuba? ¿Se notó?"],
-["CONFIESA","La vez que te arreglaste tres horas para alguien que ni te miró. ¿Quién era y qué hiciste después?"],
-["SEÑALA","¿Quién tiene el chat más comprometido con un tío ahora mismo? Que enseñe solo el nombre del chat o beba 3."],
-["VERDAD","¿Has revisado si te ha visto la story alguien concreto, en plan cada diez minutos? ¿Quién?"],
-["CONFIESA","Tu mayor vergüenza con tacones, vestido o maquillaje en plena fiesta. Entera, con final incluido."]
-],
-/* Sin piedad */
-[
-["SEÑALA","¿Con cuántos creéis que ha estado la más flipada de la mesa? Señaladla y soltad un número cada una. La señalada brinda y bebe 2."],
-["SEÑALA","¿Quién se cree la más guapa de la mesa? Señalad sin piedad y que haga su pose de foto."],
-["SEÑALA","¿Quién exagera más contando sus ligues? Señalad y que cuente la última historia sin inflarla."],
-["SEÑALA","¿Quién cuenta menos de lo que liga de verdad? Señalad a la misteriosa y que suelte una pista."],
-["SEÑALA","¿Quién de aquí se ha liado con más gente sin contarlo al grupo? Señalad y que confiese un número."],
-["VERDAD","¿Has vuelto con tu ex solo por una noche y luego lo negaste delante de todas? ¿Cuándo?"],
-["CONFIESA","El tío con el que peor lo pasaste en la cama y encima le dijiste que había estado genial. ¿Por qué mentiste?"],
-["NOMBRE","Si tu crush del grupo de los chicos entrara ahora, ¿qué le dirías con dos copas encima? Dilo en voz alta como si estuviera."],
-["SEÑALA","¿Quién tiene siempre un plan B en el móvil por si la noche sale mal? Señalad a la previsora."],
-["SEÑALA","¿Quién acaba peor la noche siempre: descalza, llorando o dormida? Señalad y justificad con una historia."],
-["SEÑALA","¿Quién es más probable que acabe esta noche en casa de alguien y mañana lo niegue todo?"],
-["VERDAD","¿Has stalkeado a la nueva de tu ex hasta saberte su vida entera? ¿Qué descubriste que te dolió?"]
-],
 /* Destrucción */
 [
 ["RETO","Actúa tu llamada borracha de las 4 de la mañana a tu casi algo. Tus amigas hacen de él. O bebe 5.",5],
@@ -1952,51 +1956,6 @@ chicas: [
 ]
 ],
 chicos: [
-/* Fuerte */
-[
-["CONFIESA","Tu foto de gym en el espejo que más vergüenza te da ahora. ¿Para quién la subiste en realidad?"],
-["VERDAD","¿Has exagerado alguna vez con cuántas has estado delante de tus amigos? Di tu número real y el que cuentas."],
-["SEÑALA","¿Quién de aquí se hace el duro y no contesta mensajes para parecer interesante? Señalad al estratega."],
-["CONFIESA","Crush con una amiga del grupo que no has contado ni a tus colegas. Nombre o inicial."],
-["VERDAD","¿Has competido con un amigo por ligar con la misma? ¿Quién ganó y quién hizo el ridículo?"],
-["SEÑALA","¿Quién presume de ligar más de lo que liga de verdad? Señalad y que defienda su estadística."],
-["CONFIESA","La apuesta más tonta que has hecho por fútbol o por ligar, y cuánto perdiste."],
-["NOMBRE","Amiga de tus amigas con la que has pensado «uff» alguna vez. Nombre, que aquí no están."],
-["VERDAD","¿Has mirado hoy el perfil de tu ex o de tu crush? ¿Cuántas veces esta semana?"],
-["SEÑALA","¿Quién acabará esta noche dormido en el sofá o en la discoteca con la copa en la mano?"],
-["CONFIESA","Tu peor frase ligando en una fiesta. Recítala tal cual, con la misma confianza que la dijiste."],
-["VERDAD","¿Has fingido estar sobrio delante de alguien que te gustaba yendo como una cuba? ¿Se notó?"]
-],
-/* Muy guarro */
-[
-["CONFIESA","La vez que no rendiste borracho en plena faena. ¿Qué excusa pusiste y te la creyeron?"],
-["VERDAD","¿Te has dormido alguna vez en mitad de liarte con alguien? Cuenta cómo despertaste."],
-["CONFIESA","Sitio más imposible donde has meado borracho. Y si te pillaron, mejor historia todavía."],
-["SEÑALA","¿Quién de aquí vomita y sigue como si nada? Señalad al profesional."],
-["VERDAD","¿Qué es lo más guarro que hay en tu grupo de WhatsApp de colegas? Recita lo último que recuerdes."],
-["CONFIESA","Tu historial de porno: ¿modo incógnito siempre o alguna vez te pillaron? ¿Quién te pilló?"],
-["NOMBRE","Ex o casi algo a la que si le escribes esta noche «¿duermes?», sabes que contesta. ¿Lo vas a hacer?"],
-["VERDAD","¿Has pedido una copa a una chica en la discoteca y te ha dejado con la copa en la mano? Cuenta el rechazo entero."],
-["CONFIESA","Ligue de fiesta del que ni recuerdas el nombre. ¿Dónde fue y qué versión contaste en el grupo al día siguiente?"],
-["SEÑALA","¿Quién tiene el móvil más comprometido del grupo ahora mismo? Que diga solo el nombre del chat o beba 3."],
-["VERDAD","¿Has llevado un condón en la cartera tanto tiempo que caducó de viejo? ¿Cuánto duró ahí?"],
-["CONFIESA","La vez que te echaron de un sitio o casi te echan por liarla borracho. Entera."]
-],
-/* Sin piedad */
-[
-["SEÑALA","¿Con cuántas creéis que ha estado el más flipado de la mesa? Señaladle y soltad un número cada uno. El señalado brinda y bebe 2."],
-["SEÑALA","¿Quién se cree el más guapo de la mesa? Señalad sin piedad y que haga su pose de foto."],
-["SEÑALA","¿Quién es el más postureo de la mesa, gym y ligue incluidos? Señalad y que haga su pose."],
-["SEÑALA","¿Quién exagera más contando sus noches? Señalad y que cuente la última sin inflarla ni un poco."],
-["SEÑALA","¿Quién de aquí ha inflado más su número delante del grupo? Señalad y que confiese el real."],
-["VERDAD","¿Has vuelto con tu ex solo por una noche y luego lo negaste delante de todos? ¿Cuándo?"],
-["CONFIESA","La noche que peor lo pasaste en la cama y encima presumiste al día siguiente. ¿Qué pasó de verdad?"],
-["NOMBRE","Si tu crush entrara ahora por la puerta, ¿qué le dirías con dos copas encima? Dilo en voz alta como si estuviera."],
-["SEÑALA","¿Quién tiene siempre un plan B en el móvil por si la noche sale mal? Señalad al previsor."],
-["SEÑALA","¿Quién acaba peor la noche siempre: dormido, vomitando o sin móvil? Señalad y justificad con una historia."],
-["SEÑALA","¿Quién es más probable que acabe esta noche en casa de alguien y mañana presuma de más de lo que pasó?"],
-["VERDAD","¿Has stalkeado al nuevo de tu ex para compararte con él? ¿Qué descubriste que te dolió?"]
-],
 /* Destrucción */
 [
 ["RETO","Actúa tu llamada borracha de las 4 de la mañana a tu casi algo. Tus colegas hacen de ella. O bebe 5.",5],
@@ -2029,51 +1988,6 @@ chicos: [
 ]
 ],
 mixto: [
-/* Fuerte — guerra de sexos */
-[
-["GUERRA","Ellas beben si han mirado el perfil de su ex esta semana. Ellos beben si han exagerado su número alguna vez. Que se nota."],
-["SEÑALA","Chicas, señalad al chico de la mesa que más pinta tiene de escribir «¿duermes?» a las 4. Chicos, señalad a la chica que más pinta tiene de contestarle."],
-["GUERRA","Chicos contra chicas: ¿quién liga más en esta mesa, ellos o ellas? Cada bando defiende lo suyo en 20 segundos. El bando que pierda la votación, bebe 2."],
-["VERDAD","Primera impresión honesta de {a}: ¿qué pensaste al verle llegar esta noche? A la cara."],
-["SEÑALA","¿Entre qué chico y qué chica de esta mesa hay más tensión esta noche? Señalad a la pareja, sin piedad."],
-["GUERRA","Ellos beben si han hecho el ridículo ligando delante de sus colegas. Ellas beben si han ido al baño en manada a cotillear de un tío."],
-["NOMBRE","¿Quién del otro sexo te ha llamado más la atención al llegar? Dilo a la cara o bebe 3."],
-["SEÑALA","Chicas, señalad al chico más peligroso con el móvil borracho. Chicos, señalad a la chica más peligrosa con el móvil borracha. Los señalados beben 2."],
-["GUERRA","Duelo de bandos: un chico y una chica cuentan su peor rechazo ligando. El grupo vota quién hizo más el ridículo. El perdedor bebe 3."],
-["VERDAD","¿Has mirado a alguien del otro sexo de esta mesa esta noche pensando «uff»? ¿A quién?"],
-["SEÑALA","¿Quién va a acabar bailando pegado a quién esta noche? Señalad a la pareja chico-chica."],
-["GUERRA","Ellas beben si han subido una story pensando en alguien concreto. Ellos beben si han subido foto de gym pensando en alguien concreto."]
-],
-/* Muy guarro */
-[
-["GUERRA","Ellos beben si alguna vez no han rendido borrachos y pusieron una excusa. Ellas beben si alguna vez han fingido que les gustaba un tío que no les gustaba nada."],
-["SEÑALA","Chicas, señalad al chico que más presume de lo que liga. Chicos, señalad a la chica que más liga sin contarlo. Que se defiendan."],
-["CONFIESA","Ligue de fiesta del que ni recuerdas el nombre, delante del otro sexo. ¿Dónde fue y qué pasó?"],
-["GUERRA","Chicos preguntan, chicas responden: una pregunta sin límites sobre cómo ligáis. Ellas responden o beben 2 cada una. Luego se cambia el turno en la próxima guerra."],
-["VERDAD","¿Te liarías con {a} si te lo propusiera esta noche? Responde mirando a {a}, con todo el grupo mirando."],
-["SEÑALA","¿Qué chico y qué chica acabarían liándose si esta noche se fuera de madre? Señalad a la pareja."],
-["GUERRA","Ellas beben si han escrito borrachas a un ex a las tantas. Ellos beben si han escrito borrachos a una ex a las tantas. El bando con más culpables bebe otro."],
-["CONFIESA","El mensaje más patético que has mandado ligando, leído delante del otro sexo. Recítalo."],
-["NOMBRE","Si esta noche solo pudieras besar a una persona del otro sexo de la mesa, ¿a quién? Dilo a la cara. Besar solo si hay ganas por las dos partes; si no, bebe 3."],
-["GUERRA","Duelo chico contra chica: cada uno suelta su mejor frase ligando. El grupo vota la peor. El perdedor bebe 3 y la frase queda prohibida."],
-["VERDAD","¿Has usado a alguien de esta mesa para darle celos a otra persona alguna vez? ¿A quién querías picar?"],
-["SEÑALA","Chicos, señalad a la chica con más peligro esta noche. Chicas, señalad al chico con más peligro. Los señalados brindan y beben 2."]
-],
-/* Sin piedad */
-[
-["GUERRA","Chicas preguntan, chicos responden: una pregunta sin límites sobre lo que de verdad pensáis ligando. Ellos responden o beben 2 cada uno."],
-["NOMBRE","Di el nombre de alguien del otro sexo de esta mesa con quien has pensado algo guarro alguna vez. O bebe 4.",4],
-["SEÑALA","¿Quién miente más sobre su vida sexual, los chicos o las chicas de esta mesa? Señalad al bando y que uno confiese una mentira."],
-["VERDAD","¿Has deseado a alguien de esta mesa estando en una relación? ¿A quién? Delante de todos."],
-["GUERRA","Ellos beben si han exagerado una noche delante de sus colegas. Ellas beben si han contado menos de lo que ligan delante de sus amigas."],
-["CONFIESA","Lo que de verdad piensas de cómo liga el otro sexo en esta mesa. Sin nombres… o con nombres, tú decides el riesgo."],
-["SEÑALA","¿Qué chico sería la última opción de las chicas y qué chica la última de los chicos? Señalad y aguantad la mirada."],
-["NOMBRE","Si {a} te escribiera esta noche a las 4 «ven», ¿irías? Responde delante de {a} y de todo el grupo."],
-["GUERRA","Duelo de confesiones: un chico y una chica cuentan su mayor vergüenza en la cama. El grupo decide quién pierde. El perdedor bebe 3."],
-["VERDAD","¿Te liarías con {a} si {b} no estuviera en la mesa? Explica tu respuesta mirando a los dos."],
-["SEÑALA","¿Quién del otro sexo crees que esconde la historia más guarra de la mesa? Señalad y que suelte una pista."],
-["CONFIESA","Tu plan secreto para esta noche, delante del otro sexo. Con quién y haciendo qué."]
-],
 /* Destrucción */
 [
 ["RETO","Susúrrale al oído a {a} lo que le harías si estuvierais solos. Si {a} no quiere, bebe 5 y sin dramas.",5],
@@ -2588,54 +2502,6 @@ mixto: [
 })();
 
 COUPLE_LEVELS[0].cards.push(
-["CONFIESA","¿Qué es lo que más te gusta de cómo te mira {a}? Díselo mirándole."],
-["VERDAD","¿Cuándo te diste cuenta de que {a} te ponía de verdad? Cuenta ese momento."],
-["CONFIESA","Un recuerdo vuestro que te calienta solo de pensarlo. Cuéntalo despacio."],
-["VERDAD","¿Qué quieres que {a} sepa de ti que aún no le has contado?"],
-["CONFIESA","¿Qué parte de tu cuerpo quieres que {a} descubra mejor?"],
-["VERDAD","¿Cómo te gusta que {a} te despierte? Descríbelo como quieres que pase mañana."],
-["CONFIESA","Dile a {a} tres cosas que te encantan de estar con {a}, sin reírte."],
-["VERDAD","¿Qué plan con {a} te apetece repetir esta semana, en la cama o fuera?"],
-["CONFIESA","¿Qué es lo que {a} hace sin darse cuenta que te vuelve loco/a?"],
-["VERDAD","Si pudieras pedirle a {a} una noche perfecta, ¿cómo sería, hora a hora?"],
-["CONFIESA","Confiesa qué pensaste la primera vez que viste a {a} sin ropa."],
-["VERDAD","¿Qué quieres probar con {a} que sea nuevo para los dos?"]
-);
-COUPLE_LEVELS[1].cards.push(
-["CONFIESA","Describe cómo quieres que {a} te toque esta noche, paso a paso."],
-["VERDAD","¿Qué es lo que más te calienta de la voz de {a}? Pídele que te lo diga ahora."],
-["CONFIESA","Una fantasía con {a} en un sitio donde nunca lo habéis hecho. Detalles."],
-["VERDAD","¿Qué ropa de {a} te pone más? Pídele que se la ponga… o que se la quite."],
-["CONFIESA","¿Qué quieres que {a} te susurre al oído cuando estéis en la cama?"],
-["VERDAD","¿Dónde quieres que {a} te bese más despacio? Señálalo en tu cuerpo."],
-["CONFIESA","Cuenta la vez que más te costó aguantar sin liarla con {a}."],
-["VERDAD","¿Qué es lo que {a} hace con las manos que más te gusta?"],
-["CONFIESA","¿Cómo quieres que acabe esta noche entre vosotros dos? Sin «ya veremos»."],
-["VERDAD","¿Qué parte del cuerpo de {a} mirarías durante horas?"],
-["CONFIESA","Confiesa qué imaginas cuando {a} se ducha y tú estás fuera."],
-["VERDAD","¿Qué quieres que {a} te haga mañana al despertar?"]
-);
-COUPLE_LEVELS[2].cards.push(
-["VERDAD","¿Qué deseo tuyo con {a} llevas tiempo guardando? Suéltalo ahora."],
-["CONFIESA","¿Qué es lo que más te pone de {a} en la cama y nunca se lo has dicho así de claro?"],
-["VERDAD","¿Cómo te gusta que {a} te mire cuando estáis en la cama?"],
-["CONFIESA","Tu fantasía más guarra con {a}, sin recortar ni una parte."],
-["VERDAD","¿Qué quieres que {a} pruebe contigo aunque le dé vergüenza pedirlo?"],
-["CONFIESA","Describe el beso que quieres que {a} te dé esta noche."],
-["VERDAD","¿Qué es lo que tu cuerpo pide cuando {a} te toca? Dilo sin rodeos."],
-["CONFIESA","¿Qué momento vuestro repetirías en bucle si pudieras?"],
-["VERDAD","¿Qué quieres descubrir de {a} en la cama que aún no conoces?"],
-["CONFIESA","Confiesa qué te calienta de {a} incluso cuando estáis haciendo algo normal."],
-["VERDAD","Si esta noche {a} te dejara pedir tres cosas, ¿cuáles serían?"],
-["CONFIESA","Dile a {a} exactamente cómo quieres que te desnude esta noche."],
-["VERDAD","¿Qué sonido de {a} te pone más? Pídele que lo haga ahora."],
-["CONFIESA","¿Qué quieres que pase entre vosotros antes de que acabe la semana?"],
-["VERDAD","¿Cómo quieres que {a} te toque cuando estás cansado/a?"],
-["CONFIESA","Cuenta qué pensaste la última vez que {a} te besó de verdad."],
-["VERDAD","¿Qué parte de ti quieres que {a} bese esta noche sí o sí?"],
-["CONFIESA","Tu deseo más íntimo con {a}, dicho mirándole a los ojos."]
-);
-COUPLE_LEVELS[3].cards.push(
 ["RETO","Susúrrale a {a} al oído tu deseo para esta noche, con todo detalle. O bebe 5.",5],
 ["RETO","Si {a} quiere: beso largo y lento, sin manos, 20 segundos. Si alguno no quiere, bebe 4.",4],
 ["CONFIESA","Di en voz alta qué quieres que {a} te haga antes de dormir. Que conste."],
@@ -2744,7 +2610,7 @@ COUPLE_EVENTS.push(
    en cada carta. Pareja = solo ellos dos:
    tocarse, órdenes y desearse, sin nadie de fuera.
    ============================================================ */
-LEVELS.push({ name:"BASTO", hint:"Sin vergüenza ninguna", heat:"#e60023", heat2:"#ff2e88", cards:[
+LEVELS.push({ name:"BASTO", hint:"Sin vuelta atrás", heat:"#e60023", heat2:"#ff2e88", cards:[
 ["CONFIESA","Tu postura favorita y con quién la descubriste. Sin rodeos.",3],
 ["VERDAD","¿Qué es lo que más te pone en la cama y casi nunca pides? Dilo claro.",3],
 ["CONFIESA","Lo más guarro que has hecho en la cama. Nombre o inicial, pero cuéntalo.",4],
@@ -2783,7 +2649,7 @@ LEVELS.push({ name:"BASTO", hint:"Sin vergüenza ninguna", heat:"#e60023", heat2
 ["RETO","Confiesa en voz alta qué quieres que pase esta noche y con quién. O bebe 5.",5]
 ]});
 
-COUPLE_LEVELS.push({ name:"BASTO", hint:"Tocarse, órdenes y desearse · solo vosotros dos", heat:"#e60023", heat2:"#ff2e88", cards:[
+COUPLE_LEVELS.push({ name:"BASTO", hint:"Casi todo", heat:"#e60023", heat2:"#ff2e88", cards:[
 ["TOCA","Si {a} quiere: que cierre los ojos y tócale en tres sitios. Tiene que adivinar dónde. Si falla bebe {a}; si acierta, bebes tú.",3],
 ["TOCA","Masaje de 60 segundos a {a} donde {a} elija. Sin prisa y mirándole. Si no, bebe 3.",3],
 ["TOCA","Besa a {a} en el cuello, despacio, hasta que {a} diga basta. Si alguno no quiere, bebe 3.",3],
@@ -2822,22 +2688,7 @@ COUPLE_LEVELS.push({ name:"BASTO", hint:"Tocarse, órdenes y desearse · solo vo
 ["RETO","Deja que {a} elija: beso largo, masaje de un minuto o susurrarte un deseo. Si no, bebe 4.",4]
 ]});
 
-/* --- Grupo: el resto de modos también sube de nivel --- */
-LEVELS[1].cards.push(
-["CONFIESA","¿Qué parte de tu cuerpo te gusta que te miren cuando ligas?"],
-["VERDAD","¿Has probado una postura solo porque te la pidieron? ¿Te gustó?"],
-["CONFIESA","Lo que más te calienta que te digan al oído. Recítalo."],
-["SEÑALA","¿Quién de aquí tiene más pinta de hablar guarro en la cama?"]
-);
-LEVELS[2].cards.push(
-["CONFIESA","¿Qué te han hecho en la cama que te dejó pensando varios días?"],
-["VERDAD","¿Dónde te gusta que te besen y nunca lo pides?"],
-["CONFIESA","Tu fantasía más guarra, esa que no cuentas ni borracho. Pues cuéntala."],
-["SEÑALA","¿Quién de la mesa crees que es mejor con las manos?"],
-["VERDAD","¿Has tenido algo en un sitio público o semipúblico? ¿Dónde?"],
-["NOMBRE","¿A quién de tu pasado le mandarías una foto guarra esta noche?"]
-);
-LEVELS[3].cards.push(
+LEVELS[0].cards.push(
 ["RETO","Di tu postura favorita en voz alta y por qué. O bebe 4.",4],
 ["CONFIESA","Confiesa qué quieres que te hagan en la cama y nunca pides."],
 ["RETO","Susúrrale a {a} tu fantasía más guarra. Si {a} no quiere, bebe 4.",4],
@@ -2884,25 +2735,7 @@ PROBABLE.push(
 "¿Quién es más probable que acabe esta noche sin ropa en cama ajena?"
 );
 
-/* --- Pareja: tocar y órdenes también en los niveles de antes,
-       de menos a más: calentar, tocar, bastos. --- */
-COUPLE_LEVELS[1].cards.push(
-["TOCA","Si {a} quiere, acaríciale la cara y el cuello despacio un minuto. Sin hablar.",3],
-["TOCA","Besa a {a} en la frente, en la mejilla y en el cuello. En ese orden, sin prisa.",3],
-["VERDAD","¿Dónde te gusta que {a} te acaricie cuando estáis en el sofá?",3],
-["TOCA","Deja que {a} te dé un masaje en las manos mirándote a los ojos.",3],
-["CONFIESA","¿Qué parte del cuerpo de {a} te gusta tocar sin darte cuenta?",3],
-["TOCA","Abraza a {a} por detrás 30 segundos y susúrrale algo bonito… o guarro.",3]
-);
-COUPLE_LEVELS[2].cards.push(
-["TOCA","Masaje de un minuto a {a} en la espalda, por encima de la ropa, despacio.",3],
-["TOCA","Besa a {a} en tres sitios que no sean la boca. {a} elige cuáles.",3],
-["RETO","Orden: abraza a {a} por detrás y susúrrale una orden suave al oído. Que la cumpla o beba 2.",3],
-["VERDAD","¿Dónde quieres que {a} te toque más a menudo?",3],
-["TOCA","Si {a} acepta, siéntate en sus piernas y quédate una ronda mirándole.",3],
-["TOCA","Manda tú: dile a {a} dónde quieres que te bese ahora, pegado a su labio y en voz baja.",3]
-);
-COUPLE_LEVELS[3].cards.push(
+COUPLE_LEVELS[0].cards.push(
 ["TOCA","Si {a} quiere, véndale los ojos o que los cierre: tócale y que adivine dónde.",4],
 ["RETO","Orden: dale a {a} tres órdenes para esta noche, al oído y en voz baja. Que diga sí a cada una mirándote.",4],
 ["TOCA","Quítale a {a} una prenda despacio si {a} acepta. Si no, bebe 4.",4],
@@ -2943,110 +2776,11 @@ COUPLE_VERDAD.push(
    sin discusión.
    ============================================================ */
 
-/* --- FUERTE --- */
-COUPLE_LEVELS[0].cards.push(
-["RETO","Orden para {a}: siéntate en mis piernas mirándome a los ojos y quédate así una ronda.",3],
-["TOCA","A partir de ahora, cada vez que brindéis, brindáis pegados, frente con frente.",3],
-["RETO","Orden: recorre el brazo de {a} con un solo dedo, muy despacio, sin dejar de mirarle.",3],
-["TOCA","Nueva norma: todo se pide por favor y pegado al oído. Lo que no se pida así, no vale.",3],
-["RETO","Orden para {a}: acuéstate encima de mí en el sofá, con ropa, y dime qué se siente ahí arriba.",3],
-["TOCA","A partir de ahora, prohibido usar las manos para acercar a {a}: solo tu voz, en voz baja.",3],
-["RETO","Orden: dile a {a} tres cosas que te ponen de su cuerpo, una al oído, una pegado al labio y una mirándole a los ojos.",3],
-["TOCA","Manda tú: coloca a {a} frente a ti, piernas entrelazadas, y dale tu primera orden de la noche.",3],
-["TOCA","Masaje de un minuto en los hombros de {a}, despacio y sin hablar.",3],
-["TOCA","Besa a {a} en el cuello tres veces, cada vez más despacio.",3],
-["TOCA","Acaricia la cara y el pelo de {a} mirándole a los ojos, 30 segundos.",3],
-["TOCA","Deja que {a} te dé un masaje en las manos. Dile dónde te gusta más.",3],
-["TOCA","Abraza a {a} por detrás 30 segundos y susúrrale algo que te ponga.",3],
-["TOCA","Recorre el brazo de {a} con un dedo, muy despacio, hasta la mano.",3],
-["TOCA","Besa a {a} en la frente, en la mejilla y en el cuello. Sin prisa.",3],
-["TOCA","Tócate el sitio donde quieres que {a} te bese ahora. Que {a} lo haga si quiere.",3],
-["VERDAD","¿Qué es lo primero que te pone de {a} cuando entra por la puerta?",3],
-["CONFIESA","Un beso vuestro que todavía recuerdas. Cuéntalo como si pasara ahora.",3],
-["VERDAD","¿Dónde te gusta que {a} te toque cuando estáis en el sofá?",3],
-["CONFIESA","¿Qué quieres que {a} te haga esta noche, en una frase clara?",3],
-["VERDAD","¿Qué ropa de {a} te pone más? Pídele que se la ponga esta semana.",3],
-["CONFIESA","Fantasía suave con {a} para esta noche. Sin recortar.",3],
-["RETO","Baila pegado/a a {a} una canción entera, mirándoos.",3],
-["RETO","Susúrrale a {a} al oído qué quieres que pase esta noche.",3],
-["RETO","Beso largo sin manos, si los dos queréis. Si no, bebe 3.",3],
-["RETO","Dile a {a} tres cosas que te ponen de su cuerpo, sin reírte.",3],
-["RETO","Deja que {a} te dé de beber mirándote a los ojos.",3],
-["RETO","Mira a {a} 20 segundos sin hablar y sin apartar la vista.",3],
-["RETO","Hazle a {a} un cumplido guarro a la cara, sin reírte.",3],
-["RETO","Siéntate en las piernas de {a} una ronda, si {a} acepta.",3]
-);
 
-/* --- MUY GUARRO --- */
-COUPLE_LEVELS[1].cards.push(
-["RETO","Orden para {a}: bésame el cuello tres veces, cada vez más despacio, y sin usar las manos.",3],
-["RETO","Orden para {a}: de pie contra la pared, sin moverte, mientras te digo al oído lo que quiero.",4],
-["TOCA","A partir de ahora, quien quiera algo lo dice encima de la otra persona, literalmente.",3],
-["RETO","Orden: quédate pegado a {a} una ronda entera, sin separarte ni para beber.",3],
-["TOCA","Nueva norma entre vosotros: las órdenes se dan en voz baja y se cumplen en silencio.",3],
-["RETO","Orden para {a}: mírame a los ojos y repite la orden que te voy a dar al oído, palabra por palabra.",3],
-["TOCA","Manda tú: coloca a {a} en el borde de la cama y dale tu orden completa para esta noche, pegado a su labio.",4],
-["TOCA","A partir de ahora, todo beso empieza pegado al labio, esperando a que {a} lo pida.",3],
-["TOCA","Masaje en la espalda de {a} sin camiseta, si {a} quiere. Un minuto, despacio.",3],
-["TOCA","Besa a {a} bajando del cuello al pecho, hasta donde {a} diga.",3],
-["TOCA","Manos en la cintura de {a}, pegados, bailando sin música una ronda.",3],
-["TOCA","Acaricia los muslos de {a} por encima de la ropa, despacio, mirándole.",3],
-["TOCA","Si {a} acepta, quítale una prenda despacio, como la primera vez.",4],
-["TOCA","Deja que {a} te acaricie por debajo de la camiseta 30 segundos.",3],
-["TOCA","Que {a} cierre los ojos: tócale en tres sitios y que adivine dónde.",3],
-["TOCA","Mordisquito suave en el cuello de {a}, si {a} quiere. Luego beso largo.",3],
-["VERDAD","¿Te gusta que {a} te haga sexo oral? Di cómo te gusta más.",4],
-["CONFIESA","¿Dónde quieres que {a} te toque más y nunca lo pides? Señálalo.",3],
-["VERDAD","¿Qué ritmo te pone más con {a}: despacio y mirándoos o sin avisar?",3],
-["CONFIESA","Fantasía con {a} en un sitio de la casa donde aún no lo habéis hecho.",4],
-["VERDAD","¿Te da curiosidad probar un juguete con {a}? Di cuál o qué tipo.",4],
-["CONFIESA","Frase guarra que quieres oír de {a} en la cama. Pídesela ahora.",3],
-["RETO","Quítate una prenda delante de {a} despacio, mirándole. O bebe 4.",4],
-["RETO","Susúrrale a {a} tu deseo para esta noche mientras le acaricias.",4],
-["RETO","Beso largo sin manos, pegados, hasta que uno se ría.",3],
-["RETO","Siéntate en las piernas de {a} y quédate una ronda mirándole.",3],
-["RETO","Escribe un mensaje guarro para {a} y léeselo a la cara.",4],
-["RETO","Deja que {a} elija: masaje, beso en el cuello o susurrarte un deseo.",3],
-["RETO","Bailad pegados una canción, manos donde queráis los dos.",3],
-["RETO","Dile a {a} en voz alta qué quieres que te haga antes de dormir.",4]
-);
 
-/* --- SIN PIEDAD --- */
-COUPLE_LEVELS[2].cards.push(
-["RETO","Orden: sentados frente a frente, muy pegados, dile a {a} tu versión más guarra de esta noche sin usar las manos.",4],
-["TOCA","A partir de ahora, quien mande lo hace encima y quien obedezca no puede tocar hasta que se lo pidan.",4],
-["RETO","Orden para {a}: véndate los ojos o ciérralos y haz solo lo que te diga en voz baja.",4],
-["TOCA","Orden: susúrrale a {a} órdenes al oído mientras le acaricias la espalda, y que no se mueva sin tu permiso.",4],
-["RETO","Nueva norma entre vosotros: todo lo que quieras, pídelo encima de {a} y mirándole a los ojos.",4],
-["TOCA","Orden para {a}: ponte detrás de mí, pegado, y dime al oído qué quieres hacer ahora.",4],
-["RETO","Orden: tú encima de {a}, con ropa, 20 segundos sin reíros y sin apartar la mirada.",3],
-["RETO","A partir de ahora, nada de manos quietas: cada orden incluye dónde tocar y cómo, dicho en voz baja.",4],
-["TOCA","Desnuda a {a} despacio, prenda a prenda, si {a} quiere.",4],
-["TOCA","Masaje completo a {a} donde pida, durante una ronda entera.",3],
-["TOCA","Besa a {a} bajando por el cuerpo hasta donde {a} te deje llegar.",4],
-["TOCA","Deja que {a} te toque donde quiera, 30 segundos sin moverte.",4],
-["TOCA","Que {a} cierre los ojos: tócale y que diga en voz alta dónde le gusta más.",3],
-["TOCA","Tocaos mutuamente por encima de la ropa un minuto, mirándoos.",4],
-["TOCA","Cuello, oreja y hombros de {a}: besos y mordisquitos donde más le ponga.",3],
-["TOCA","Acaricia a {a} hasta que te pida más. Para justo ahí y míralo/a.",4],
-["VERDAD","Sexo oral: ¿dar, recibir o las dos? Di cómo te gusta con {a}.",4],
-["CONFIESA","¿Qué quieres que {a} pruebe contigo aunque te dé vergüenza pedirlo?",4],
-["VERDAD","¿Mandar o dejarte llevar? Di qué te pone más con {a} y cuándo.",4],
-["CONFIESA","Sitio de la casa donde quieres liarla con {a} esta semana. Día y hora.",3],
-["VERDAD","Tu fantasía completa con {a}, de principio a fin, sin recortar.",4],
-["CONFIESA","¿Qué es lo que {a} hace con las manos que te deja sin fuerzas?",4],
-["RETO","Quitaos una prenda el uno al otro, despacio, si los dos queréis.",4],
-["RETO","Ducha juntos esta noche: proponlo en voz alta y pon hora. O bebe 4.",4],
-["RETO","Besaos delante del espejo un minuto, mirándoos de vez en cuando.",4],
-["RETO","Roleplay rápido: sois dos desconocidos en un bar. Ligad 2 minutos.",4],
-["RETO","Dale a {a} tres órdenes suaves para esta noche. Que {a} diga sí o no, a la cara.",4],
-["RETO","Baila para {a} en ropa interior una canción. O bebe 4.",4],
-["RETO","Susúrrale a {a} órdenes al oído mientras le acaricias la espalda.",4],
-["RETO","Orden: tú encima de {a}, con ropa, 20 segundos sin usar las manos y mirándole a los ojos.",4]
-);
 
 /* --- DESTRUCCIÓN --- */
-COUPLE_LEVELS[3].cards.push(
+COUPLE_LEVELS[0].cards.push(
 ["TOCA","Orden: a partir de ahora, todo encima de la otra persona, sin manos y mirándoos a los ojos. Tú mandas, {a} obedece.",5],
 ["TOCA","Orden: delante del espejo, pegados, dile a {a} qué quieres veros haciendo esta noche.",4],
 ["RETO","Manda tú: tú encima de {a} mandando el ritmo, cuéntale pegado a su labio cómo lo quieres.",4],
@@ -3088,7 +2822,7 @@ COUPLE_LEVELS[3].cards.push(
 );
 
 /* --- BASTO: prácticamente todo, entre vosotros dos --- */
-COUPLE_LEVELS[4].cards.push(
+COUPLE_LEVELS[1].cards.push(
 ["TOCA","A partir de ahora, cada orden se da al oído, en voz baja, y se cumple sin hablar hasta que yo diga basta.",5],
 ["RETO","Orden: delante del espejo, pegados, elegid quién manda y dad la primera orden mirándoos en el espejo.",5],
 ["TOCA","Nueva norma entre vosotros: sin manos hasta que la otra persona lo pida en voz baja y pegado al labio.",5],
@@ -3153,7 +2887,7 @@ COUPLE_LEVELS[4].cards.push(
    más se juegan, así que no se repiten pronto. Grupo base,
    cada grupo con su mundo y pareja con órdenes entre los dos.
    ============================================================ */
-LEVELS[3].cards.push(
+LEVELS[0].cards.push(
 ["CONFIESA","La noche que despertaste sin saber dónde estabas: reconstrúyela delante de todos, paso a paso.",4],
 ["NOMBRE","Ex con el que repetirías esta noche aunque mañana te arrepientas. Nombre, sin pensar.",4],
 ["VERDAD","Sitio más basto donde te has liado y si casi os ven. Dilo claro.",4],
@@ -3173,7 +2907,7 @@ LEVELS[3].cards.push(
 ["VERDAD","Juguetes, vendas o ataduras: ¿lo has probado o quieres probarlo? Dilo sin rodeos.",4],
 ["CONFIESA","La cita que acabó en la cama sin cenar y sin hablar casi: cuéntala desde que llegaste.",4]
 );
-LEVELS[4].cards.push(
+LEVELS[1].cards.push(
 ["CONFIESA","Tu fantasía más guarra, la que ni borracho o borracha cuentas. Hasta hoy: cuéntala entera.",5],
 ["VERDAD","Lo que más te pone en la cama y nunca pides. Dilo claro, delante de todos.",4],
 ["RETO","Describe tu postura favorita sin decir su nombre. Si el grupo no la adivina, bebe 4.",4],
@@ -3193,7 +2927,7 @@ LEVELS[4].cards.push(
 ["NOMBRE","Ex que todavía te pone nervioso o nerviosa cuando aparece. Nombre, a la primera.",4],
 ["SEÑALA","¿Quién duraría menos en la cama y encima presumiría más al día siguiente? Señalad sin piedad."]
 );
-GROUP_LEVEL_EXTRA.chicas[3].push(
+GROUP_LEVEL_EXTRA.chicas[0].push(
 ["RETO","Recita el último mensaje de un tío que reenviaste al grupo para analizarlo, con las conclusiones del comité. O bebe 5.",5],
 ["CONFIESA","¿A qué tío le has mirado el perfil hoy mismo, y al de su nueva también? Nombre y motivo real.",4],
 ["SEÑALA","Triple señalada: ¿quién llora por su ex, quién se lía y quién acaba descalza esta noche?"],
@@ -3205,7 +2939,7 @@ GROUP_LEVEL_EXTRA.chicas[3].push(
 ["CONFIESA","Tu noche descalza, tacones en la mano y maquillaje corrido, y aun así ligando: cuéntala.",4],
 ["SEÑALA","¿Quién manda capturas al grupo antes de contestar cualquier mensaje y obedece el veredicto? Señalad a la del comité."]
 );
-GROUP_LEVEL_EXTRA.chicas[4].push(
+GROUP_LEVEL_EXTRA.chicas[1].push(
 ["CONFIESA","¿Has fingido en la cama y lo contaste a tus amigas entre risas, nota incluida? ¿Qué nota sacó?",5],
 ["VERDAD","Lo que más te pone en la cama y casi nunca pides. Dilo claro, entre amigas.",4],
 ["CONFIESA","La foto más guarra que has enviado a un tío que apenas conocías: ¿sigue existiendo?",5],
@@ -3217,7 +2951,7 @@ GROUP_LEVEL_EXTRA.chicas[4].push(
 ["CONFIESA","Sitio más basto donde te has liado: baño, coche, portal. ¿Cuál, con quién y lo saben tus amigas?",4],
 ["RETO","Ordena a tus tres últimos ligues de mejor a peor, con nota y motivo, delante de todas. O bebe 5.",5]
 );
-GROUP_LEVEL_EXTRA.chicos[3].push(
+GROUP_LEVEL_EXTRA.chicos[0].push(
 ["RETO","Pulso contra un colega de la mesa, ahora mismo. El perdedor bebe 3 y confiesa su peor noche ligando.",3],
 ["CONFIESA","Tu foto de gym en el espejo que más vergüenza te da ahora: ¿para quién la subiste en realidad?",4],
 ["SEÑALA","Triple señalado: ¿quién vomita, quién se lía y quién acaba dormido en un sofá ajeno esta noche?"],
@@ -3229,7 +2963,7 @@ GROUP_LEVEL_EXTRA.chicos[3].push(
 ["CONFIESA","El «¿duermes?» que te dejaron en visto y aun así repetiste otra noche: cuenta las dos.",4],
 ["SEÑALA","¿Quién se hace el duro y no contesta mensajes para parecer interesante? Señalad al estratega."]
 );
-GROUP_LEVEL_EXTRA.chicos[4].push(
+GROUP_LEVEL_EXTRA.chicos[1].push(
 ["CONFIESA","¿Has fallado borracho en plena faena y puesto una excusa ridícula? Recítala tal cual.",5],
 ["VERDAD","Lo que más te pone en la cama y casi nunca pides. Dilo claro, entre colegas.",4],
 ["CONFIESA","La foto más guarra que has enviado a alguien que apenas conocías: ¿sigue existiendo?",5],
@@ -3241,7 +2975,7 @@ GROUP_LEVEL_EXTRA.chicos[4].push(
 ["CONFIESA","Sitio más basto donde te has liado: baño, coche, portal. ¿Cuál, con quién y lo saben tus colegas?",4],
 ["RETO","Ordena a tus tres últimas ligues de mejor a peor, con nota y motivo, delante de todos. O bebe 5.",5]
 );
-GROUP_LEVEL_EXTRA.mixto[3].push(
+GROUP_LEVEL_EXTRA.mixto[0].push(
 ["RETO","Pégate al oído de {a} y dile en voz baja qué harías si la mesa desapareciera. Si {a} no quiere, bebe 5.",5],
 ["GUERRA","Guerra total: cada bando elige representante. Duelo de brindis guarros mirando al otro bando. El que se ría, bebe 3 con su bando."],
 ["SEÑALA","Triple señalada de guerra: ¿qué chico y qué chica acaban juntos, quién llora y quién no llega a las uvas?"],
@@ -3253,7 +2987,7 @@ GROUP_LEVEL_EXTRA.mixto[3].push(
 ["CONFIESA","Brinda por tu peor decisión con el otro sexo de este año y cuéntala entera delante de todos.",4],
 ["GUERRA","Duelo chico contra chica: miradas sin reírse, pegados si los dos quieren. El primero que se ría, bebe 3."]
 );
-GROUP_LEVEL_EXTRA.mixto[4].push(
+GROUP_LEVEL_EXTRA.mixto[1].push(
 ["GUERRA","Guerra de honestidad: ellas beben si han fingido alguna vez, ellos si han exagerado su número. Sin esconderse."],
 ["SEÑALA","Chicas, señalad al chico con más pinta de animal en la cama. Chicos, a la chica con más pinta de fiera. Los señalados beben 2."],
 ["VERDAD","Lo que más te pone y casi nunca pides, dicho mirando a alguien del otro sexo sin apartar la mirada.",4],
@@ -3265,7 +2999,7 @@ GROUP_LEVEL_EXTRA.mixto[4].push(
 ["SEÑALA","Señalad a quien del otro sexo tenga la fantasía más basto de la mesa. Que suelte una pista o beba 3."],
 ["CONFIESA","Sitio más basto donde te has liado y si casi os ven. Delante de todos, sin recortar.",4]
 );
-COUPLE_LEVELS[3].cards.push(
+COUPLE_LEVELS[0].cards.push(
 ["TOCA","Orden nueva: hasta la próxima carta, {a} solo puede hablarte pegado a tu labio y en voz baja.",4],
 ["RETO","Orden para ti: ponte encima de {a} y dale tres órdenes suaves para esta noche, una al oído y dos mirándole.",4],
 ["VERDAD","¿Qué orden quieres darme esta noche, encima o al oído? Dila mirándome y que conste.",4],
@@ -3285,7 +3019,7 @@ COUPLE_LEVELS[3].cards.push(
 ["TOCA","Orden para {a}: siéntate de espaldas en mis piernas y dime al oído qué quieres ahora.",4],
 ["RETO","A partir de ahora, las manos quietas: solo voz baja, labios cerca y mirada fija.",3]
 );
-COUPLE_LEVELS[4].cards.push(
+COUPLE_LEVELS[1].cards.push(
 ["TOCA","Orden final: encima de {a}, sin manos, pegado a su labio, dale tu orden completa para esta noche.",5],
 ["RETO","Orden para {a}: manda tú el ritmo desde encima y dime en voz baja cuándo puedo tocarte.",5],
 ["VERDAD","Ritmo, fuerza y sitio: tu orden completa para {a} esta noche, sin recortar nada.",5],
@@ -3314,7 +3048,7 @@ COUPLE_LEVELS[4].cards.push(
    ============================================================ */
 
 /* ---------- SIN FILTROS · Destrucción y BASTO ---------- */
-LEVELS[3].cards.push(
+LEVELS[0].cards.push(
 ["CONFIESA","La persona con la que más te has obsesionado sin que pasara casi nada. Nombre y hasta dónde llegó tu locura."],
 ["NOMBRE","Si esta noche tuvieras que desaparecer con alguien de fuera de esta mesa, ¿a quién llamarías primero? Nombre o bebe 4.",4],
 ["VERDAD","¿Has vuelto con alguien solo por el sexo sabiendo que era mala idea? ¿Cuántas veces caíste?"],
@@ -3328,7 +3062,7 @@ LEVELS[3].cards.push(
 ["SEÑALA","Triple señalada: quién liga esta noche, quién llora por un ex y quién acaba en casa de alguien."],
 ["VERDAD","¿Con cuántas personas de tu agenda has tenido algo? Número real, contando en voz alta o bebe 4.",4]
 );
-LEVELS[4].cards.push(
+LEVELS[1].cards.push(
 ["CONFIESA","Tu fantasía más basto con una persona real de tu vida. Nombre, sitio y qué pasaría. Sin maquillar nada."],
 ["RETO","Di en voz alta, mirando a quien elija el grupo, la frase más guarra que le dirías a tu ligue en el momento clave. O bebe 5.",5],
 ["NOMBRE","La persona que más te ha puesto en tu vida. Nombre y qué hacía que te volvía loco o loca."],
@@ -3344,7 +3078,7 @@ LEVELS[4].cards.push(
 );
 
 /* ---------- PAREJA · Destrucción y BASTO (órdenes, tocar, preguntas) ---------- */
-COUPLE_LEVELS[3].cards.push(
+COUPLE_LEVELS[0].cards.push(
 ["TOCA","Orden: a partir de ahora, todo lo que me digas, pegado a mi labio y en voz baja. Empieza diciéndome qué quieres esta noche.",4],
 ["VERDAD","¿Qué es lo que más te pone de mí cuando estamos a solas y nunca me lo has dicho así de claro?",3],
 ["RETO","Orden para {a}: siéntate, no te muevas y escucha mi plan completo para esta noche sin interrumpir.",4],
@@ -3356,7 +3090,7 @@ COUPLE_LEVELS[3].cards.push(
 ["TOCA","Orden: de espaldas a mí, quieto o quieta, mientras te digo al oído todo lo que va a pasar.",4],
 ["VERDAD","¿Qué parte de mi cuerpo te vuelve loco o loca y qué quieres hacer con ella esta noche?",3]
 );
-COUPLE_LEVELS[4].cards.push(
+COUPLE_LEVELS[1].cards.push(
 ["TOCA","Orden basto: contra la pared, muy pegados, sin manos al principio, y me dices exactamente cómo quieres que siga.",5],
 ["CONFIESA","Tu fantasía más basto conmigo, entera: sitio, orden y cómo acaba. Sin bajar la mirada.",5],
 ["RETO","A partir de ahora todo se hace encima del otro y hablando bajito al oído. Quien rompa la orden, bebe 3.",5],
@@ -3558,7 +3292,7 @@ COUPLE_EVENTS.push(
 );
 
 /* ---------- MIXTO · guerra chicos contra chicas ---------- */
-GROUP_LEVEL_EXTRA.mixto[3].push(
+GROUP_LEVEL_EXTRA.mixto[0].push(
 ["GUERRA","Ellos contra ellas: ¿quién liga más en esta mesa? Cada bando defiende a su campeón o campeona. El bando perdedor bebe 2."],
 ["NOMBRE","Del otro sexo de la mesa, ¿quién te pone más? Nombre y a la cara, o bebe 4.",4],
 ["SEÑALA","¿Qué pareja de la mesa acabaría liándose si la noche se tuerce? Señalad a los dos."],
@@ -3566,7 +3300,7 @@ GROUP_LEVEL_EXTRA.mixto[3].push(
 ["RETO","Dile a {a}, del otro sexo, tu frase más atrevida mirándole a los ojos. Sin reírte o bebe 4.",4],
 ["VERDAD","¿Has deseado a alguien de esta mesa del otro sexo? Nombre o bebe 4.",4]
 );
-GROUP_LEVEL_EXTRA.mixto[4].push(
+GROUP_LEVEL_EXTRA.mixto[1].push(
 ["GUERRA","Ellos contra ellas: cada bando dice qué es lo que más le pone del otro. El bando que se raje, bebe 3."],
 ["NOMBRE","Si esta noche desaparecieras con alguien de la mesa, ¿con quién? Nombre, delante de todos.",5],
 ["RETO","Susúrrale a {a} lo que le harías si estuvierais solos. Si {a} quiere oírlo. O bebe 5.",5],
@@ -3630,7 +3364,7 @@ GROUP_RANKING.mixto.push(
 );
 
 /* ---------- SOLO CHICOS · colegas, sin mal rollo ---------- */
-GROUP_LEVEL_EXTRA.chicos[3].push(
+GROUP_LEVEL_EXTRA.chicos[0].push(
 ["SEÑALA","¿Quién de aquí ha estado con más tías de verdad, sin adornarlo? Señalad y que diga el número."],
 ["CONFIESA","La tía que más te ha puesto en tu vida y nunca pasó nada. Nombre y por qué no pasó."],
 ["RETO","Competición rápida: pulso contra {a}. El perdedor bebe 3 y aguanta las risas.",3],
@@ -3638,7 +3372,7 @@ GROUP_LEVEL_EXTRA.chicos[3].push(
 ["SEÑALA","¿Quién es el más flipado ligando de la mesa? Señalad y que presuma o beba 2."],
 ["CONFIESA","Tu mayor ridículo intentando ligar. Entero, con el final que te persigue."]
 );
-GROUP_LEVEL_EXTRA.chicos[4].push(
+GROUP_LEVEL_EXTRA.chicos[1].push(
 ["CONFIESA","Tu noche más basto con una tía: sitio, cómo empezó y cómo acabó. Sin adornarlo."],
 ["SEÑALA","¿Quién crees que es el más basto en la cama de la mesa? Señalad y que confirme con un detalle o beba 3."],
 ["VERDAD","¿Qué es lo más guarro que te ha pedido una tía y dijiste que sí?"],
@@ -3702,7 +3436,7 @@ GROUP_RANKING.chicos.push(
 );
 
 /* ---------- SOLO CHICAS · amigas, sin mal rollo ---------- */
-GROUP_LEVEL_EXTRA.chicas[3].push(
+GROUP_LEVEL_EXTRA.chicas[0].push(
 ["SEÑALA","¿Quién de aquí ha estado con más tíos de verdad, sin adornarlo? Señalad y que diga el número."],
 ["CONFIESA","El tío que más te ha puesto en tu vida y nunca pasó nada. Nombre y por qué no pasó."],
 ["SEÑALA","¿Quién es la más dramática con un ligue de la mesa? Señalad y que haga su escena en 10 segundos."],
@@ -3710,7 +3444,7 @@ GROUP_LEVEL_EXTRA.chicas[3].push(
 ["SEÑALA","¿Quién liga más de la mesa y encima hace como que no? Señalad y que aguante."],
 ["CONFIESA","Tu mayor ridículo intentando ligar. Entero, con el final que te persigue."]
 );
-GROUP_LEVEL_EXTRA.chicas[4].push(
+GROUP_LEVEL_EXTRA.chicas[1].push(
 ["CONFIESA","Tu noche más basto con un tío: sitio, cómo empezó y cómo acabó. Sin adornarlo."],
 ["SEÑALA","¿Quién crees que es la más basta en la cama de la mesa? Señalad y que confirme con un detalle o beba 3."],
 ["VERDAD","¿Qué es lo más guarro que te ha pedido un tío y dijiste que sí?"],
@@ -3773,6 +3507,195 @@ GROUP_RANKING.chicas.push(
 "Quién acabará peor la noche: ordenad de peor a mejor final."
 );
 
+
+/* ============================================================
+   v12 — DOS NIVELES Y PUNTO: Destrucción de entrada, ya a palo,
+   y BASTO sin vuelta atrás. Fuera Fuerte, Muy guarro y Sin
+   piedad en grupo, pareja y extras: de sus cartas solo sobrevive
+   lo reescrito a lo bestia aquí abajo, en Destrucción, con
+   nombres de la mesa ({a} y {b}) para que sea concreto.
+   Ranking reforzado: de 20 a 48 por grupo.
+   ============================================================ */
+
+/* --- Grupo base · Destrucción: lo mejor de los niveles flojos, reescrito --- */
+LEVELS[0].cards.push(
+["CONFIESA","Tu casi algo de siempre: nombre, y por qué sigues cayendo. Que {a} te interrogue hasta que salga la verdad entera.",4],
+["NOMBRE","¿Con quién de esta mesa te liarías esta noche si mañana nadie se acordara de nada? Nombre a la cara o bebe 4.",4],
+["SEÑALA","¿Quién de la mesa tiene más pinta de ser una bestia en la cama? Señalad a la vez y que defienda su fama."],
+["VERDAD","Mira a {a}: ¿has pensado alguna vez en {a} de forma guarra? Sí o no, sin reírte. Si te ríes, bebe 3.",3],
+["CONFIESA","La última foto comprometida que mandaste: ¿a quién, cuándo y sigue existiendo? Que {b} decida si te cree o bebes 4.",4],
+["RETO","Actúa tu peor ghosting: {a} hace de la víctima y tú das tu excusa más cobarde a la cara. O bebe 4.",4],
+["SEÑALA","¿Quién liga el doble de lo que admite? Señalad y que suelte su número o beba 3."],
+["VERDAD","¿Has stalkeado a un ex esta semana hasta llegar a fotos de hace años? Confiesa hasta dónde bajaste.",3],
+["CONFIESA","El sueño más guarro que has tenido con alguien conocido: ¿quién era y qué pasaba? Sin recortar.",4],
+["NOMBRE","Si {a} y tú estuvierais solos y borrachos esta noche, ¿pasaría algo? Responde mirando a {a}, sin apartar la vista.",4],
+["SEÑALA","¿Quién se pone más peligroso o peligrosa con dos copas: cariñoso, valiente y sin vergüenza? Señalad."],
+["CONFIESA","Lo más atrevido que has hecho solo por gustarle a alguien y que hoy te da vergüenza contar. Cuéntalo.",3],
+["VERDAD","¿Has usado a alguien para darle celos a otra persona? ¿Funcionó o te salió el tiro por la culata?",3],
+["RETO","Recita el mensaje borracho más vergonzoso que has enviado, como si lo leyeras ahora. {a} pone la voz de quien lo recibió. O bebe 4.",4],
+["SEÑALA","¿Quién tiene un ligue secreto ahora mismo y no lo ha contado ni a su mejor amigo de esta mesa? Señalad."],
+["CONFIESA","Tu lío más vergonzoso: nombre o inicial, dónde fue y por qué aún te persigue. Que {a} vote si merece trago extra.",4],
+["VERDAD","¿Qué es lo que más te pone y casi nunca dices en voz alta? Dilo ahora, delante de {a} y {b}.",4],
+["NOMBRE","Nombre que te viene a la cabeza cuando dicen «tu casi algo». Sin pensar, y luego explica por qué sigue ahí.",3],
+["SEÑALA","¿Quién acabaría besando a un desconocido esta noche si la fiesta se tuerce? Señalad sin piedad."],
+["CONFIESA","¿Has revisado el móvil de alguien sin permiso buscando algo concreto? ¿Lo encontraste?",3],
+["RETO","Brinda por la persona con la que peor te portaste ligando y di qué le dirías hoy. O bebe 3.",3],
+["VERDAD","¿Has fingido interés por alguien solo por no dormir solo o sola esa noche? Cuenta cómo acabó.",4],
+["SEÑALA","Entre {a} y {b}, ¿quién liga más y quién miente mejor sobre ello? Señalad a uno para cada cosa."],
+["CONFIESA","La cosa más guarra que has buscado en internet esta semana. Título aproximado, sin enseñar el móvil.",4]
+);
+
+/* --- Pareja · Destrucción: órdenes y preguntas, reescritas a lo bestia --- */
+COUPLE_LEVELS[0].cards.push(
+["TOCA","Orden: a partir de ahora, todo lo que digas a {a} se lo dices pegado a su labio. Empieza confesando qué quieres esta noche.",4],
+["CONFIESA","El recuerdo vuestro que más te calienta solo de pensarlo: cuéntalo despacio, mirando a {a}, sin saltarte la parte buena.",4],
+["VERDAD","¿Qué quieres que {a} te haga esta noche y nunca te atreves a pedir? Pídelo ahora, a la cara.",4],
+["TOCA","Si {a} quiere, siéntate encima y quédate ahí una ronda entera, mirándole. Sin manos, solo mirada.",4],
+["RETO","Orden para {a}: tres órdenes para esta noche, una encima, una al oído y una sin manos. Que diga sí a cada una.",4],
+["CONFIESA","¿Cuándo te diste cuenta de que {a} te ponía de verdad? Cuenta ese momento con todo el detalle.",3],
+["VERDAD","¿Cómo quieres que {a} te despierte mañana? Descríbelo como quieres que pase, paso a paso.",4],
+["TOCA","Abraza a {a} por detrás, pegados, y susúrrale al oído lo que le vas a hacer esta noche. Despacio.",4],
+["RETO","A partir de ahora hablas solo en voz baja y al oído de {a} hasta la siguiente carta. Empieza con tu deseo más basto.",4],
+["CONFIESA","¿Qué parte del cuerpo de {a} te obsesiona y qué te gustaría hacer con ella esta noche?",4],
+["VERDAD","Tu fantasía con {a} que aún no habéis probado: entera, sin recortar ni una parte.",5],
+["TOCA","Si {a} acepta, bésale el cuello despacio hasta que te diga basta. Sin manos.",4],
+["RETO","Manda tú: dile a {a} dónde quieres que te bese ahora, pegado a su labio y sin apartar la mirada.",3],
+["CONFIESA","Lo más guarro que habéis hecho juntos y quieres repetir esta noche. Dilo mirando a {a}.",4],
+["VERDAD","¿Qué hace {a} sin darse cuenta que te vuelve loco o loca? Díselo y que lo repita ahora.",3],
+["TOCA","Orden: encima de {a}, frente a frente, dile tu orden más atrevida para esta noche. Que la cumpla o beba 4.",4],
+["RETO","Roleplay rápido: desconocidos en un bar que se desean. Ligad un minuto como si no os conocierais.",3],
+["CONFIESA","¿Qué quieres que {a} sepa de ti en la cama que aún no le has contado? Hoy sale.",4],
+["VERDAD","Si esta noche solo hubiera una ronda, ¿qué le pedirías a {a}? Pídelo ya.",4],
+["TOCA","Si {a} quiere, recorre su espalda con las manos despacio mientras le cuentas tu plan para esta noche al oído.",4],
+["RETO","Nueva norma: cada respuesta se da encima de la otra persona. Empieza tú respondiendo qué te pone más de {a}.",4],
+["CONFIESA","La noche vuestra que repetirías tal cual: cuéntala y di qué harías aún más basto hoy.",4],
+["VERDAD","¿Dónde quieres que {a} te toque más a menudo y cómo? Señálalo y explícalo.",3],
+["TOCA","Pega tu frente a la de {a}, mirándoos, y dile en voz baja tu deseo más fuerte. Sin reíros.",3]
+);
+
+/* --- Extras por grupo · Destrucción, con nombres de la mesa --- */
+GROUP_LEVEL_EXTRA.mixto[0].push(
+["GUERRA","Ellos contra ellas: cada bando elige a su campeón o campeona ligando. Debate a gritos; el bando perdedor bebe 2."],
+["NOMBRE","Mira a los del otro sexo de la mesa: di tu top 3 en voz alta o bebe 4.",4],
+["SEÑALA","¿Qué chico y qué chica de la mesa acabarían liándose si la noche se tuerce? Señalad a la pareja."],
+["CONFIESA","Confiesa tu casi algo del otro sexo que nadie de la mesa conoce: nombre y por qué no pasó nada… o pasó.",4],
+["RETO","Elige a alguien del otro sexo de la mesa y dile qué te pone de esa persona, a la cara. Sin reírte o bebe 3.",3],
+["VERDAD","¿Con quién del otro sexo de tu entorno repetirías sin dudarlo? Nombre delante de todos.",4],
+["SEÑALA","¿Quién de ellos y quién de ellas tienen más química sin admitirlo? Señalad a los dos a la vez."],
+["GUERRA","Guerra de confesiones: ellos dicen qué les pone de ellas y ellas qué les pone de ellos. Quien se raje, bebe 2."]
+);
+GROUP_LEVEL_EXTRA.chicos[0].push(
+["SEÑALA","¿Quién de vosotros exagera más su número delante de los colegas? Señalad y que confiese el de verdad o beba 3."],
+["CONFIESA","Tu peor noche ligando: la que cuentas solo cuando estás muy borracho. Que {a} decida si es tan mala como dices.",4],
+["VERDAD","¿Has vuelto con una ex solo por el sexo sabiendo que era mala idea? ¿Cuántas veces caíste?",3],
+["RETO","Actúa tu llamada de las 4 de la mañana a tu casi algo. {a} hace de ella y te cuelga. O bebe 4.",4],
+["SEÑALA","¿Quién tiene la galería más comprometida de la mesa? Señalad, que beba y no enseñe nada."],
+["CONFIESA","La foto más guarra que has enviado a una tía que apenas conocías: ¿sigue existiendo o la borraron?",4],
+["VERDAD","¿Has fingido que te gustaba algo en la cama por no cortar el rollo? ¿Qué era?",4],
+["NOMBRE","Crush que ninguno de tus colegas sospecha: inicial y qué te hace cuando aparece. Que {b} intente adivinarla.",4]
+);
+GROUP_LEVEL_EXTRA.chicas[0].push(
+["SEÑALA","¿Quién de vosotras exagera más contando un ligue en el grupo? Señalad y que cuente la versión real."],
+["CONFIESA","Tu casi algo de siempre: nombre, y por qué sigues cayendo. Que {a} te interrogue como en el grupo de WhatsApp.",4],
+["VERDAD","¿Has vuelto con un ex solo por el sexo sabiendo que era mala idea? ¿Cuántas veces caíste?",3],
+["RETO","Actúa tu audio de las 4 de la mañana a tu casi algo. {a} hace de él y te deja en visto. O bebe 4.",4],
+["SEÑALA","¿Quién tiene el chat más comprometido de la mesa? Señalad, que beba y no enseñe nada."],
+["CONFIESA","La foto más guarra que has enviado a un tío que apenas conocías: ¿sigue existiendo o la borraron?",4],
+["VERDAD","¿Has fingido interés por un tío solo por no volver sola a casa? Cuenta cómo acabó.",4],
+["NOMBRE","Crush que ninguna de tus amigas sospecha: inicial y qué te hace cuando aparece. Que {b} intente adivinarlo.",4]
+);
+
+/* --- RANKING reforzado: +28 por grupo --- */
+GROUP_RANKING.mixto.push(
+"Ordenad la mesa de más a menos probable que acabe en casa de alguien esta noche.",
+"Ranking de quién tiene más tensión sin resolver con alguien de esta mesa. Nombres.",
+"De más a menos peligroso o peligrosa con el móvil borracho: stories, audios y «¿duermes?».",
+"Con {a} y {b} de jueces: ordenad quién liga mejor en persona y quién solo por chat.",
+"Ordenad de más a menos guarro o guarra hablando en la intimidad, según la mesa.",
+"Ranking de quién se enamora antes y lo niega más fuerte.",
+"De más a menos ex tóxico o tóxica que ha tenido cada uno. Historias cortas.",
+"¿Quién acabaría antes bailando encima de una mesa? Ordenad de antes a después.",
+"Ordenad de más a menos probable que escriba a su ex esta noche.",
+"Ranking de quién miente mejor sobre su número. El primero confiesa el suyo o bebe 3.",
+"De más a menos vergüenza ajena ligando: frases, bailes y miradas.",
+"Ordenad la mesa de más a menos pinta de ser el mejor o la mejor en la cama.",
+"Ranking de quién tiene el chat más comprometido ahora mismo. Sin enseñar móviles.",
+"De más a menos drama cuando le dejan en visto: del que pasa al que manda 14 mensajes.",
+"Ordenad de más a menos probable que se líe con un desconocido esta noche.",
+"Ranking de quién aguanta más sin confesar su casi algo. El primero lo suelta o bebe.",
+"De más a menos flipado o flipada contando su última noche.",
+"Ordenad de más a menos probable que despierte en casa ajena mañana.",
+"Ranking de quién pone más de la mesa según el otro sexo. Que vote el otro bando.",
+"De más a menos celoso o celosa en secreto, aunque lo niegue.",
+"Ordenad de más a menos probable que acabe llorando de risa o de drama esta noche.",
+"Ranking de quién tiene peor gusto eligiendo ligues. Ejemplos o no vale.",
+"De más a menos probable que mande un audio borracho del que se arrepienta.",
+"Ordenad la mesa de más a menos «esta noche la lía seguro».",
+"Ranking de quién se hace más el duro o la dura sin contestar mensajes.",
+"De más a menos probable que acabe besando a alguien de esta mesa.",
+"Ordenad de más a menos historial comprometido en el móvil. Solo ordenad, nada de enseñar.",
+"Ranking final de la noche: quién se va a casa más contento o contenta. Apostad."
+);
+GROUP_RANKING.chicos.push(
+"Ordenad de más a menos postureo de gym que no se corresponde con la realidad.",
+"Ranking de quién liga más fuera del grupo, sin exagerar, que os conocéis.",
+"De más a menos probable que escriba «¿duermes?» esta noche y mañana lo niegue.",
+"Con {a} de juez: ordenad quién cuenta la noche más exagerada delante de los colegas.",
+"Ordenad de más a menos frase de ligar que da vergüenza ajena. La peor se recita.",
+"Ranking de quién pone la excusa más ridícula cuando no rinde borracho.",
+"De más a menos crush secreto con una amiga del grupo. Iniciales si hace falta.",
+"Ordenad de más a menos peligro mandando audios al grupo de colegas borracho.",
+"Ranking de quién miente más sobre su número. El primero confiesa o bebe 3.",
+"De más a menos probable que se duerma en un sofá ajeno esta noche.",
+"Ordenad de más a menos apuestas tontas perdidas este año. La peor se cuenta.",
+"Ranking de quién se hace más el duro sin contestar a una tía que le gusta.",
+"De más a menos historial comprometido en el móvil. Sin enseñar nada.",
+"Ordenad de más a menos probable que acabe en casa de su ex esta noche.",
+"Ranking de quién liga mejor por chat y peor en persona.",
+"De más a menos vergüenza ajena bailando para ligar.",
+"Ordenad de más a menos probable que mande un audio borracho a su casi algo.",
+"Ranking de quién tiene peor gusto eligiendo ligues. Ejemplos.",
+"De más a menos flipado contando el gym, el coche o el dinero.",
+"Ordenad de más a menos probable que acabe llorando de risa esta noche.",
+"Ranking de quién aguanta más copas sin liarla. El primero brinda.",
+"De más a menos celoso en secreto aunque vaya de sobrado.",
+"Ordenad de más a menos probable que se líe con una desconocida esta noche.",
+"Ranking de quién tiene la galería más comprometida. Solo ordenad.",
+"De más a menos dramático cuando le dejan en visto.",
+"Ordenad la mesa de más a menos «esta noche la lía seguro».",
+"Ranking de quién se enamora antes y lo niega delante de los colegas.",
+"Ordenad de más a menos probable que despierte sin saber dónde está mañana."
+);
+GROUP_RANKING.chicas.push(
+"Ordenad de más a menos indirectas de story por semana. ¿Para quién era la última?",
+"Ranking de quién liga más fuera del grupo, sin exagerar, que os conocéis.",
+"De más a menos capturas al grupo antes de contestar: quién no contesta nada sin comité.",
+"Con {a} de jueza: ordenad quién cuenta el ligue más exagerado en el grupo.",
+"Ordenad de más a menos «amiga, date cuenta» soltados este mes. El mejor se repite.",
+"Ranking de quién llora antes borracha por el mismo de siempre. Nombre del susodicho.",
+"De más a menos stalkeo al ex esta semana. Hasta qué año bajasteis.",
+"Ordenad de más a menos probable que acabe escribiendo a su ex esta noche.",
+"Ranking de quién finge mejor que no le gusta quien le gusta. Que lo niegue ahora.",
+"De más a menos mensajes escritos y borrados a las 4 de la mañana.",
+"Ordenad de más a menos pinta de liarla en el baño de la discoteca, en manada.",
+"Ranking de quién tiene el chat más comprometido. Sin enseñar móviles.",
+"De más a menos dramática cuando le dejan en visto.",
+"Ordenad de más a menos probable que escriba «¿duermes?» esta noche.",
+"Ranking de quién liga mejor por chat y peor en persona.",
+"De más a menos vergüenza ajena ligando borracha.",
+"Ordenad de más a menos probable que acabe en casa de su ex.",
+"Ranking de quién tiene peor gusto eligiendo ligues. Ejemplos.",
+"De más a menos flipada con su crush del grupo de los chicos.",
+"Ordenad de más a menos probable que acabe llorando de risa esta noche.",
+"Ranking de quién aguanta más sin confesar su casi algo. La primera lo suelta o bebe.",
+"De más a menos celosa en secreto aunque vaya de sobrada.",
+"Ordenad de más a menos probable que se líe con un desconocido esta noche.",
+"Ranking de quién tiene la galería más comprometida. Solo ordenad.",
+"De más a menos audio borracho enviado y arrepentido al despertar.",
+"Ordenad la mesa de más a menos «esta noche la lía seguro».",
+"Ranking de quién se enamora antes y lo niega delante de las amigas.",
+"Ordenad de más a menos probable que despierte en casa ajena mañana."
+);
 
 /* Sin duplicadas: se limpia cada mazo y los extras de grupo contra su base. */
 (function(){
@@ -3851,10 +3774,10 @@ function activeLevels(){ return coupleMode ? COUPLE_LEVELS : LEVELS; }
 var turn = 0, mode = "filtros", level = 0, drawn = 0, busy = false, soundOn = true;
 var coupleSection = "todo"; /* todo | tocar | preguntas | retos */
 var COUPLE_SECTIONS = [
-  {id:"todo",      ico:"🔥", name:"Todo junto", desc:"Mezcla de todo, con órdenes"},
-  {id:"tocar",     ico:"✋", name:"Tocar",      desc:"Órdenes pegadas: encima, al oído, sin manos"},
-  {id:"preguntas", ico:"💬", name:"Preguntas",  desc:"Íntimas y bastas"},
-  {id:"retos",     ico:"🎯", name:"Retos",      desc:"Órdenes y retos entre vosotros"}
+  {id:"todo",      ico:"flame", name:"Todo junto", desc:"Mezcla de todo, con órdenes"},
+  {id:"tocar",     ico:"heart", name:"Tocar",      desc:"Órdenes pegadas: encima, al oído, sin manos"},
+  {id:"preguntas", ico:"chat", name:"Preguntas",  desc:"Íntimas y bastas"},
+  {id:"retos",     ico:"target", name:"Retos",      desc:"Órdenes y retos entre vosotros"}
 ];
 function sectionOfCard(c){
   if(c[0]==="TOCA") return "tocar";
@@ -3921,7 +3844,7 @@ function tone(freq, dur, type, slideTo, delay, vol){
     o.start(t0); o.stop(t0+dur+0.02);
   }catch(e){}
 }
-function sfxDraw(){ var b=300+((mode==="filtros"||mode==="pareja")?level*75:0);
+function sfxDraw(){ var b=300+((mode==="filtros"||mode==="pareja")?level*170:0);
   tone(b,.18,"triangle",b*2.2,0,.10); tone(b*2,.14,"sine",b*3,.06,.07); }
 function sfxBasto(){ tone(115,.55,"sawtooth",36,0,.15); tone(58,.75,"sine",30,.04,.2); tone(880,.16,"square",null,.02,.045); }
 function sfxDrink(){ tone(420,.22,"sine",140,0,.14); tone(300,.2,"sine",110,.12,.12); }
@@ -3939,6 +3862,27 @@ var homeView=$("homeView"), gameView=$("gameView"), cardEl=$("card"),
     drawBtn=$("drawBtn"), drawLabel=$("drawLabel"), btnRow=$("btnRow"),
     upBtn=$("upBtn"), deckInfo=$("deckInfo"),
     toast=$("toast"), toastBig=$("toastBig"), toastSmall=$("toastSmall"), flash=$("flash"), timerEl=$("timer"), wdExtra=$("wdExtra");
+
+var ICONS = {
+  flame:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+  ghost:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5v10.5l2.6-2.6 2.4 2.4 2.5-2.5 2.5 2.5 2.4-2.4 2.6 2.6V10A7.5 7.5 0 0 0 12 2.5z"/><path d="M9.2 10h.01M14.8 10h.01" stroke-width="2.8"/></svg>',
+  wheel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></svg>',
+  hearts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19.5S2.8 15.7 2.8 11.4A3.7 3.7 0 0 1 9 9a3.7 3.7 0 0 1 6.2 2.4c0 4.3-6.2 8.1-6.2 8.1z"/><path d="M15.5 9.8a3.4 3.4 0 0 1 5.7 2.4c0 3.9-5.7 7.3-5.7 7.3"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  crosshair:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  swords:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.5 15 14M19.5 3.5 9 14"/><path d="M14 9.5 19.5 15l-1.8 1.8L12.2 11.3M10 9.5 4.5 15l1.8 1.8 5.5-5.5"/><path d="m17 17 3.5 3.5M7 17l-3.5 3.5"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4a3 3 0 0 0 3.2 4.5M17 5.5h3a3 3 0 0 1-3.2 4.5"/><path d="M12 14v3.5M8.5 20.5h7M10 17.5h4l.6 3H9.4z"/></svg>',
+  scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V20M8 20.5h8M12 6H5.5M12 6h6.5"/><path d="M5.5 6 3 11.5a3.4 3.4 0 0 0 5 0zM18.5 6 16 11.5a3.4 3.4 0 0 0 5 0z"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  timer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h5M12 5.5v3"/><circle cx="12" cy="14" r="7.5"/><path d="M12 10.5V14l2.5 1.8"/></svg>',
+  pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.8 3.6a2.1 2.1 0 0 1 3 3L8.5 17.9 4 19.5l1.6-4.5z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M15.5 5.4a3.5 3.5 0 0 1 0 6.2M17.8 14.2A6.2 6.2 0 0 1 21.2 20"/></svg>',
+  beer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h11V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20z"/><path d="M16.5 11h2.2a2.8 2.8 0 0 1 0 5.6h-2.2"/><path d="M5.5 8.5a2.6 2.6 0 0 1 .6-5.1 3.4 3.4 0 0 1 6-1.2 3 3 0 0 1 4.4 2.4 2.4 2.4 0 0 1 0 3.9"/></svg>',
+  cocktail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h17L12 13z"/><path d="M12 13v7M7.5 20.5h9"/><path d="M16.5 4.5 19 2"/></svg>'
+};
+function icon(name){ return ICONS[name] || ICONS.flame; }
 
 var flameSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
 var glassSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14l-1.6 7.2a5 5 0 0 1-4.9 3.8h-.9a5 5 0 0 1-5-3.8L5 3Z"/><path d="M12 14v6"/><path d="M8 21h8"/></svg>';
@@ -3981,7 +3925,7 @@ function renderPlayers(){
     var row = document.createElement("div"); row.className="player-row";
     row.innerHTML = '<span class="pos">'+(i+1)+'</span>' +
       '<input type="text" maxlength="18" value="'+esc(p.name)+'" placeholder="Escribe un nombre" aria-label="Nombre '+(i+1)+', toca para escribirlo" autocomplete="off" enterkeyhint="done">' +
-      '<span class="pencil" aria-hidden="true">✎</span>' +
+      '<span class="pencil" aria-hidden="true">'+icon("pencil")+'</span>' +
       (coupleMode ? '' : '<button class="remove" type="button" aria-label="Quitar a '+esc(pname(i))+'">×</button>');
     var input = row.querySelector("input");
     /* El nombre se guarda AL TECLEAR: turnos, cartas y ruleta lo usan ya. */
@@ -4044,8 +3988,8 @@ function renderModes(){
     if(m.id==="paranoia") meta = (adaptPool(PARANOIA).length+GROUP_PARANOIA_EXTRA[groupType].length)+" preguntas";
     if(m.id==="patata") meta = (PATATA.length+GROUP_PATATA_EXTRA[groupType].length)+" categorías · 10 s";
     var b=document.createElement("button");
-    b.type="button"; b.className="mode"+(m.featured?" featured":"");
-    b.innerHTML = '<span class="m-ico" aria-hidden="true">'+m.ico+'</span>' +
+    b.type="button"; b.className="mode"+(m.featured?" featured":m.big?" big":"");
+    b.innerHTML = '<span class="m-ico" aria-hidden="true">'+icon(m.ico)+'</span>' +
       '<span class="m-name">'+esc(m.name)+'</span><span class="m-meta">'+esc(meta)+'</span>';
     b.addEventListener("click", function(){ startMode(m.id); });
     grid.appendChild(b);
@@ -4060,8 +4004,9 @@ function renderSections(){
     b.type="button";
     b.className="section-btn"+(s.id==="todo"?" wide":"")+(s.id===coupleSection?" active":"");
     b.setAttribute("aria-pressed", s.id===coupleSection?"true":"false");
-    b.innerHTML = '<span class="s-ico" aria-hidden="true">'+s.ico+'</span>'+esc(s.name)+
-      '<small>'+esc(s.desc)+' · '+couplePool(level,s.id).length+' en '+esc(COUPLE_LEVELS[level].name)+'</small>';
+    b.innerHTML = '<span class="s-ico" aria-hidden="true">'+icon(s.ico)+'</span>'+esc(s.name)+
+      '<small>'+couplePool(level,s.id).length+' cartas</small>';
+    b.title = s.desc;
     b.addEventListener("click", function(){
       if(busy || s.id===coupleSection) return;
       coupleSection=s.id;
@@ -4080,7 +4025,7 @@ function renderLevels(){
     b.setAttribute("aria-pressed", i===level?"true":"false");
     var poolL = coupleMode ? couplePool(i) : adaptPool(l.cards, function(c){ return c[1]; }).concat(GROUP_LEVEL_EXTRA[groupType][i]);
     var keyL = coupleMode ? "cp"+i+"-"+coupleSection : pre+i+"-"+groupType;
-    b.innerHTML = '<span class="name">'+l.name+'</span><span class="meta"><span class="flames">'+
+    b.innerHTML = '<span class="name">'+l.name+'</span><span class="hint2">'+esc(l.hint)+'</span><span class="meta"><span class="flames">'+
       flameSVG+flameSVG+flameSVG+flameSVG+flameSVG+'</span>'+(decks[keyL]?deckLeft(keyL):poolL.length)+' quedan</span>';
     b.addEventListener("click", function(){
       if(busy || i===level) return;
@@ -4090,12 +4035,11 @@ function renderLevels(){
     });
     grid.appendChild(b);
   });
-  $("levelHint").textContent = L[level].hint;
   if(mode==="pareja") renderSections();
 }
 function applyHeat(){
-  var heat = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat : "#c22bff";
-  var heat2 = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat2 : "#ff2e63";
+  var heat = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat : "#ff1a1a";
+  var heat2 = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat2 : "#ffb01a";
   if(mode==="ruleta"){ heat="#ff3131"; heat2="#ffb01a"; }
   if(mode==="duelo"){ heat="#ff2e63"; heat2="#ff7a1a"; }
   document.documentElement.style.setProperty("--heat", heat);
@@ -4168,8 +4112,10 @@ function renderControls(o){
   upBtn.classList.toggle("hidden", !showUp);
   btnRow.className = "btn-row" + (showUp ? "" : " hidden");
   if(showUp){
-    var upSpan = upBtn.querySelector("span");
-    if(upSpan) upSpan.textContent = "Sube el nivel";
+    var atTop = level>=activeLevels().length-1;
+    $("upLabel").textContent = atTop ? "Ya en Basto" : "Sube a Basto";
+    $("upSub").textContent = atTop ? "Sin vuelta atrás" : "Último aviso";
+    upBtn.classList.toggle("at-top", atTop);
   }
   drawLabel.textContent = mode==="ruleta" ? "Girar" : "Otra";
 }
@@ -4383,7 +4329,7 @@ function drawCard(advance){
     return;
   }
   renderScoreStrip();
-  sfxDraw(); buzz((mode==="filtros"||mode==="pareja")&&level>=4 ? [35,40,75] : [20,30,20]);
+  sfxDraw(); buzz((mode==="filtros"||mode==="pareja")&&level>=1 ? [35,40,75] : [20,30,20]);
 }
 
 
@@ -4580,7 +4526,7 @@ function invitationText(){
   if(coupleMode) return "💑 SIN FILTROS, modo pareja: preguntas guarras para dos, solo vosotros. " +
     "Te envío el archivo: ábrelo y a jugar. Si no respondes, bebes 😏";
   var g = {mixto:"grupo mixto", chicos:"solo chicos", chicas:"solo chicas"}[groupType];
-  return "🔥 SIN FILTROS: el juego de previa que empieza fuerte ("+g+"). " +
+  return "🔥 SIN FILTROS: el juego de previa que empieza a palo ("+g+"). " +
     "Te envío el archivo: ábrelo y a jugar, sin enlace ni registro. Si no respondes, bebes 😏";
 }
 function appHTML(){
@@ -4671,10 +4617,10 @@ function renderSeg(elId, items, activeIdx, onPick){
   });
 }
 var GROUPS = [
-  {id:"mixto",  ico:"👥", name:"Mixto",       desc:"Chicos contra chicas"},
-  {id:"chicos", ico:"🍺", name:"Solo chicos", desc:"Gym, postureo y barbaridades"},
-  {id:"chicas", ico:"🍸", name:"Solo chicas", desc:"Stories, capturas y confesiones"},
-  {id:"pareja", ico:"💑", name:"Pareja",      desc:"Novios · solo vosotros dos"}
+  {id:"mixto",  ico:"users", name:"Mixto",       desc:"Chicos contra chicas"},
+  {id:"chicos", ico:"beer", name:"Solo chicos", desc:"Gym, postureo y barbaridades"},
+  {id:"chicas", ico:"cocktail", name:"Solo chicas", desc:"Stories, capturas y confesiones"},
+  {id:"pareja", ico:"hearts", name:"Pareja",      desc:"Novios · solo vosotros dos"}
 ];
 function setGroup(id){
   if(groupType===id) return;
@@ -4694,7 +4640,7 @@ function renderPickers(){
   GROUPS.forEach(function(g){
     var b=document.createElement("button");
     b.type="button";
-    b.innerHTML = '<span class="g-ico" aria-hidden="true">'+g.ico+"</span>"+esc(g.name) + "<small>"+esc(g.desc)+"</small>";
+    b.innerHTML = '<span class="g-ico" aria-hidden="true">'+icon(g.ico)+"</span>"+esc(g.name) + "<small>"+esc(g.desc)+"</small>";
     b.className = groupType===g.id ? "active" : "";
     b.setAttribute("aria-pressed", groupType===g.id?"true":"false");
     b.addEventListener("click", function(){ setGroup(g.id); buzz(15); sfxDraw(); });
