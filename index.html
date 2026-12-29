@@ -245,9 +245,7 @@
   }
   .btn-primary svg{ width:22px; height:22px; }
   .btn-primary:active{ transform:scale(.975); filter:brightness(1.12); }
-  .btn-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; }
-  .btn-row.two{ grid-template-columns:1fr 1fr; }
-  .btn-row.one{ grid-template-columns:1fr; }
+  .btn-row{ display:grid; grid-template-columns:1fr; gap:.6rem; }
   .btn-ghost{
     border:1px solid var(--line); background:rgba(255,255,255,.05); backdrop-filter:blur(10px);
     border-radius:16px; padding:.85rem .5rem; min-height:3.6rem; font-weight:800; font-size:.95rem;
@@ -259,7 +257,6 @@
   .btn-ghost small{ display:block; font-size:.7rem; font-weight:700; color:#ff9d9d; }
   .btn-up{ color:#ffd9d9; border-color:rgba(255,49,49,.45); background:rgba(255,49,49,.10); }
   .btn-up svg{ color:var(--red); }
-  .btn-pass{ color:var(--muted); }
   button:disabled{ opacity:.45; pointer-events:none; }
   .foot{ display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:.78rem; color:var(--muted); font-weight:600; flex-wrap:wrap; }
   .keys{ display:none; } @media (min-width:920px){ .keys{ display:inline; } }
@@ -351,11 +348,6 @@
     background:linear-gradient(115deg,var(--heat),var(--heat2) 60%,var(--red));
     box-shadow:0 12px 34px color-mix(in srgb,var(--heat) 45%,transparent); }
   .wd-extra:active{ transform:scale(.98); }
-  .free-row{ display:grid; grid-template-columns:1fr; gap:.6rem; }
-  .btn-free{ border:1px dashed rgba(255,255,255,.35); background:rgba(255,255,255,.03); border-radius:16px; padding:.8rem .5rem;
-    min-height:3.2rem; font-weight:800; font-size:.9rem; color:var(--muted); line-height:1.2; }
-  .btn-free small{ display:block; font-size:.7rem; font-weight:700; color:#9fe8c1; }
-  .btn-free:active{ transform:scale(.97); }
 
   @media (prefers-reduced-motion:reduce){
     .marquee .track{ animation:none; }
@@ -393,7 +385,6 @@
   .question{font-size:clamp(1.9rem,7.6vw,2.8rem)}
   .instruction{font-size:1rem}
   .wd-chip{min-height:3.3rem;font-size:1.05rem;padding:.7rem 1.1rem}
-  .btn-free{min-height:3.6rem;font-size:1rem}
   .level{min-height:4.6rem}
   .level .name{font-size:1.15rem}
   @media (max-width:640px){ .mode .m-name{font-size:1.05rem} .card{min-height:380px} }
@@ -464,7 +455,7 @@
     <span class="age-badge">+18</span>
     <h2 id="gateTitle">Esto es para <span>adultos</span></h2>
     <ul class="rules-list">
-      <li><span><b>Pasar es gratis.</b> Sin explicaciones.</span></li>
+      <li><span><b>Solo adultos</b> que quieren estar aquí.</span></li>
       <li><span>Los tragos pueden ser <b>agua</b>.</span></li>
       <li><span><b>Sin grabar</b> a nadie sin permiso. Si conduces, no bebas.</span></li>
     </ul>
@@ -485,9 +476,9 @@
 
     <div class="get-row">
       <button class="get-btn main" id="downloadBtn" type="button">⬇ Descargar la app<small>Un solo archivo · sin enlace · sin internet</small></button>
-      <button class="get-btn alt" id="shareFileBtn" type="button">Pasar a un amigo<small>Por WhatsApp, como documento</small></button>
+      <button class="get-btn alt" id="shareFileBtn" type="button">Enviar a un amigo<small>Por WhatsApp, como documento</small></button>
     </div>
-    <p class="get-note">Se descarga como un archivo y se abre en cualquier móvil. Pásalo tal cual: nadie necesita enlace ni actualizar nada.</p>
+    <p class="get-note">Se descarga como un archivo y se abre en cualquier móvil. Envíalo tal cual: nadie necesita enlace ni actualizar nada.</p>
 
     <p class="step-label"><span class="step-n">1</span> ¿Quiénes sois?</p>
     <div class="group-grid" id="contextSeg" role="group" aria-label="Tipo de grupo"></div>
@@ -531,7 +522,7 @@
     <div class="score-strip" id="scoreStrip"></div>
 
     <div class="sections hidden" id="sectionsBox">
-      <p class="section-label"><span>Apartado</span><span style="letter-spacing:.05em;text-transform:none;font-weight:600;font-size:.8rem">Pase libre gratis siempre</span></p>
+      <p class="section-label"><span>Apartado</span><span style="letter-spacing:.05em;text-transform:none;font-weight:600;font-size:.8rem">Solo vosotros dos</span></p>
       <div class="section-grid" id="sectionGrid"></div>
     </div>
 
@@ -566,22 +557,13 @@
       <div class="controls">
         <button class="btn-primary" id="drawBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          <span id="drawLabel">Otra carta</span>
+          <span id="drawLabel">Otra</span>
         </button>
         <div class="btn-row" id="btnRow">
           <button class="btn-ghost btn-up" id="upBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-            <span>Sube</span>
+            <span>Sube el nivel</span>
           </button>
-          <button class="btn-ghost btn-pass" id="passBtn" type="button">
-            <span><span id="passLabel">Paso</span><small id="passSmall">bebe 2 tragos</small></span>
-          </button>
-          <button class="btn-ghost btn-pass" id="lieBtn" type="button">
-            <span>Pillado<small>bebe 3</small></span>
-          </button>
-        </div>
-        <div class="free-row">
-          <button class="btn-free" id="freeBtn" type="button">Pase libre<small>gratis, sin explicar</small></button>
         </div>
       </div>
 
@@ -613,14 +595,13 @@
 var CATS = {
   "SEÑALA":   "Señalad a la vez. <b>El más señalado bebe 2.</b>",
   "CONFIESA": "Sin rodeos. <b>Nombre o historia completa.</b>",
-  "VERDAD":   "Honesto. Si te pillan mintiendo, <b>bebes 3</b>.",
+  "VERDAD":   "Honesto y sin rodeos. <b>Si no respondes, bebes.</b>",
   "RETO":     "Hazlo ahora. Si no, <b>bebes</b>.",
   "NOMBRE":   "Un nombre. <b>Solo uno.</b>",
-  "TOCA":     "Si los dos queréis, hazlo ahora. Si no, <b>bebes</b>. Pase libre gratis.",
-  "POSTURA":  "Dilo, puntúalo o represéntalo. Si pasas, <b>bebes</b>.",
-  "DILEMA":   "Elige en voz alta y defiéndelo. <b>Si pasas, bebes.</b>",
-  "YO NUNCA": "Léela en voz alta. <b>Quien lo haya hecho, bebe 2.</b>",
-  "GUERRA":   "Chicos contra chicas. <b>Quien pierda, bebe.</b> Pase libre gratis."
+  "TOCA":     "Si los dos queréis, hazlo ahora. Si no, <b>bebes</b>.",
+  "DILEMA":   "Elige en voz alta y defiéndelo. <b>La minoría bebe.</b>",
+  "YO NUNCA": "Sin niveles, a muerte. Léela en voz alta. <b>Quien lo haya hecho, bebe 2.</b>",
+  "GUERRA":   "Chicos contra chicas. <b>Quien pierda, bebe.</b>"
 };
 
 /* ---------- SIN FILTROS: 4 niveles, empieza ya fuerte ---------- */
@@ -677,7 +658,7 @@ var LEVELS = [
     ["NOMBRE","Si tuvieras que acostarte con alguien de esta mesa para salvar al resto, ¿con quién y por qué?"],
     ["NOMBRE","¿Qué ex te llevarías a la cama otra vez esta misma noche? Nombre, sin dudar."],
     ["VERDAD","¿Has deseado alguna vez a la pareja de un amigo o amiga? ¿De quién?"],
-    ["RETO","Ordena a los de la mesa de más a menos follable, en voz alta y mirándolos. Si pasas, bebe 3.",3],
+    ["RETO","Ordena a los de la mesa de más a menos follable, en voz alta y mirándolos. Si no, bebe 3.",3],
     ["VERDAD","¿Te has liado con alguien pensando en otra persona? ¿En quién pensabas?"],
     ["CONFIESA","¿Has sido el cuerno de alguien o te han puesto los cuernos y lo sabes? Cuenta tu versión."],
     ["NOMBRE","¿Quién de aquí sería tu última opción en una isla desierta… y quién la primera?"],
@@ -724,37 +705,46 @@ var LEVELS = [
 ];
 
 /* ---------- YO NUNCA ---------- */
+/* Sin niveles: directamente lo más basto, en todos los grupos. */
 var YO_NUNCA = [
-"Yo nunca he enviado una foto o un vídeo guarro y luego me arrepentí al segundo.",
-"Yo nunca me he liado con alguien sin saber su nombre y al día siguiente ni me acordaba de su cara.",
-"Yo nunca he fingido en la cama y encima puse cara de que había sido increíble.",
-"Yo nunca he pensado en alguien de esta mesa en la cama.",
-"Yo nunca he hecho algo guarro en un sitio donde nos podían pillar en cualquier momento.",
-"Yo nunca he vuelto con un ex una noche sabiendo que era un error y lo negué al día siguiente.",
-"Yo nunca he mentido sobre mi número de personas, ni para arriba ni para abajo.",
-"Yo nunca he tenido algo con dos personas en la misma semana.",
-"Yo nunca he ghosteado a alguien después de liarme con esa persona.",
-"Yo nunca he enviado un «¿duermes?» a las 4 de la mañana.",
-"Yo nunca me he despertado desnudo o desnuda en una cama que no era la mía.",
-"Yo nunca he probado una postura que me daba vergüenza pedir.",
-"Yo nunca he querido liarme con {a} en secreto.",
-"Yo nunca he mirado a {a} pensando algo que no debería.",
-"Yo nunca he hecho un trío ni me lo han propuesto en serio.",
-"Yo nunca he hablado guarro en la cama y luego me dio vergüenza recordarlo.",
-"Yo nunca me he liado en un coche, en un portal o en un baño de fiesta.",
-"Yo nunca he guardado una foto guarra de un ligue para mirarla luego.",
+"Yo nunca he enviado una foto o un vídeo guarro a alguien que apenas conocía y luego recé para que no lo reenviara.",
+"Yo nunca me he liado con alguien sin saber su nombre y al día siguiente ni su cara recordaba.",
+"Yo nunca he acabado en la cama con un desconocido la misma noche de conocerlo.",
+"Yo nunca he hecho algo guarro en un coche, un portal o un baño de fiesta, con el riesgo de que nos vieran.",
+"Yo nunca he tenido algo con dos personas distintas en la misma semana.",
+"Yo nunca he repetido con un ex sabiendo que al día siguiente lo iba a negar todo.",
+"Yo nunca he fingido en la cama y encima dije que había sido increíble.",
+"Yo nunca me he tocado pensando en alguien que no debería y volví a pensarlo al día siguiente.",
+"Yo nunca he enviado un audio guarro y luego lo escuché entero para ver cómo sonaba.",
+"Yo nunca he hecho una videollamada guarra con alguien y luego actué como si nada.",
+"Yo nunca he probado una postura que me daba vergüenza pedir y resultó ser mi favorita.",
+"Yo nunca he hablado guarro en la cama y luego no pude mirar a esa persona sin reírme.",
 "Yo nunca he pedido algo basto por mensaje y luego borré el chat entero.",
-"Yo nunca he acabado la noche con alguien que no era mi plan A ni mi plan B.",
-"Yo nunca he besado a un desconocido la misma noche de conocerlo.",
-"Yo nunca he tenido un casi algo que duró más que mis relaciones oficiales.",
-"Yo nunca he usado a alguien para darle celos a otra persona.",
-"Yo nunca he revisado el móvil de alguien a escondidas buscando algo.",
-"Yo nunca he dicho «esto no se lo cuentes a nadie» sabiendo que se iba a contar.",
-"Yo nunca me he liado con alguien solo porque me lo pusieron fácil.",
-"Yo nunca he tenido algo con alguien mucho mayor que yo.",
-"Yo nunca he hecho como que dormía para no tener que seguir en la cama.",
-"Yo nunca he estado a punto de liarme con alguien prohibido y me eché atrás en el último segundo.",
-"Yo nunca he deseado a alguien que no debía y lo pensé más de una noche."
+"Yo nunca he guardado una foto guarra de un ligue para mirarla luego a solas.",
+"Yo nunca me he despertado desnudo o desnuda en una cama que no era la mía, sin saber ni cómo llegué.",
+"Yo nunca he acabado la noche con mi plan C porque el A y el B fallaron.",
+"Yo nunca he escrito «¿duermes?» a las 4 de la mañana buscando algo más que hablar.",
+"Yo nunca he ghosteado a alguien justo después de liarme con esa persona.",
+"Yo nunca he besado a un desconocido solo porque la noche se había puesto tonta.",
+"Yo nunca me he liado con alguien solo porque me lo pusieron demasiado fácil.",
+"Yo nunca he tenido algo con alguien mucho mayor que yo y lo oculté a todo el mundo.",
+"Yo nunca he tenido un casi algo que duró más que todas mis relaciones oficiales.",
+"Yo nunca he hecho un trío ni me lo han propuesto en serio y me quedé pensándolo días.",
+"Yo nunca he querido probar algo con juguetes, vendas o ataduras y no me atreví a pedirlo.",
+"Yo nunca me he quedado con ganas de más en la cama y me callé por vergüenza.",
+"Yo nunca he salido de una casa ajena de madrugada con la ropa mal puesta y cara de nada.",
+"Yo nunca he acabado con marcas en el cuello y tuve que inventarme una excusa en casa.",
+"Yo nunca he dicho «esto no se lo cuentes a nadie» sabiendo perfectamente que se iba a contar.",
+"Yo nunca he hecho como que dormía para cortar una noche en la cama sin decirlo claro.",
+"Yo nunca me he dormido en plena faena o justo después, dejando a la otra persona hablando sola.",
+"Yo nunca he fallado en la cama por ir demasiado borracho o borracha y puse una excusa ridícula.",
+"Yo nunca he deseado a alguien que no debía durante más de una noche seguida.",
+"Yo nunca he estado a punto de liarme con quien no debía y me eché atrás en el último segundo.",
+"Yo nunca he tenido una cita que acabó en la cama sin cenar, sin hablar casi y sin saber su apellido.",
+"Yo nunca me he liado en casa de mis padres con ellos en la habitación de al lado.",
+"Yo nunca he viajado solo o sola a otra ciudad únicamente por ver a un ligue.",
+"Yo nunca he guardado el número de un ligue con un nombre falso para que nadie preguntara.",
+"Yo nunca he recibido una foto guarra sin pedirla y luego no supe qué contestar."
 ];
 
 /* ---------- ¿QUIÉN ES MÁS PROBABLE? ---------- */
@@ -933,7 +923,7 @@ var DILEMA = [
   ["Dormir en casa de tu ex esta noche","Dormir en el sofá de {a}"],
   ["Confesar tu fantasía a la mesa","Confesársela a tu crush por mensaje"],
   ["Que mañana todo el grupo recuerde lo de hoy","Que nadie recuerde nada, ni tú"],
-  ["Sexo en un sitio público con riesgo de pillada","Sexo en casa con tu familia en la habitación de al lado"],
+  ["Sexo en un sitio público con riesgo de que os vean","Sexo en casa con tu familia en la habitación de al lado"],
   ["Que {a} sea tu pareja un mes","Que {a} desaparezca de tu vida un año"],
   ["Leer el móvil de tu pareja","Que tu pareja lea el tuyo"],
   ["Acabar la noche liándote con quien no querías","Acabar la noche solo queriendo liarte"]
@@ -1043,7 +1033,7 @@ var COUPLE_LEVELS = [
   ]},
   { name:"Destrucción", hint:"Esta noche pasa algo", heat:"#ff1a1a", heat2:"#ffb01a", cards:[
     ["RETO","Susúrrale a {a} al oído, con detalle, lo que le vas a hacer esta noche. O bebe 5.",5],
-    ["RETO","Si {a} quiere: beso largo, de los que no se dan delante de nadie. Si alguno pasa, bebe 4.",4],
+    ["RETO","Si {a} quiere: beso largo, de los que no se dan delante de nadie. Si alguno no quiere, bebe 4.",4],
     ["RETO","Deja que {a} te haga una pregunta sin límites y respóndela mirándole a los ojos. O bebe 4.",4],
     ["RETO","Bailad pegados una canción entera, como si acabarais de conoceros. O bebe 4.",4],
     ["CONFIESA","Confiesa en voz alta qué quieres que pase esta noche entre vosotros dos. Sin «ya veremos»."],
@@ -1057,26 +1047,36 @@ var COUPLE_LEVELS = [
   ]}
 ];
 var COUPLE_NUNCA = [
-"Yo nunca he pensado en {a} de forma guarra en un sitio donde no debía.",
-"Yo nunca me he tocado pensando en {a}.",
-"Yo nunca he imaginado a {a} desnudo o desnuda en mitad de una conversación normal.",
-"Yo nunca he querido liarla con {a} nada más despertarme y me aguanté.",
+"Yo nunca me he tocado pensando en {a} estando {a} en la habitación de al lado.",
+"Yo nunca he imaginado a {a} desnudo o desnuda en mitad de una conversación normal y perdí el hilo.",
+"Yo nunca he querido liarla con {a} nada más despertarme y acabé despertándole a besos.",
 "Yo nunca he deseado que {a} me vendara los ojos y me dejara en sus manos.",
-"Yo nunca he imaginado una postura nueva con {a} esta semana.",
+"Yo nunca he querido que {a} me atara y me dejara en sus manos, y no lo pedí.",
+"Yo nunca he imaginado una postura nueva con {a} esta semana, con todo detalle.",
 "Yo nunca he querido que {a} me tocara en un sitio concreto y no lo pedí.",
 "Yo nunca me he quedado con ganas de más después de estar con {a} y no dije nada.",
-"Yo nunca he guardado una foto guarra de {a} para mirarla luego.",
-"Yo nunca he tenido un sueño guarro con {a} y me desperté raro o rara.",
-"Yo nunca he querido probar algo basto con {a} y me callé por vergüenza.",
+"Yo nunca he guardado una foto guarra de {a} para mirarla luego a solas.",
+"Yo nunca he enviado una foto guarra a {a} desde la habitación de al lado o desde el trabajo.",
+"Yo nunca he enviado un audio guarro a {a} y esperado la respuesta como un tonto o una tonta.",
+"Yo nunca he tenido un sueño guarro con {a} y desperté con ganas de repetirlo en real.",
+"Yo nunca he querido probar un juguete con {a} y me callé por vergüenza.",
 "Yo nunca me he calentado solo con la voz de {a} por teléfono.",
 "Yo nunca he imaginado a {a} con la ropa que más me pone en mitad del día.",
-"Yo nunca he deseado que {a} me susurrara algo guarro en público.",
+"Yo nunca he deseado que {a} me susurrara algo guarro en público, delante de gente.",
 "Yo nunca he querido quitarle la ropa a {a} despacio y me aguanté.",
 "Yo nunca he pensado en vuestra postura favorita en mitad del trabajo o de clase.",
 "Yo nunca me he hecho el dormido o la dormida esperando que {a} me despertara a besos.",
-"Yo nunca he querido repetir vuestra mejor noche tal cual fue, sin cambiar nada.",
-"Yo nunca he deseado liarla con {a} en un sitio donde os podían pillar.",
-"Yo nunca he guardado un mensaje guarro de {a} para releerlo luego."
+"Yo nunca he deseado liarla con {a} en un sitio donde nos podían ver.",
+"Yo nunca lo he hecho con {a} en la ducha, la cocina o el coche y luego actuamos como si nada.",
+"Yo nunca he querido repetir vuestra mejor noche tal cual fue y pensé cómo pedírselo a {a}.",
+"Yo nunca he guardado un mensaje guarro de {a} para releerlo luego a solas.",
+"Yo nunca he hablado guarro con {a} en la cama y luego me reí recordándolo.",
+"Yo nunca he pedido algo basto a {a} por mensaje y luego borré el chat entero.",
+"Yo nunca he imaginado a {a} encima de mí mientras hablábamos de otra cosa.",
+"Yo nunca he querido que {a} me hablara guarro al oído delante de gente.",
+"Yo nunca he deseado que una noche con {a} no acabara nunca, y lo pensé en serio.",
+"Yo nunca me he quedado mirando a {a} dormido o dormida pensando cosas que no diría en voz alta.",
+"Yo nunca he querido hacerlo con {a} delante de un espejo y no lo propuse."
 ];
 var COUPLE_VERDAD = [
   "¿Qué es lo que más te pone de {a}? Dilo mirándole o trago.",
@@ -1138,11 +1138,10 @@ var COUPLE_EVENTS = [
 var MODES = [
   { id:"filtros",  ico:"🔥", name:"Sin filtros", meta:"88 cartas", featured:true },
   { id:"pareja",   ico:"🔥", name:"Todo junto", meta:"", featured:true, coupleOnly:true, section:"todo" },
-  { id:"pareja-posturas",  ico:"🛏️", name:"Posturas", meta:"", coupleOnly:true, section:"posturas" },
   { id:"pareja-tocar",     ico:"✋", name:"Tocar", meta:"", coupleOnly:true, section:"tocar" },
   { id:"pareja-preguntas", ico:"💬", name:"Preguntas", meta:"", coupleOnly:true, section:"preguntas" },
   { id:"pareja-retos",     ico:"🎯", name:"Retos", meta:"", coupleOnly:true, section:"retos" },
-  { id:"nunca",    ico:"🙊", name:"Yo nunca", meta:"30 frases", couple:true },
+  { id:"nunca",    ico:"🙊", name:"Yo nunca", meta:"A muerte, sin niveles", couple:true },
   { id:"probable", ico:"👉", name:"¿Quién es más probable?", meta:"30 preguntas" },
   { id:"verdad",   ico:"💬", name:"Verdad o trago", meta:"30 preguntas" },
   { id:"reto",     ico:"🎯", name:"Reto o trago", meta:"30 retos" },
@@ -1177,7 +1176,7 @@ LEVELS[0].cards.push(
 ["SEÑALA","¿Quién es más probable que se líe con su crush esta semana?"],
 ["VERDAD","¿Has dicho «te quiero» sin sentirlo, o te lo han dicho a ti?"],
 ["CONFIESA","Tu peor frase ligando. Recítala tal cual la dijiste."],
-["VERDAD","¿Qué es lo primero que miras de alguien que te gusta? Sin mentir."]
+["VERDAD","¿Qué es lo primero que miras de alguien que te gusta?."]
 );
 LEVELS[1].cards.push(
 ["CONFIESA","Sitio más incómodo donde te has liado y quién casi os pilla."],
@@ -1228,15 +1227,6 @@ LEVELS[3].cards.push(
 ["CONFIESA","Última confesión: ¿qué no quieres que se sepa mañana de ti?"]
 );
 
-/* --- Yo nunca: +24 --- */
-YO_NUNCA.push(
-"Yo nunca he enviado un audio guarro y lo escuché después para ver cómo sonaba.",
-"Yo nunca me he despertado con marcas y sin saber de quién eran.",
-"Yo nunca he guardado el número de un ligue con un nombre falso.",
-"Yo nunca he hecho un viaje solo por ver a un ligue.",
-"Yo nunca me he liado en casa de mis padres con ellos en la habitación de al lado.",
-"Yo nunca he tenido una cita que acabó en la cama sin cenar ni hablar casi."
-);
 
 /* --- ¿Quién es más probable?: +24 --- */
 PROBABLE.push(
@@ -1712,7 +1702,7 @@ EVENTS.push(
    postureo, exagerar, no rendir borracho, grupo de WhatsApp
    de barbaridades. Mixto: chicos contra chicas, que se piquen.
    Cartas por nivel (Fuerte → BASTO) y por modo.
-   Pase libre gratis siempre; nadie manda nada a nadie.
+   Nadie manda nada a nadie.
    ============================================================ */
 var GROUP_LEVEL_EXTRA = {
 chicas: [
@@ -1789,7 +1779,7 @@ chicas: [
 ["NOMBRE","Tío de tu pasado con el que repetirías esta noche sin pensarlo, aunque tus amigas te maten.",3],
 ["VERDAD","¿Has comparado a dos tíos en la cama delante de tus amigas? ¿Quién ganó y en qué?",3],
 ["CONFIESA","Lo más guarro que has hecho borracha y al día siguiente hiciste como que no te acordabas.",4],
-["YO NUNCA","Yo nunca he enviado una foto guarra y luego he pedido que la borraran.",2]
+["YO NUNCA","Yo nunca he enviado una foto guarra a un tío que apenas conocía y luego recé para que la borrara.",2]
 ]
 ],
 chicos: [
@@ -1803,7 +1793,7 @@ chicos: [
 ["SEÑALA","¿Quién presume de ligar más de lo que liga de verdad? Señalad y que defienda su estadística."],
 ["CONFIESA","La apuesta más tonta que has hecho por fútbol o por ligar, y cuánto perdiste."],
 ["NOMBRE","Amiga de tus amigas con la que has pensado «uff» alguna vez. Nombre, que aquí no están."],
-["VERDAD","¿Has mirado hoy el perfil de tu ex o de tu crush? ¿Cuántas veces esta semana, sin mentir?"],
+["VERDAD","¿Has mirado hoy el perfil de tu ex o de tu crush? ¿Cuántas veces esta semana?"],
 ["SEÑALA","¿Quién acabará esta noche dormido en el sofá o en la discoteca con la copa en la mano?"],
 ["CONFIESA","Tu peor frase ligando en una fiesta. Recítala tal cual, con la misma confianza que la dijiste."],
 ["VERDAD","¿Has fingido estar sobrio delante de alguien que te gustaba yendo como una cuba? ¿Se notó?"]
@@ -1866,13 +1856,13 @@ chicos: [
 ["NOMBRE","Chica de tu pasado con la que repetirías esta noche sin pensarlo, aunque tus colegas te maten.",3],
 ["VERDAD","¿Has comparado a dos chicas en la cama delante de tus colegas? ¿Quién ganó y en qué?",3],
 ["CONFIESA","Lo más guarro que has hecho borracho y al día siguiente hiciste como que no te acordabas.",4],
-["YO NUNCA","Yo nunca me he dormido en plena faena ni he hecho como que dormía para salir del paso.",2]
+["YO NUNCA","Yo nunca me he dormido en plena faena ni he fallado borracho y puesto una excusa ridícula.",2]
 ]
 ],
 mixto: [
 /* Fuerte — guerra de sexos */
 [
-["GUERRA","Ellas beben si han mirado el perfil de su ex esta semana. Ellos beben si han exagerado su número alguna vez. Sin mentir, que se nota."],
+["GUERRA","Ellas beben si han mirado el perfil de su ex esta semana. Ellos beben si han exagerado su número alguna vez. Que se nota."],
 ["SEÑALA","Chicas, señalad al chico de la mesa que más pinta tiene de escribir «¿duermes?» a las 4. Chicos, señalad a la chica que más pinta tiene de contestarle."],
 ["GUERRA","Chicos contra chicas: ¿quién liga más en esta mesa, ellos o ellas? Cada bando defiende lo suyo en 20 segundos. El bando que pierda la votación, bebe 2."],
 ["VERDAD","Primera impresión honesta de {a}: ¿qué pensaste al verle llegar esta noche? A la cara."],
@@ -1917,7 +1907,7 @@ mixto: [
 ],
 /* Destrucción */
 [
-["RETO","Susúrrale al oído a {a} lo que le harías si estuvierais solos. Si {a} pasa, bebe 5 y sin dramas.",5],
+["RETO","Susúrrale al oído a {a} lo que le harías si estuvierais solos. Si {a} no quiere, bebe 5 y sin dramas.",5],
 ["GUERRA","Guerra total: cada bando elige a su representante. Duelo de brindis guarros mirando al otro bando. El que se ría primero, bebe 3 con todo su bando."],
 ["SEÑALA","Votación final de la guerra: ¿qué bando ha confesado más barbaridades esta noche, ellos o ellas? El bando perdedor bebe 2."],
 ["RETO","Actúa cómo ligas borracho o borracha con alguien del otro sexo. El grupo pone a la víctima. O bebe 4.",4],
@@ -1943,7 +1933,7 @@ mixto: [
 ["GUERRA","Ellos beben si guardan una foto guarra en el móvil ahora mismo. Ellas beben si han enviado una alguna vez. Sin enseñar nada: solo beber."],
 ["VERDAD","¿Qué te han pedido en la cama que te dejó en shock… y dijiste que sí? Cuéntalo delante del otro sexo.",3],
 ["RETO","Ordena al otro sexo de la mesa de más a menos follable, en voz alta y mirándolos. O bebe 4.",4],
-["YO NUNCA","Yo nunca he pensado en alguien del otro sexo de esta mesa en la cama.",2]
+["YO NUNCA","Yo nunca me he tocado pensando en alguien del otro sexo de esta mesa.",2]
 ]
 ]
 };
@@ -1954,82 +1944,88 @@ var GROUP_EXTRA = { mixto:[], chicos:[], chicas:[] };
 
 var GROUP_NUNCA_EXTRA = {
 chicas: [
-"Yo nunca he enviado una foto guarra y luego pedí que la borraran rezando.",
-"Yo nunca he fingido en la cama y se lo conté a mis amigas entre risas.",
-"Yo nunca he valorado a un ligue con mis amigas, nota en mano, como si fuera un examen.",
-"Yo nunca he subido una story con indirecta para un tío concreto mirando si la veía.",
-"Yo nunca he mandado una captura al grupo antes de contestar a un tío.",
-"Yo nunca he mirado el perfil de la nueva de mi ex esta semana, y más de una vez.",
-"Yo nunca he acabado la noche descalza, con los tacones en la mano y el maquillaje corrido.",
-"Yo nunca he llorado borracha por el mismo de siempre y al día siguiente lo negué.",
-"Yo nunca he escrito un texto a las 4 de la mañana y lo borré antes de enviarlo. O no lo borré.",
-"Yo nunca he tenido un crush con un amigo del grupo de los chicos y lo disimulé fatal.",
-"Yo nunca he salido sin sujetador aposta y funcionó.",
-"Yo nunca he besado a alguien para darle celos a otro que estaba cerca.",
-"Yo nunca he usado a un tío de plan B sabiendo que era plan B.",
-"Yo nunca me he liado con alguien sin saber su nombre en una fiesta.",
+"Yo nunca he enviado una foto guarra a un tío que apenas conocía y luego pedí que la borrara rezando.",
+"Yo nunca he fingido en la cama y lo conté a mis amigas entre risas, nota incluida.",
+"Yo nunca he valorado a un ligue con mis amigas, nota en mano, como si fuera un examen. Y suspendió.",
+"Yo nunca he acabado en la cama de un desconocido la misma noche de conocerlo y salí de madrugada sin hacer ruido.",
+"Yo nunca me he liado con alguien sin saber su nombre y al día siguiente lo conté en el grupo buscando quién era.",
+"Yo nunca he enviado un audio guarro y luego lo escuché entero para ver cómo sonaba.",
+"Yo nunca he hecho una videollamada guarra con un tío y luego actué como si nada.",
+"Yo nunca he probado una postura que me daba vergüenza pedir y resultó ser mi favorita.",
+"Yo nunca he hablado guarro en la cama y luego me reí recordándolo con mis amigas.",
+"Yo nunca he pedido algo basto por mensaje y luego borré el chat entero.",
+"Yo nunca he guardado una foto guarra de un ligue para mirarla luego a solas.",
+"Yo nunca me he despertado desnuda en una cama que no era la mía, sin saber ni cómo llegué.",
 "Yo nunca he vuelto con mi ex una noche y lo negué delante de todas.",
-"Yo nunca he guardado una foto que jamás subiría y la miro de vez en cuando.",
-"Yo nunca he exagerado contando un ligue delante de mis amigas.",
-"Yo nunca he fingido que no me gusta quien me gusta muchísimo.",
-"Yo nunca he revisado diez veces si alguien concreto me ha visto la story.",
-"Yo nunca he dicho «amiga, date cuenta» sabiendo que no me iba a hacer caso.",
-"Yo nunca he ido al baño de la discoteca en manada a decidir el futuro de un ligue.",
-"Yo nunca he fingido estar sobria yendo como una cuba.",
-"Yo nunca me he creído la más guapa de la fiesta con dos copas encima.",
-"Yo nunca he querido liarme con alguien y acabé contándoselo todo a mis amigas en el baño."
+"Yo nunca he usado a un tío de plan B sabiendo perfectamente que era plan B.",
+"Yo nunca he besado a alguien para darle celos a otro que estaba mirando.",
+"Yo nunca he salido sin sujetador aposta y funcionó mejor de lo previsto.",
+"Yo nunca he subido una story con indirecta para un tío concreto mirando si la veía cada cinco minutos.",
+"Yo nunca he mandado una captura al grupo antes de contestar a un tío y obedecí el veredicto.",
+"Yo nunca he mirado el perfil de la nueva de mi ex esta semana, y más de una vez.",
+"Yo nunca he escrito un «¿duermes?» a las 4 de la mañana buscando algo más que hablar.",
+"Yo nunca he tenido un crush con un amigo del grupo de los chicos y lo disimulé fatal delante de todas.",
+"Yo nunca he querido probar algo con juguetes, vendas o ataduras y no me atreví a pedirlo.",
+"Yo nunca me he quedado con ganas de más en la cama, me callé por vergüenza y luego se lo conté a mis amigas.",
+"Yo nunca he acabado la noche descalza, con los tacones en la mano y el maquillaje corrido, y aun así ligando.",
+"Yo nunca he hecho algo guarro en un baño, un coche o un portal, con el riesgo de que nos vieran.",
+"Yo nunca he tenido dos ligues en la misma semana y solo conté uno en el grupo."
 ],
 chicos: [
-"Yo nunca he exagerado mi número delante de mis colegas, ni un poco.",
+"Yo nunca he multiplicado mi número delante de mis colegas, ni un poco: lo multipliqué entero.",
 "Yo nunca he fallado borracho en plena faena y puse una excusa ridícula.",
 "Yo nunca me he dormido en mitad de liarme con alguien.",
-"Yo nunca he subido foto de gym en el espejo pensando en alguien concreto.",
-"Yo nunca me he hecho el duro sin contestar mensajes para parecer interesante.",
-"Yo nunca he competido con un amigo por ligar con la misma.",
-"Yo nunca he apostado por ligar y perdí la apuesta y la dignidad.",
-"Yo nunca he soltado una frase ligando de la que aún me avergüenzo.",
-"Yo nunca he meado en un sitio imposible borracho.",
-"Yo nunca he vomitado y seguí la fiesta como si nada.",
-"Yo nunca he enseñado en el grupo de WhatsApp algo que no debía.",
-"Yo nunca me han pillado el historial o el porno.",
-"Yo nunca he pedido una copa a una chica y me dejó con la copa en la mano.",
-"Yo nunca me he liado con alguien sin saber su nombre en una fiesta.",
-"Yo nunca he llevado un condón en la cartera hasta que caducó.",
+"Yo nunca he acabado en la cama de una desconocida la misma noche de conocerla y salí de madrugada sin hacer ruido.",
+"Yo nunca me he liado con alguien sin saber su nombre y al día siguiente ni su cara recordaba.",
+"Yo nunca he enviado una foto guarra a alguien que apenas conocía y luego recé para que no la reenviara.",
+"Yo nunca he enviado un audio guarro y luego lo escuché entero para ver cómo sonaba.",
+"Yo nunca he hecho una videollamada guarra con alguien y luego actué como si nada.",
+"Yo nunca he probado una postura que me daba vergüenza pedir y resultó ser mi favorita.",
+"Yo nunca he hablado guarro en la cama y luego no pude mirar a esa persona sin reírme.",
+"Yo nunca he pedido algo basto por mensaje y luego borré el chat entero.",
+"Yo nunca he guardado una foto guarra de un ligue para mirarla luego a solas.",
+"Yo nunca me he despertado desnudo en una cama que no era la mía, sin saber ni cómo llegué.",
 "Yo nunca he vuelto con mi ex una noche y lo negué delante de todos.",
-"Yo nunca he usado a una chica de plan B sabiendo que era plan B.",
-"Yo nunca me he creído el más guapo de la fiesta con dos copas encima.",
-"Yo nunca he exagerado contando una noche delante de mis colegas.",
-"Yo nunca he acabado la noche dormido en un sofá ajeno con la copa en la mano.",
-"Yo nunca he mirado el perfil de mi ex esta semana, y más de una vez.",
-"Yo nunca he tenido un crush con una amiga del grupo sin contarlo a nadie.",
-"Yo nunca he fingido estar sobrio yendo como una cuba.",
-"Yo nunca he escrito «¿duermes?» y me dejaron en visto hasta el día siguiente."
+"Yo nunca he usado a una chica de plan B sabiendo perfectamente que era plan B.",
+"Yo nunca he competido con un amigo por ligar con la misma y perdí la apuesta y la dignidad.",
+"Yo nunca he escrito «¿duermes?», me dejaron en visto hasta el día siguiente, y repetí otra noche.",
+"Yo nunca he llevado un condón en la cartera hasta que caducó.",
+"Yo nunca he querido probar algo con juguetes, vendas o ataduras y no me atreví a pedirlo.",
+"Yo nunca me he quedado con ganas de más, me callé por vergüenza y luego lo conté a mis colegas como si hubiera sido épico.",
+"Yo nunca he hecho algo guarro en un coche, un baño o un portal, con el riesgo de que nos vieran.",
+"Yo nunca he tenido dos ligues en la misma semana y lo conté presumiendo.",
+"Yo nunca he fingido que algo me gustaba en la cama para no cortar el rollo.",
+"Yo nunca he acabado con marcas en el cuello y tuve que inventarme una excusa en casa.",
+"Yo nunca he subido una foto de gym en el espejo pensando en una persona concreta y esperando su reacción.",
+"Yo nunca me han visto el historial o el porno y actué como si fuera de otro."
 ],
 mixto: [
-"Yo nunca he sentido tensión con alguien del otro sexo de esta mesa.",
-"Yo nunca he mirado a alguien de aquí pensando «uff» esta noche.",
-"Yo nunca he querido liarme con alguien de este grupo.",
-"Yo nunca he pensado en {a} de forma guarra.",
-"Yo nunca he querido besar a alguien de esta mesa.",
-"Yo nunca he imaginado cómo sería liarme con {a}.",
-"Yo nunca he venido a una noche así con un plan secreto.",
-"Yo nunca he escrito «¿duermes?» a alguien de un grupo como este.",
-"Yo nunca he bailado pegado a alguien de esta mesa queriendo algo más.",
-"Yo nunca he stalkeado a alguien de esta mesa antes de venir.",
-"Yo nunca he pensado en alguien de aquí en la cama.",
-"Yo nunca he fingido que no me gusta alguien de este grupo.",
-"Yo nunca he acabado la noche con alguien que conocí en una previa como esta.",
-"Yo nunca he mentido esta noche en una respuesta de este juego.",
-"Yo nunca he querido que esta noche pase algo con alguien de aquí.",
-"Yo nunca he mirado a {a} pensando algo que no debería.",
-"Yo nunca he tenido un casi algo dentro de un grupo de amigos.",
-"Yo nunca he acabado liándome con quien menos esperaba en una fiesta.",
-"Yo nunca he enviado una foto guarra a alguien que conocí de fiesta.",
+"Yo nunca he pensado en alguien del otro sexo de esta mesa en la cama.",
+"Yo nunca he querido liarme con alguien de este grupo y lo disimulé fatal esta noche.",
+"Yo nunca he mirado a {a} pensando algo que no debería mientras hablaba.",
+"Yo nunca he imaginado cómo sería liarme con {a}, con todo detalle.",
+"Yo nunca he venido a una previa con un plan secreto con una persona concreta.",
+"Yo nunca he bailado pegado o pegada a alguien de esta mesa queriendo algo más.",
+"Yo nunca he stalkeado a alguien de esta mesa antes de venir, buscando fotos.",
+"Yo nunca he sentido tensión con alguien del otro sexo de esta mesa y hecho como que no.",
+"Yo nunca he querido besar a alguien de esta mesa esta noche.",
+"Yo nunca he enviado una foto guarra a alguien que conocí en una previa.",
 "Yo nunca he despertado en casa de alguien de una noche de previa.",
 "Yo nunca he negado al día siguiente algo que pasó en una noche así.",
-"Yo nunca he venido a una previa solo por ver a una persona concreta.",
-"Yo nunca he sentido celos de alguien de este grupo sin decir nada.",
-"Yo nunca he usado a alguien de aquí para darle celos a otra persona."
+"Yo nunca he acabado liándome con quien menos esperaba en una fiesta.",
+"Yo nunca he tenido un casi algo dentro de un grupo de amigos y lo oculté meses.",
+"Yo nunca he usado a alguien de aquí para darle celos a otra persona.",
+"Yo nunca he escrito «¿duermes?» a alguien de un grupo como este.",
+"Yo nunca he fingido que no me gusta alguien de este grupo gustándome muchísimo.",
+"Yo nunca he querido que esta noche pase algo con alguien de aquí, y he venido por eso.",
+"Yo nunca he pensado en {a} de forma guarra en un sitio donde no debía.",
+"Yo nunca he imaginado a {a} desnudo o desnuda en mitad de una conversación normal.",
+"Yo nunca me he tocado pensando en alguien de esta mesa.",
+"Yo nunca he guardado una foto guarra de alguien que conocí de fiesta para mirarla luego.",
+"Yo nunca he hecho algo guarro en un baño o un coche de fiesta con alguien que acababa de conocer.",
+"Yo nunca he tenido dos ligues en la misma semana y uno era de un grupo como este.",
+"Yo nunca he besado a un desconocido la misma noche de conocerlo, delante del grupo.",
+"Yo nunca he deseado a alguien de esta mesa durante más de una noche seguida."
 ]
 };
 var GROUP_VERDAD_EXTRA = {
@@ -2070,7 +2066,7 @@ chicos: [
 "¿Sitio más imposible donde has meado borracho? O trago.",
 "¿Has vomitado y seguiste la fiesta? ¿Dónde? O trago.",
 "¿Lo más guarro de tu grupo de WhatsApp de colegas? O trago.",
-"¿Te han pillado el historial alguna vez? ¿Quién? O trago.",
+"¿Te han visto el historial alguna vez? ¿Quién? O trago.",
 "¿Tu peor rechazo pidiendo una copa en la discoteca? O trago.",
 "¿Con qué ligue de fiesta ni recuerdas el nombre? Cuenta o trago.",
 "¿Has llevado un condón en la cartera hasta caducar? O trago.",
@@ -2191,7 +2187,7 @@ chicos: [
 ["Brinda por tu peor apuesta y di cuánto perdiste.",3]
 ],
 mixto: [
-["Susúrrale al oído a {a} lo que le harías si estuvierais solos. Si {a} pasa, bebe 4.",4],
+["Susúrrale al oído a {a} lo que le harías si estuvierais solos. Si {a} no quiere, bebe 4.",4],
 ["Actúa cómo ligas borracho o borracha con alguien del otro sexo. El grupo pone a la víctima.",4],
 ["Deja que alguien del otro sexo te haga una pregunta sin límites. Respóndela a la cara.",4],
 ["Duelo de brindis guarros contra alguien del otro sexo. El que se ría primero, bebe 3.",3],
@@ -2472,7 +2468,7 @@ COUPLE_LEVELS[2].cards.push(
 );
 COUPLE_LEVELS[3].cards.push(
 ["RETO","Susúrrale a {a} al oído tu deseo para esta noche, con todo detalle. O bebe 5.",5],
-["RETO","Si {a} quiere: beso largo y lento, sin manos, 20 segundos. Si alguno pasa, bebe 4.",4],
+["RETO","Si {a} quiere: beso largo y lento, sin manos, 20 segundos. Si alguno no quiere, bebe 4.",4],
 ["CONFIESA","Di en voz alta qué quieres que {a} te haga antes de dormir. Que conste."],
 ["RETO","Deja que {a} te dé de beber mirándote a los ojos. O bebe 3.",3],
 ["RETO","Baila pegado/a a {a} una canción entera, como la primera vez. O bebe 4.",4],
@@ -2485,12 +2481,6 @@ COUPLE_LEVELS[3].cards.push(
 ["RETO","Imita cómo le pides a {a} que no pare. Actuación completa o bebe 5.",5]
 );
 
-COUPLE_NUNCA.push(
-"Yo nunca he querido que {a} me hablara guarro al oído delante de gente.",
-"Yo nunca he imaginado a {a} en la postura que más me pone mientras hablábamos de otra cosa.",
-"Yo nunca he deseado que la noche con {a} no acabara nunca y lo pensé en serio.",
-"Yo nunca me he puesto nervioso o nerviosa con un beso de {a} como el primer día."
-);
 
 COUPLE_VERDAD.push(
 "¿Qué es lo que más te gusta de cómo te mira {a}? O trago.",
@@ -2541,8 +2531,8 @@ COUPLE_RETO.push(
 
 COUPLE_RULETA.push(
 ["Bebe 3 y dile a {a} qué quieres que te haga esta noche, sin rodeos.", "self", 3],
-["Los dos bebéis 2 y os besáis como si acabarais de conoceros. Si alguno pasa, bebe 2 más.", "all", 2],
-["Tu pareja bebe 2 y te dice su postura favorita contigo. A la cara.", "others", 2],
+["Los dos bebéis 2 y os besáis como si acabarais de conoceros. Si alguno no quiere, bebe 2 más.", "all", 2],
+["Tu pareja bebe 2 y te da una orden para esta noche. A la cara.", "others", 2],
 ["Bebe 2 o confiesa tu fantasía más basto con {a}. Tú eliges, rápido.", "self", 2],
 ["Reparte 4 entre vosotros y pide un deseo basto a cambio.", "share", 4],
 ["Los dos bebéis 1 y os decís al oído lo que vais a hacer al llegar a casa.", "all", 1],
@@ -2551,7 +2541,7 @@ COUPLE_RULETA.push(
 ["Tu pareja bebe 3 o te susurra algo guarro al oído ahora mismo.", "others", 3],
 ["Los dos bebéis 2 y brindáis por la noche más basto que habéis tenido. Sin contarla, solo brindis.", "all", 2],
 ["Bebe 4 o pide en voz alta lo que quieres esta noche. Sin «ya veremos».", "self", 4],
-["Reparte 3 y elige postura para esta noche. Queda dicha en voz alta.", "share", 3],
+["Reparte 3 y elige una orden para esta noche. Queda dicha en voz alta.", "share", 3],
 ["Bebe 2 y dile a tu pareja qué quieres esta noche.", "self", 2],
 ["Los dos bebéis 1 y os dais un beso si queréis.", "all", 1],
 ["Tu pareja bebe 2 y te susurra un deseo.", "others", 2],
@@ -2571,7 +2561,7 @@ COUPLE_EVENTS.push(
 "Brindis: los dos bebéis 1 y os decís qué queréis esta noche.",
 "Regla: hasta el próximo evento, solo os llamáis por un apodo cariñoso. Quien falle, bebe 2.",
 "Regla: todo se dice susurrando al oído. Quien hable normal, bebe 2.",
-"Si los dos queréis: beso largo ahora mismo. Si alguno pasa, bebe 2 y sin dramas.",
+"Si los dos queréis: beso largo ahora mismo. Si alguno no quiere, bebe 2 y sin dramas.",
 "Los dos bebéis 1 y confesáis un deseo para esta semana.",
 "Elegid canción lenta entre los dos y bailad pegados una ronda.",
 "Regla: hasta el próximo evento, prohibido mirar el móvil. Quien lo mire, bebe 2.",
@@ -2581,11 +2571,11 @@ COUPLE_EVENTS.push(
 
 /* ============================================================
    v6 — NIVEL BASTO, por encima de Destrucción, en grupo y en
-   pareja. Adultos que consienten: pase libre gratis siempre y
-   salida bebiendo en cada carta. Pareja = solo ellos dos:
-   tocarse, posturas y desearse, sin nadie de fuera.
+   pareja. Adultos que consienten y salida bebiendo
+   en cada carta. Pareja = solo ellos dos:
+   tocarse, órdenes y desearse, sin nadie de fuera.
    ============================================================ */
-LEVELS.push({ name:"BASTO", hint:"Sin vergüenza ninguna · pase libre gratis", heat:"#e60023", heat2:"#ff2e88", cards:[
+LEVELS.push({ name:"BASTO", hint:"Sin vergüenza ninguna", heat:"#e60023", heat2:"#ff2e88", cards:[
 ["CONFIESA","Tu postura favorita y con quién la descubriste. Sin rodeos.",3],
 ["VERDAD","¿Qué es lo que más te pone en la cama y casi nunca pides? Dilo claro.",3],
 ["CONFIESA","Lo más guarro que has hecho en la cama. Nombre o inicial, pero cuéntalo.",4],
@@ -2616,7 +2606,7 @@ LEVELS.push({ name:"BASTO", hint:"Sin vergüenza ninguna · pase libre gratis", 
 ["DILEMA","Elige: besar a {a} delante de todos o beber 5 tragos seguidos.",3],
 ["DILEMA","Elige: saber con quién se ha liado tu pareja o no saberlo nunca.",3],
 ["DILEMA","Elige: trío con desconocidos o noche perfecta con tu casi algo.",3],
-["RETO","Susúrrale a {a} lo que le harías si estuvierais solos. Si {a} pasa, bebe 4 y sin dramas.",4],
+["RETO","Susúrrale a {a} lo que le harías si estuvierais solos. Si {a} no quiere, bebe 4 y sin dramas.",4],
 ["RETO","Recita de memoria el mensaje más guarro que hayas enviado. Sin abrir el móvil. O bebe 5.",5],
 ["RETO","Ordena a la mesa de más a menos follable mirándolos a la cara. O bebe 4.",4],
 ["RETO","Di tu postura favorita y represéntala con cojines. O bebe 4.",4],
@@ -2624,10 +2614,10 @@ LEVELS.push({ name:"BASTO", hint:"Sin vergüenza ninguna · pase libre gratis", 
 ["RETO","Confiesa en voz alta qué quieres que pase esta noche y con quién. O bebe 5.",5]
 ]});
 
-COUPLE_LEVELS.push({ name:"BASTO", hint:"Tocarse, posturas y desearse · solo vosotros dos", heat:"#e60023", heat2:"#ff2e88", cards:[
+COUPLE_LEVELS.push({ name:"BASTO", hint:"Tocarse, órdenes y desearse · solo vosotros dos", heat:"#e60023", heat2:"#ff2e88", cards:[
 ["TOCA","Si {a} quiere: que cierre los ojos y tócale en tres sitios. Tiene que adivinar dónde. Si falla bebe {a}; si acierta, bebes tú.",3],
-["TOCA","Masaje de 60 segundos a {a} donde {a} elija. Sin prisa y mirándole. Si pasas, bebe 3.",3],
-["TOCA","Besa a {a} en el cuello, despacio, hasta que {a} diga basta. Si alguno pasa, bebe 3.",3],
+["TOCA","Masaje de 60 segundos a {a} donde {a} elija. Sin prisa y mirándole. Si no, bebe 3.",3],
+["TOCA","Besa a {a} en el cuello, despacio, hasta que {a} diga basta. Si alguno no quiere, bebe 3.",3],
 ["TOCA","Recorre con un dedo el cuerpo de {a} por encima de la ropa y para donde más le guste. Que {a} lo diga en voz alta.",3],
 ["TOCA","Si {a} acepta, quítale una prenda despacio, como si fuera la primera vez. Si no, bebe 4.",4],
 ["TOCA","Deja que {a} te toque donde quiera, por encima de la ropa, 30 segundos sin moverte ni reírte.",3],
@@ -2637,16 +2627,16 @@ COUPLE_LEVELS.push({ name:"BASTO", hint:"Tocarse, posturas y desearse · solo vo
 ["TOCA","Si {a} quiere, sentaos frente a frente con las piernas entrelazadas y besaos un minuto. Si no, bebe 4.",4],
 ["TOCA","Hazle a {a} un masaje donde pida, durante una ronda entera.",3],
 ["TOCA","Tócate el sitio donde quieres que {a} te bese esta noche. Que {a} lo memorice.",3],
-["POSTURA","Di vuestra postura favorita y por qué. {a} puntúa tu explicación del 1 al 10.",3],
-["POSTURA","Postura que no habéis probado y quieres probar con {a}. Descríbela o represéntala con cojines.",4],
-["POSTURA","Puntuad en voz alta tres posturas que habéis probado: ¿cuál repetiríais esta noche?",3],
-["POSTURA","Si los dos queréis, colocaos en vuestra postura favorita, con ropa, 20 segundos. Si no, bebe 4.",4],
-["POSTURA","¿Qué postura te pone más solo de imaginarla con {a}? Cuéntala mirándole.",3],
-["POSTURA","Elige: postura lenta y pegados o rápida y sin pensar. Defiende tu elección ante {a}.",3],
-["POSTURA","Di una postura que quieres que {a} proponga la próxima vez. Que conste.",3],
-["POSTURA","¿En qué postura sientes más cerca a {a}? ¿Y en cuál te pierdes más?",3],
-["POSTURA","Inventad un nombre guarro para vuestra postura favorita. El que se ría, bebe 2.",3],
-["POSTURA","Representa con las manos la postura que quieres esta noche. {a} tiene que adivinarla.",4],
+["TOCA","Orden: a partir de ahora, todo lo que le digas a {a} se lo dices pegado a su labio, sin besarle todavía.",3],
+["TOCA","Orden: a partir de ahora, todo se hace encima de la otra persona. Tú mandas el ritmo, {a} obedece o bebe 3.",4],
+["RETO","Orden para {a}: siéntate encima de mí una ronda entera y no te muevas sin pedírmelo al oído.",3],
+["RETO","Orden para {a}: ponte encima de mí y dime, pegado a mi labio, qué vas a hacerme esta noche.",4],
+["TOCA","A partir de ahora, cada respuesta se dice al oído y en voz baja. Quien hable normal, bebe 2.",3],
+["RETO","Orden: besa a {a} sin usar las manos, solo acercándote despacio. Si te ríes, bebe 2.",3],
+["TOCA","Nueva norma entre vosotros: mirándoos a los ojos, sin apartar la mirada, hasta la próxima carta.",3],
+["RETO","Orden para {a}: ponte encima de mí, frente a frente, y dime qué quieres esta noche mirándome.",3],
+["TOCA","A partir de ahora, nada de tocar con las manos: solo besos en el cuello, la mejilla y la frente.",3],
+["TOCA","A partir de ahora, sin manos: quítale a {a} una prenda solo con la boca o bebe 4, si los dos queréis.",4],
 ["CONFIESA","Lo más guarro que habéis hecho juntos. Tu versión, sin recortar nada.",4],
 ["VERDAD","¿Dónde te gusta más que te toque {a}? Señálalo y dilo claro.",3],
 ["CONFIESA","Fantasía con {a} que te calienta solo de pensarla. Cuéntala entera.",4],
@@ -2660,7 +2650,7 @@ COUPLE_LEVELS.push({ name:"BASTO", hint:"Tocarse, posturas y desearse · solo vo
 ["CONFIESA","¿Qué es lo que más te gusta de cómo te desea {a}? Díselo a la cara.",3],
 ["VERDAD","¿Dónde de la casa quieres liarla con {a} esta semana? Pon día y hora.",3],
 ["CONFIESA","Describe cómo quieres que {a} te despierte mañana, con todo detalle.",3],
-["RETO","Deja que {a} elija: beso largo, masaje de un minuto o susurrarte un deseo. Si pasas, bebe 4.",4]
+["RETO","Deja que {a} elija: beso largo, masaje de un minuto o susurrarte un deseo. Si no, bebe 4.",4]
 ]});
 
 /* --- Grupo: el resto de modos también sube de nivel --- */
@@ -2681,22 +2671,14 @@ LEVELS[2].cards.push(
 LEVELS[3].cards.push(
 ["RETO","Di tu postura favorita en voz alta y por qué. O bebe 4.",4],
 ["CONFIESA","Confiesa qué quieres que te hagan en la cama y nunca pides."],
-["RETO","Susúrrale a {a} tu fantasía más guarra. Si {a} pasa, bebe 4.",4],
+["RETO","Susúrrale a {a} tu fantasía más guarra. Si {a} no quiere, bebe 4.",4],
 ["VERDAD","¿Qué es lo más basto que has hecho borracho y niegas sobrio?"],
 ["SEÑALA","¿Quién acaba esta noche haciendo algo que mañana negará?"],
 ["RETO","Recita el mensaje más guarro que te han mandado. De memoria. O bebe 4.",4]
 );
-YO_NUNCA.push(
-"Yo nunca he querido que me tocaran en un sitio concreto y no me atreví a pedirlo.",
-"Yo nunca me he quedado con ganas de más y no dije nada por vergüenza.",
-"Yo nunca he pensado en mi crush mientras estaba con otra persona.",
-"Yo nunca he fingido que me gustaba algo en la cama para no cortar el rollo.",
-"Yo nunca he besado a alguien para picar a otra persona que estaba mirando.",
-"Yo nunca he acabado descalzo o descalza, sin móvil y sin saber cómo volver a casa."
-);
 DILEMA.push(
 ["Que la mesa sepa tu postura favorita","Que la mesa sepa tu mayor vergüenza en la cama"],
-["Sexo en un sitio público con riesgo de pillada","Sexo en casa con tu familia en la habitación de al lado"],
+["Sexo en un sitio público con riesgo de que os vean","Sexo en casa con tu familia en la habitación de al lado"],
 ["Que tu crush te vea desnudo o desnuda hoy","Que tu ex te vea desnudo o desnuda hoy"],
 ["Una noche basto con un desconocido","Una noche perfecta con tu casi algo"],
 ["Que se filtre tu foto más guarra","Que se filtre tu búsqueda más guarra"],
@@ -2706,7 +2688,7 @@ DILEMA.push(
 );
 RETO.push(
 ["Di tu postura favorita y represéntala con cojines.",4],
-["Susúrrale a {a} tu fantasía más guarra. Si {a} pasa, trago y sin dramas.",4],
+["Susúrrale a {a} tu fantasía más guarra. Si {a} no quiere, trago y sin dramas.",4],
 ["Confiesa dónde te gusta que te toquen, señalándolo en tu cuerpo.",3],
 ["Recita de memoria el mensaje más guarro que te han mandado.",4],
 ["Di en voz alta qué quieres que te hagan en la cama y nunca pides.",4],
@@ -2733,7 +2715,7 @@ PROBABLE.push(
 "¿Quién es más probable que acabe esta noche sin ropa en cama ajena?"
 );
 
-/* --- Pareja: tocar y posturas también en los niveles de antes,
+/* --- Pareja: tocar y órdenes también en los niveles de antes,
        de menos a más: calentar, tocar, bastos. --- */
 COUPLE_LEVELS[1].cards.push(
 ["TOCA","Si {a} quiere, acaríciale la cara y el cuello despacio un minuto. Sin hablar.",3],
@@ -2746,68 +2728,62 @@ COUPLE_LEVELS[1].cards.push(
 COUPLE_LEVELS[2].cards.push(
 ["TOCA","Masaje de un minuto a {a} en la espalda, por encima de la ropa, despacio.",3],
 ["TOCA","Besa a {a} en tres sitios que no sean la boca. {a} elige cuáles.",3],
-["POSTURA","¿Cuál es vuestra postura favorita para dormir pegados? Colocaos así 20 segundos.",3],
+["RETO","Orden: abraza a {a} por detrás y susúrrale una orden suave al oído. Que la cumpla o beba 2.",3],
 ["VERDAD","¿Dónde quieres que {a} te toque más a menudo?",3],
 ["TOCA","Si {a} acepta, siéntate en sus piernas y quédate una ronda mirándole.",3],
-["POSTURA","Puntuad vuestra postura favorita en la cama y decid por qué gana.",3]
+["TOCA","Manda tú: dile a {a} dónde quieres que te bese ahora, pegado a su labio y en voz baja.",3]
 );
 COUPLE_LEVELS[3].cards.push(
 ["TOCA","Si {a} quiere, véndale los ojos o que los cierre: tócale y que adivine dónde.",4],
-["POSTURA","Postura que quieres probar con {a} esta semana. Descríbela sin reírte.",4],
+["RETO","Orden: dale a {a} tres órdenes para esta noche, al oído y en voz baja. Que diga sí a cada una mirándote.",4],
 ["TOCA","Quítale a {a} una prenda despacio si {a} acepta. Si no, bebe 4.",4],
 ["CONFIESA","Lo más guarro que habéis hecho juntos y quieres repetir esta noche.",4],
 ["TOCA","Bailad muy pegados una canción lenta, manos recorriendo la espalda del otro.",3],
-["POSTURA","Representa con cojines la postura que quieres esta noche. {a} adivina.",4]
+["TOCA","Nueva norma: cada orden se cumple encima, pegados, y sin apartar la mirada.",4]
 );
 COUPLE_RETO.push(
 ["Masaje de 60 segundos a {a} donde {a} elija.",3],
 ["Besa a {a} en el cuello despacio hasta que diga basta.",3],
 ["Si {a} acepta, quítale una prenda despacio.",4],
-["Di vuestra postura favorita y por qué, mirando a {a}.",3],
-["Postura que no habéis probado y quieres probar con {a}. Descríbela.",4],
+["Orden: dile a {a}, pegado a su labio, qué quieres que haga encima de ti esta noche.",3],
+["Orden para {a}: a partir de ahora, todo al oído y en voz baja. Empieza tú.",4],
 ["Si {a} quiere, que cierre los ojos y adivine dónde le tocas.",3],
 ["Bailad pegados una canción entera, sin hablar.",3],
 ["Tócate el sitio donde quieres que {a} te bese esta noche.",3],
 ["Deja que {a} te toque por encima de la ropa 30 segundos sin moverte.",3],
-["Puntuad tres posturas que habéis probado: ¿cuál repetís esta noche?",3],
+["Orden: tres órdenes para esta noche, una encima, una al oído y una sin manos. Que consten.",3],
 ["Susúrrale a {a} lo que le vas a hacer esta noche mientras le acaricias.",4],
 ["Besa a {a} en tres sitios que no sean la boca.",3]
 );
 COUPLE_VERDAD.push(
 "¿Dónde te gusta más que te toque {a}? Señálalo o trago.",
-"¿Cuál es vuestra postura favorita y por qué? O trago.",
-"¿Qué postura no habéis probado y quieres probar con {a}? O trago.",
+"¿Qué orden quieres darme esta noche, encima o al oído? O trago.",
+"¿Qué orden nueva quieres estrenar con {a} esta semana? O trago.",
 "Lo más guarro que habéis hecho juntos. O trago.",
 "¿Qué quieres repetir esta noche de vuestra mejor noche? O trago.",
 "¿Qué parte del cuerpo de {a} te obsesiona? O trago.",
 "¿Cómo te pone más {a}: despacio o sin avisar? O trago.",
 "Si solo hubiera una ronda esta noche, ¿qué pedirías a {a}? O trago."
 );
-COUPLE_NUNCA.push(
-"Yo nunca he querido liarla con {a} en un viaje o escapada nada más llegar.",
-"Yo nunca he pensado «qué suerte tengo» mirando a {a} sin que se diera cuenta.",
-"Yo nunca he deseado que {a} me besara el cuello sin avisar.",
-"Yo nunca me he quedado mirando a {a} dormido o dormida pensando cosas que no diría en voz alta."
-);
 
 /* ============================================================
-   v7 — APARTADOS DE PAREJA: Todo junto / Posturas / Tocar /
-   Preguntas / Retos. Cada nivel tiene cartas de los cuatro
-   apartados, de menos a más. En BASTO se llega prácticamente
+   v7 — APARTADOS DE PAREJA: Todo junto / Tocar / Preguntas /
+   Retos. Las antiguas cartas de posturas viven como órdenes
+   dentro de Tocar y Retos, y mezcladas en Todo junto. En BASTO se llega prácticamente
    a todo entre los dos: adultos que consienten, nadie de fuera,
-   sin discusión y con pase libre gratis siempre.
+   sin discusión.
    ============================================================ */
 
 /* --- FUERTE --- */
 COUPLE_LEVELS[0].cards.push(
-["POSTURA","Vuestra postura favorita para dormir pegados: colocaos así 20 segundos si los dos queréis.",3],
-["POSTURA","¿En qué postura os besáis mejor: de pie, sentados o tumbados? Demostradlo.",3],
-["POSTURA","Postura del sofá que más os gusta para estar pegados. Colocaos y quedaos una ronda.",3],
-["POSTURA","Sentados frente a frente, piernas entrelazadas: ¿qué se siente? Contadlo mirándoos.",3],
-["POSTURA","¿Quién se pone encima cuando os besáis tumbados? ¿Por qué os gusta así?",3],
-["POSTURA","Inventad un nombre para vuestra postura favorita de abrazaros. El que se ría, bebe 2.",3],
-["POSTURA","Postura que quieres probar para besaros esta noche. Descríbela a {a}.",3],
-["POSTURA","Puntuad del 1 al 10: abrazados de lado, frente a frente y tú encima de {a}.",3],
+["RETO","Orden para {a}: siéntate en mis piernas mirándome a los ojos y quédate así una ronda.",3],
+["TOCA","A partir de ahora, cada vez que brindéis, brindáis pegados, frente con frente.",3],
+["RETO","Orden: recorre el brazo de {a} con un solo dedo, muy despacio, sin dejar de mirarle.",3],
+["TOCA","Nueva norma: todo se pide por favor y pegado al oído. Lo que no se pida así, no vale.",3],
+["RETO","Orden para {a}: acuéstate encima de mí en el sofá, con ropa, y dime qué se siente ahí arriba.",3],
+["TOCA","A partir de ahora, prohibido usar las manos para acercar a {a}: solo tu voz, en voz baja.",3],
+["RETO","Orden: dile a {a} tres cosas que te ponen de su cuerpo, una al oído, una pegado al labio y una mirándole a los ojos.",3],
+["TOCA","Manda tú: coloca a {a} frente a ti, piernas entrelazadas, y dale tu primera orden de la noche.",3],
 ["TOCA","Masaje de un minuto en los hombros de {a}, despacio y sin hablar.",3],
 ["TOCA","Besa a {a} en el cuello tres veces, cada vez más despacio.",3],
 ["TOCA","Acaricia la cara y el pelo de {a} mirándole a los ojos, 30 segundos.",3],
@@ -2834,14 +2810,14 @@ COUPLE_LEVELS[0].cards.push(
 
 /* --- MUY GUARRO --- */
 COUPLE_LEVELS[1].cards.push(
-["POSTURA","Vuestra postura favorita en la cama: di cuál es y por qué gana.",3],
-["POSTURA","Postura que no habéis probado y quieres probar con {a}. Descríbela.",4],
-["POSTURA","¿Encima o debajo? Di cómo te pone más con {a} y por qué.",3],
-["POSTURA","Sentados frente a frente en la cama, pegados: colocaos así si queréis.",3],
-["POSTURA","De pie contra la pared besándoos: ¿os gusta o lo probáis ahora?",3],
-["POSTURA","Puntuad tres posturas que habéis probado. ¿Cuál repetís esta noche?",3],
-["POSTURA","Postura en la ducha que te imaginas con {a}. Cuéntala con detalle.",4],
-["POSTURA","¿En qué postura os miráis más a los ojos? ¿Y en cuál os perdéis más?",3],
+["RETO","Orden para {a}: bésame el cuello tres veces, cada vez más despacio, y sin usar las manos.",3],
+["RETO","Orden para {a}: de pie contra la pared, sin moverte, mientras te digo al oído lo que quiero.",4],
+["TOCA","A partir de ahora, quien quiera algo lo dice encima de la otra persona, literalmente.",3],
+["RETO","Orden: quédate pegado a {a} una ronda entera, sin separarte ni para beber.",3],
+["TOCA","Nueva norma entre vosotros: las órdenes se dan en voz baja y se cumplen en silencio.",3],
+["RETO","Orden para {a}: mírame a los ojos y repite la orden que te voy a dar al oído, palabra por palabra.",3],
+["TOCA","Manda tú: coloca a {a} en el borde de la cama y dale tu orden completa para esta noche, pegado a su labio.",4],
+["TOCA","A partir de ahora, todo beso empieza pegado al labio, esperando a que {a} lo pida.",3],
 ["TOCA","Masaje en la espalda de {a} sin camiseta, si {a} quiere. Un minuto, despacio.",3],
 ["TOCA","Besa a {a} bajando del cuello al pecho, hasta donde {a} diga.",3],
 ["TOCA","Manos en la cintura de {a}, pegados, bailando sin música una ronda.",3],
@@ -2868,14 +2844,14 @@ COUPLE_LEVELS[1].cards.push(
 
 /* --- SIN PIEDAD --- */
 COUPLE_LEVELS[2].cards.push(
-["POSTURA","Postura que quieres probar con {a} esta semana. Pon día y hora.",4],
-["POSTURA","Tú encima de {a}: di qué te pone de mandar el ritmo así.",4],
-["POSTURA","Por detrás, pegados: ¿os gusta? Contad cómo lo hacéis vosotros.",4],
-["POSTURA","Sentados frente a frente, muy pegados: vuestra versión más guarra.",4],
-["POSTURA","En el borde de la cama: ¿lo habéis probado? Descríbelo o proponlo.",4],
-["POSTURA","Postura en la ducha con {a} que quieres hacer realidad. Detalles.",4],
-["POSTURA","Puntuad vuestras tres mejores posturas. La ganadora se repite esta noche.",3],
-["POSTURA","¿Qué postura te hace acabar antes con {a}? Dilo sin vergüenza.",4],
+["RETO","Orden: sentados frente a frente, muy pegados, dile a {a} tu versión más guarra de esta noche sin usar las manos.",4],
+["TOCA","A partir de ahora, quien mande lo hace encima y quien obedezca no puede tocar hasta que se lo pidan.",4],
+["RETO","Orden para {a}: véndate los ojos o ciérralos y haz solo lo que te diga en voz baja.",4],
+["TOCA","Orden: susúrrale a {a} órdenes al oído mientras le acaricias la espalda, y que no se mueva sin tu permiso.",4],
+["RETO","Nueva norma entre vosotros: todo lo que quieras, pídelo encima de {a} y mirándole a los ojos.",4],
+["TOCA","Orden para {a}: ponte detrás de mí, pegado, y dime al oído qué quieres hacer ahora.",4],
+["RETO","Orden: tú encima de {a}, con ropa, 20 segundos sin reíros y sin apartar la mirada.",3],
+["RETO","A partir de ahora, nada de manos quietas: cada orden incluye dónde tocar y cómo, dicho en voz baja.",4],
 ["TOCA","Desnuda a {a} despacio, prenda a prenda, si {a} quiere.",4],
 ["TOCA","Masaje completo a {a} donde pida, durante una ronda entera.",3],
 ["TOCA","Besa a {a} bajando por el cuerpo hasta donde {a} te deje llegar.",4],
@@ -2894,24 +2870,24 @@ COUPLE_LEVELS[2].cards.push(
 ["RETO","Ducha juntos esta noche: proponlo en voz alta y pon hora. O bebe 4.",4],
 ["RETO","Besaos delante del espejo un minuto, mirándoos de vez en cuando.",4],
 ["RETO","Roleplay rápido: sois dos desconocidos en un bar. Ligad 2 minutos.",4],
-["RETO","Dale a {a} tres órdenes suaves para esta noche. Que {a} diga sí o pase.",4],
+["RETO","Dale a {a} tres órdenes suaves para esta noche. Que {a} diga sí o no, a la cara.",4],
 ["RETO","Baila para {a} en ropa interior una canción. O bebe 4.",4],
 ["RETO","Susúrrale a {a} órdenes al oído mientras le acaricias la espalda.",4],
-["RETO","Elige una postura y colocaos en ella con ropa, 20 segundos.",4]
+["RETO","Orden: tú encima de {a}, con ropa, 20 segundos sin usar las manos y mirándole a los ojos.",4]
 );
 
 /* --- DESTRUCCIÓN --- */
 COUPLE_LEVELS[3].cards.push(
-["POSTURA","Si los dos queréis, probad ahora vuestra postura favorita, con o sin ropa.",5],
-["POSTURA","Cambiar de postura a mitad: di vuestra combinación ganadora con {a}.",4],
-["POSTURA","Tú encima mandando el ritmo: cuéntale a {a} cómo lo quieres esta noche.",4],
-["POSTURA","Por detrás pegados a {a}: di qué te pone más de hacerlo así.",4],
-["POSTURA","Sentados frente a frente, muy pegados y mirándoos: ¿vuestra favorita para acabar?",4],
-["POSTURA","De pie, contra la pared o en la ducha: elige sitio y postura con {a}.",4],
-["POSTURA","En el borde de la cama o del sofá: proponlo para esta noche, con hora.",4],
-["POSTURA","Delante del espejo con {a}: qué postura quieres veros haciendo.",5],
-["POSTURA","Postura nueva que quieres estrenar con {a}. Descríbela o represéntala con cojines.",4],
-["POSTURA","¿En qué postura acabas seguro/a con {a}? Que conste para esta noche.",4],
+["TOCA","Orden: a partir de ahora, todo encima de la otra persona, sin manos y mirándoos a los ojos. Tú mandas, {a} obedece.",5],
+["TOCA","Orden: delante del espejo, pegados, dile a {a} qué quieres veros haciendo esta noche.",4],
+["RETO","Manda tú: tú encima de {a} mandando el ritmo, cuéntale pegado a su labio cómo lo quieres.",4],
+["TOCA","Orden para {a}: sin usar las manos, acércate hasta casi besarme y espera a que yo te dé permiso.",4],
+["RETO","A partir de ahora, cada cambio se anuncia como una orden: «ahora encima», «ahora al oído», «ahora sin manos».",4],
+["TOCA","Orden: dale a {a} una orden para la ducha de esta noche, con sitio exacto y quién manda.",4],
+["RETO","Nueva norma: las órdenes se dan pegado al labio y se confirman mirándoos a los ojos.",4],
+["RETO","Orden para {a}: ponte encima de mí mandando ritmo y fuerza, y dime pegado a mi labio cómo lo vas a hacer.",5],
+["TOCA","Orden para {a}: siéntate encima de mí en el borde del sofá y no te levantes hasta que yo lo diga.",4],
+["RETO","A partir de ahora, todo lo que me pidas lo pides encima de mí, en voz baja y sin reírte.",4],
 ["TOCA","Véndale los ojos a {a} o que los cierre: tócale por todo el cuerpo despacio.",4],
 ["TOCA","Masaje a {a} con crema o aceite si tenéis, donde {a} pida, una ronda.",4],
 ["TOCA","Besa a {a} por todo el cuerpo, bajando sin prisa hasta donde pida.",5],
@@ -2938,26 +2914,26 @@ COUPLE_LEVELS[3].cards.push(
 ["RETO","Desnudaos mutuamente despacio, si los dos queréis. Sin reíros.",5],
 ["RETO","Baila pegado/a a {a} en ropa interior una canción entera.",4],
 ["RETO","Susúrrale órdenes a {a} al oído mientras le tocas donde más le gusta.",5],
-["RETO","Elige postura y colocaos en ella ahora, con la ropa que llevéis.",4],
+["RETO","Orden para {a}: ponte encima de mí ahora, con la ropa que lleves, y dime al oído qué quieres.",4],
 ["RETO","Escribe a {a} un mensaje guarro desde la otra habitación y espera su respuesta.",4]
 );
 
 /* --- BASTO: prácticamente todo, entre vosotros dos --- */
 COUPLE_LEVELS[4].cards.push(
-["POSTURA","Si los dos queréis, probad ahora la postura que más os pone. Sin ropa si apetece.",5],
-["POSTURA","Vuestra postura para acabar seguro: di cuál es y hacedla esta noche.",5],
-["POSTURA","Tú encima de {a} mandando ritmo y fuerza: cuéntale cómo lo vas a hacer.",5],
-["POSTURA","Por detrás, pegados y agarrando a {a}: di qué te pone más de hacerlo así.",5],
-["POSTURA","Sentados frente a frente, muy pegados, mirándoos a los ojos todo el rato.",5],
-["POSTURA","De pie contra la pared con {a}: proponlo ahora o pon hora para esta noche.",5],
-["POSTURA","En el borde de la cama, tú de pie y {a} tumbado/a: vuestra versión más basto.",5],
-["POSTURA","En la ducha con {a}: postura, sitio exacto y quién manda. Que conste.",5],
-["POSTURA","Delante del espejo con {a}: elegid postura y mirad cómo os veis.",5],
-["POSTURA","Cambiad de postura cada minuto: di vuestra ruta completa de esta noche.",5],
-["POSTURA","Lento y pegados o rápido y sin pensar: elige cómo quieres acabar con {a}.",4],
-["POSTURA","Postura que nunca habéis probado y estrenáis esta semana. Día y hora.",5],
-["POSTURA","¿En qué postura sientes más a {a} dentro o pegado/a a ti? Dilo claro.",5],
-["POSTURA","Inventad una postura nueva entre los dos y ponedle nombre guarro.",4],
+["TOCA","A partir de ahora, cada orden se da al oído, en voz baja, y se cumple sin hablar hasta que yo diga basta.",5],
+["RETO","Orden: delante del espejo, pegados, elegid quién manda y dad la primera orden mirándoos en el espejo.",5],
+["TOCA","Nueva norma entre vosotros: sin manos hasta que la otra persona lo pida en voz baja y pegado al labio.",5],
+["RETO","Orden para {a}: en la ducha esta noche, sitio exacto y quién manda. Dilo ahora, encima de mí.",5],
+["TOCA","Manda tú: cambia de orden cada minuto, encima, al oído, sin manos, mirándole, y di tu ruta completa de esta noche.",5],
+["RETO","Orden: sentados frente a frente, muy pegados y mirándoos a los ojos todo el rato, dile a {a} cómo quieres acabar.",5],
+["TOCA","A partir de ahora, quien obedezca no toca, no habla y no se mueve sin orden. Quien mande, encima.",5],
+["RETO","Orden para {a}: de pie contra la pared, sin moverte, mientras te doy mi orden completa pegado a tu labio.",5],
+["TOCA","Orden: en el borde de la cama, tú de pie y {a} tumbado o tumbada, dale tu orden más basto mirándole a los ojos.",5],
+["RETO","Nueva norma: todo se pide encima, se confirma al oído y se cumple sin manos hasta nuevo aviso.",5],
+["TOCA","Orden: agarra a {a} por detrás, pegados, y dile al oído tu orden más basto para esta noche.",4],
+["TOCA","Orden para {a}: estrenamos orden nueva esta semana, día y hora. Dila ahora, en voz baja y sin reírte.",5],
+["RETO","Manda tú: dile a {a}, pegado a su labio, dónde le sientes más cerca y qué orden le das por eso.",5],
+["RETO","Manda tú: elige sitio, pared, ducha o borde de la cama, y dale a {a} la orden completa mirándole.",4],
 ["TOCA","Véndale los ojos a {a}: tócale por todo el cuerpo y que adivine con qué.",5],
 ["TOCA","Sexo oral a {a} despacio, como más le gusta, si los dos queréis.",5],
 ["TOCA","Tocaos mutuamente mirándoos, hasta que uno de los dos pida más.",5],
@@ -2982,7 +2958,7 @@ COUPLE_LEVELS[4].cards.push(
 ["CONFIESA","Frases guarros que quieres oír de {a} mientras lo hacéis. Pídeselas ahora.",4],
 ["VERDAD","Sitio fuera de la cama donde quieres hacerlo con {a} esta semana. Día y hora.",4],
 ["CONFIESA","Vuestra noche más basto juntos: cuéntala entera y di qué repetirías hoy.",5],
-["VERDAD","Pide tres cosas basto a {a} para esta noche. {a} dice sí o pase libre.",5],
+["VERDAD","Pide tres cosas basto a {a} para esta noche, a la cara.",5],
 ["CONFIESA","¿Qué parte del cuerpo de {a} quieres besar, tocar y morder esta noche?",4],
 ["VERDAD","¿Cómo quieres que {a} te despierte mañana, con todo el detalle basto?",5],
 ["CONFIESA","Lo que nunca te atreviste a pedir a {a} en la cama. Pídelo ahora.",5],
@@ -2994,13 +2970,177 @@ COUPLE_LEVELS[4].cards.push(
 ["RETO","Desnudaos mutuamente muy despacio, sin reíros y sin apartar la mirada.",5],
 ["RETO","Bailad pegados desnudos o en ropa interior una canción entera.",5],
 ["RETO","Susúrrale órdenes a {a} mientras le tocas donde más le pone.",5],
-["RETO","Elige postura, colocaos en ella y quedaos así un minuto, como queráis.",5],
+["RETO","Orden: encima de la otra persona un minuto entero, sin manos, pegado al labio y sin apartar la mirada.",5],
 ["RETO","Hazle sexo oral a {a} o pídeselo claro, si los dos queréis. O bebe 5.",5],
 ["RETO","Tocaos mutuamente mirándoos a los ojos hasta que uno pida pasar a la cama.",5],
 ["RETO","Véndale los ojos a {a} y déjale en tus manos cinco minutos, con palabra de parar.",5],
 ["RETO","Mensaje guarro a {a} desde otra habitación: que venga a buscarte si quiere.",4],
 ["RETO","Acabad la partida en la cama: di en voz alta qué va a pasar primero.",5]
 );
+
+
+/* ============================================================
+   DESTRUCCIÓN Y BASTO, MUCHAS MÁS CARTAS: son los niveles que
+   más se juegan, así que no se repiten pronto. Grupo base,
+   cada grupo con su mundo y pareja con órdenes entre los dos.
+   ============================================================ */
+LEVELS[3].cards.push(
+["CONFIESA","La noche que despertaste sin saber dónde estabas: reconstrúyela delante de todos, paso a paso.",4],
+["NOMBRE","Ex con el que repetirías esta noche aunque mañana te arrepientas. Nombre, sin pensar.",4],
+["VERDAD","Sitio más basto donde te has liado y si casi os ven. Dilo claro.",4],
+["RETO","Actúa tu llamada de las 4 de la mañana a tu casi algo. El grupo hace de tu casi algo. O bebe 5.",5],
+["SEÑALA","¿Quién tiene la galería más comprometida de la mesa? Señalad, que beba y no enseñe nada."],
+["CONFIESA","La foto más guarra que has enviado a alguien que apenas conocías: ¿sigue existiendo o la borraron?",4],
+["VERDAD","¿Has fingido que te gustaba algo en la cama para no cortar el rollo? ¿Qué era?",4],
+["NOMBRE","Crush que nadie de esta mesa sospecha. Inicial, y qué te hace cuando aparece.",4],
+["RETO","Brinda por tu peor ligue y di en voz alta qué aprendiste de esa noche. O bebe 4.",4],
+["SEÑALA","¿Quién acabará esta noche liándose con un desconocido? Señalad a la vez y que se defienda."],
+["CONFIESA","Dos ligues en la misma semana: ¿contaste los dos o solo uno? Cuenta la semana entera.",4],
+["VERDAD","¿Has hecho una videollamada guarra con alguien? ¿Con quién y cómo acabó?",4],
+["RETO","Escribe el mensaje guarro que le mandarías ahora a tu casi algo y léeselo a la mesa. No se envía. O bebe 5.",5],
+["NOMBRE","Persona de tu pasado que si apareciera ahora mismo te descolocaría entera. Nombre.",4],
+["CONFIESA","¿Has enviado un audio guarro y luego lo escuchaste entero para ver cómo sonaba? Cuenta la reacción.",4],
+["SEÑALA","¿Quién exagera más su vida sexual de esta mesa? Señalad y que confiese una exageración."],
+["VERDAD","Juguetes, vendas o ataduras: ¿lo has probado o quieres probarlo? Dilo sin rodeos.",4],
+["CONFIESA","La cita que acabó en la cama sin cenar y sin hablar casi: cuéntala desde que llegaste.",4]
+);
+LEVELS[4].cards.push(
+["CONFIESA","Tu fantasía más guarra, la que ni borracho o borracha cuentas. Hasta hoy: cuéntala entera.",5],
+["VERDAD","Lo que más te pone en la cama y nunca pides. Dilo claro, delante de todos.",4],
+["RETO","Describe tu postura favorita sin decir su nombre. Si el grupo no la adivina, bebe 4.",4],
+["NOMBRE","Persona que quieres que te escriba esta noche, y qué quieres exactamente que te diga.",4],
+["SEÑALA","¿Quién tiene más pinta de fiera en la cama aunque parezca la persona más santa de la mesa?"],
+["CONFIESA","¿Te han propuesto un trío en serio o lo has hecho? Cuenta tu reacción exacta.",5],
+["VERDAD","La frase guarra en la cama que más te pone. Recítala tal cual, sin reírte.",5],
+["RETO","Recita la frase más guarra que te han dicho en la cama. Si te ríes, bebe 5.",5],
+["CONFIESA","Marcas en el cuello y excusa inventada en casa: cuenta las dos cosas.",4],
+["NOMBRE","Tu plan C de una noche, el que acabó siendo el plan final. Nombre o inicial.",4],
+["VERDAD","¿Te has tocado pensando en alguien que no debías? Inicial y cuánto duró la obsesión.",5],
+["SEÑALA","¿Quién guarda ahora mismo una foto guarra en el móvil? Señalad, que beba y no enseñe nada."],
+["CONFIESA","Despertar desnudo o desnuda en cama ajena: ¿cómo saliste de ahí sin hacer ruido?",4],
+["RETO","Ordena tus tres últimos ligues de mejor a peor en la cama, con iniciales y por qué. O bebe 5.",5],
+["VERDAD","¿Qué te han pedido en la cama que te dejó en shock y dijiste que sí?",4],
+["CONFIESA","Tu peor ghosting justo después de liarte con alguien: a quién y por qué fuiste tan cobarde.",4],
+["NOMBRE","Ex que todavía te pone nervioso o nerviosa cuando aparece. Nombre, a la primera.",4],
+["SEÑALA","¿Quién duraría menos en la cama y encima presumiría más al día siguiente? Señalad sin piedad."]
+);
+GROUP_LEVEL_EXTRA.chicas[3].push(
+["RETO","Recita el último mensaje de un tío que reenviaste al grupo para analizarlo, con las conclusiones del comité. O bebe 5.",5],
+["CONFIESA","¿A qué tío le has mirado el perfil hoy mismo, y al de su nueva también? Nombre y motivo real.",4],
+["SEÑALA","Triple señalada: ¿quién llora por su ex, quién se lía y quién acaba descalza esta noche?"],
+["RETO","Di el texto exacto que le mandarías ahora a tu ex si no hubiera consecuencias. No se envía: se juzga. O bebe 5.",5],
+["CONFIESA","Lo que se decidió en tu última reunión en el baño de la discoteca, con nombres.",4],
+["NOMBRE","Amigo del grupo de los chicos con el que has pensado «uff» y tus amigas no lo saben. Nombre.",4],
+["RETO","Imita a una de la mesa cuando le gusta alguien: voz, cara y tontería. Si lo adivinan, bebe ella. O bebe 4.",4],
+["VERDAD","¿Has salido sin sujetador aposta y funcionó mejor de lo previsto? Cuenta esa noche.",4],
+["CONFIESA","Tu noche descalza, tacones en la mano y maquillaje corrido, y aun así ligando: cuéntala.",4],
+["SEÑALA","¿Quién manda capturas al grupo antes de contestar cualquier mensaje y obedece el veredicto? Señalad a la del comité."]
+);
+GROUP_LEVEL_EXTRA.chicas[4].push(
+["CONFIESA","¿Has fingido en la cama y lo contaste a tus amigas entre risas, nota incluida? ¿Qué nota sacó?",5],
+["VERDAD","Lo que más te pone en la cama y casi nunca pides. Dilo claro, entre amigas.",4],
+["CONFIESA","La foto más guarra que has enviado a un tío que apenas conocías: ¿sigue existiendo?",5],
+["NOMBRE","Tío de tu pasado con el que repetirías esta noche aunque tus amigas te maten. Nombre.",4],
+["VERDAD","Compara a tus dos últimos tíos en la cama delante de tus amigas: ganador, nota y motivo.",4],
+["CONFIESA","Fantasía que ni en el grupo de amigas has contado jamás. Hoy sale, entera.",5],
+["SEÑALA","¿Quién de aquí tiene más pinta de fiera en la cama aunque parezca la más santa? Señalad y que aguante."],
+["VERDAD","¿Qué te han pedido en la cama que te dejó en shock y dijiste que sí? Cuéntalo entre amigas.",4],
+["CONFIESA","Sitio más basto donde te has liado: baño, coche, portal. ¿Cuál, con quién y lo saben tus amigas?",4],
+["RETO","Ordena a tus tres últimos ligues de mejor a peor, con nota y motivo, delante de todas. O bebe 5.",5]
+);
+GROUP_LEVEL_EXTRA.chicos[3].push(
+["RETO","Pulso contra un colega de la mesa, ahora mismo. El perdedor bebe 3 y confiesa su peor noche ligando.",3],
+["CONFIESA","Tu foto de gym en el espejo que más vergüenza te da ahora: ¿para quién la subiste en realidad?",4],
+["SEÑALA","Triple señalado: ¿quién vomita, quién se lía y quién acaba dormido en un sofá ajeno esta noche?"],
+["RETO","Di el mensaje exacto que le mandarías ahora a tu ex borracho si no hubiera consecuencias. No se envía: se juzga. O bebe 5.",5],
+["CONFIESA","La apuesta por ligar que perdiste, con la dignidad incluida: cuéntala entera.",4],
+["NOMBRE","Amiga del grupo de las chicas con la que has pensado «uff» y tus colegas no lo saben. Nombre.",4],
+["RETO","Veinte flexiones delante de todos o bebe 4 y confiesa tu peor frase ligando.",4],
+["VERDAD","¿Has competido con un amigo por ligar con la misma? ¿Quién ganó y cómo quedó la amistad?",4],
+["CONFIESA","El «¿duermes?» que te dejaron en visto y aun así repetiste otra noche: cuenta las dos.",4],
+["SEÑALA","¿Quién se hace el duro y no contesta mensajes para parecer interesante? Señalad al estratega."]
+);
+GROUP_LEVEL_EXTRA.chicos[4].push(
+["CONFIESA","¿Has fallado borracho en plena faena y puesto una excusa ridícula? Recítala tal cual.",5],
+["VERDAD","Lo que más te pone en la cama y casi nunca pides. Dilo claro, entre colegas.",4],
+["CONFIESA","La foto más guarra que has enviado a alguien que apenas conocías: ¿sigue existiendo?",5],
+["NOMBRE","Chica de tu pasado con la que repetirías esta noche aunque tus colegas te maten. Nombre.",4],
+["VERDAD","Compara a tus dos últimas chicas en la cama delante de tus colegas: ganadora, nota y motivo.",4],
+["CONFIESA","Fantasía que ni en el grupo de WhatsApp has contado jamás. Hoy sale, entera.",5],
+["SEÑALA","¿Quién de aquí tiene más pinta de animal en la cama aunque parezca el más tranquilo? Señalad y que aguante."],
+["VERDAD","Pedido en la cama que te dejó en shock y aceptaste por no quedar mal: ¿cuál fue y repetirías?",4],
+["CONFIESA","Sitio más basto donde te has liado: baño, coche, portal. ¿Cuál, con quién y lo saben tus colegas?",4],
+["RETO","Ordena a tus tres últimas ligues de mejor a peor, con nota y motivo, delante de todos. O bebe 5.",5]
+);
+GROUP_LEVEL_EXTRA.mixto[3].push(
+["RETO","Pégate al oído de {a} y dile en voz baja qué harías si la mesa desapareciera. Si {a} no quiere, bebe 5.",5],
+["GUERRA","Guerra total: cada bando elige representante. Duelo de brindis guarros mirando al otro bando. El que se ría, bebe 3 con su bando."],
+["SEÑALA","Triple señalada de guerra: ¿qué chico y qué chica acaban juntos, quién llora y quién no llega a las uvas?"],
+["CONFIESA","A quién del otro sexo de esta mesa llevas mirando toda la noche de reojo. Nombre, mirándole a la cara.",4],
+["RETO","Deja que alguien del otro sexo te haga una pregunta sin límites y respóndela mirándole a los ojos. O bebe 5.",5],
+["GUERRA","Ellos beben si mañana van a negar algo de esta noche. Ellas beben si mañana lo van a contar en el grupo de amigas."],
+["NOMBRE","Nombre del otro sexo que no deberías decir esta noche y estás pensando ahora mismo.",4],
+["SEÑALA","Chicas, señalad al chico que más pinta tiene de escribir «¿duermes?» a las 4. Chicos, a la chica que más pinta tiene de contestarle."],
+["CONFIESA","Brinda por tu peor decisión con el otro sexo de este año y cuéntala entera delante de todos.",4],
+["GUERRA","Duelo chico contra chica: miradas sin reírse, pegados si los dos quieren. El primero que se ría, bebe 3."]
+);
+GROUP_LEVEL_EXTRA.mixto[4].push(
+["GUERRA","Guerra de honestidad: ellas beben si han fingido alguna vez, ellos si han exagerado su número. Sin esconderse."],
+["SEÑALA","Chicas, señalad al chico con más pinta de animal en la cama. Chicos, a la chica con más pinta de fiera. Los señalados beben 2."],
+["VERDAD","Lo que más te pone y casi nunca pides, dicho mirando a alguien del otro sexo sin apartar la mirada.",4],
+["GUERRA","Duelo de fantasías: un chico y una chica sueltan la suya, el grupo vota y el perdedor bebe 3 con su bando."],
+["NOMBRE","¿Con quién del otro sexo de esta mesa repetirías, o probarías por primera vez, esta noche? Nombre o bebe 5.",5],
+["GUERRA","Ellos beben si guardan una foto guarra en el móvil ahora mismo. Ellas, si han enviado una alguna vez. Sin enseñar nada."],
+["VERDAD","¿Qué te han pedido en la cama que te dejó en shock y dijiste que sí? Cuéntalo delante del otro sexo.",4],
+["RETO","Ordena al otro sexo de la mesa de más a menos follable, en voz alta y mirándolos. O bebe 5.",5],
+["SEÑALA","Señalad a quien del otro sexo tenga la fantasía más basto de la mesa. Que suelte una pista o beba 3."],
+["CONFIESA","Sitio más basto donde te has liado y si casi os ven. Delante de todos, sin recortar.",4]
+);
+COUPLE_LEVELS[3].cards.push(
+["TOCA","Orden nueva: hasta la próxima carta, {a} solo puede hablarte pegado a tu labio y en voz baja.",4],
+["RETO","Orden para ti: ponte encima de {a} y dale tres órdenes suaves para esta noche, una al oído y dos mirándole.",4],
+["VERDAD","¿Qué orden quieres darme esta noche, encima o al oído? Dila mirándome y que conste.",4],
+["CONFIESA","Confiesa qué quieres que {a} te haga antes de dormir, dicho en voz baja y sin reírte.",4],
+["TOCA","Orden: acerca tu boca a la de {a} sin tocarla, espera diez segundos y que {a} decida si hay beso.",3],
+["RETO","Nueva norma: cada vez que {a} quiera algo, lo pide encima de ti. Si lo pide desde lejos, bebe 2.",3],
+["VERDAD","¿Dónde quieres que {a} te toque esta noche y cómo, despacio o sin avisar?",4],
+["CONFIESA","Tu fantasía con {a} en un sitio de la casa donde nunca lo habéis hecho. Detalles y hora.",4],
+["TOCA","Orden para {a}: túmbate encima de mí en el sofá, con ropa, y dime qué se siente ahí arriba.",4],
+["RETO","A partir de ahora, prohibido hablar normal: todo al oído, todo en voz baja, todo pegados.",3],
+["VERDAD","¿Qué te calienta más de {a} cuando estáis pegados y no podéis hacer nada?",4],
+["CONFIESA","Cuenta la vez que más te costó aguantar sin liarla con {a}, y dónde estabais.",4],
+["TOCA","Orden: de pie, abraza a {a} por la cintura y susúrrale tu orden para cuando lleguéis a casa.",3],
+["RETO","Manda tú: coloca a {a} frente a ti y dale tu primera orden de la noche mirándole a los ojos.",4],
+["VERDAD","¿Qué quieres probar con {a} esta semana que sea nuevo para los dos? Día y hora.",4],
+["CONFIESA","Di en voz alta qué quieres que {a} te haga esta noche. Que conste y se cumpla.",4],
+["TOCA","Orden para {a}: siéntate de espaldas en mis piernas y dime al oído qué quieres ahora.",4],
+["RETO","A partir de ahora, las manos quietas: solo voz baja, labios cerca y mirada fija.",3]
+);
+COUPLE_LEVELS[4].cards.push(
+["TOCA","Orden final: encima de {a}, sin manos, pegado a su labio, dale tu orden completa para esta noche.",5],
+["RETO","Orden para {a}: manda tú el ritmo desde encima y dime en voz baja cuándo puedo tocarte.",5],
+["VERDAD","Ritmo, fuerza y sitio: tu orden completa para {a} esta noche, sin recortar nada.",5],
+["CONFIESA","Tu fantasía más basto con {a}, entera, de principio a fin, mirándole a los ojos.",5],
+["TOCA","Orden: frente al espejo, {a} detrás de ti pegado, dile mirando el espejo qué quieres que haga.",5],
+["RETO","Nueva norma: nadie toca hasta que la otra persona lo ordene pegado a su labio. A ver quién aguanta más.",5],
+["VERDAD","¿Qué juguete quieres usar con {a} o que {a} use contigo esta noche?",5],
+["CONFIESA","Lo que nunca te atreviste a pedir a {a} en la cama. Pídelo ahora, al oído y en voz baja.",5],
+["TOCA","Orden para {a}: en la ducha, tú mandas. Di ahora el sitio exacto y la primera orden.",5],
+["RETO","Manda tú: una orden cada minuto, encima, al oído, sin manos, mirándole, hasta que uno de los dos beba.",5],
+["VERDAD","Sitio exacto y orden exacta para acabar esta noche con {a}. Dilo sin vergüenza ninguna.",5],
+["CONFIESA","Vuestra noche más basto juntos: cuéntala entera y di qué orden repetirías hoy.",5],
+["TOCA","Orden: frente a frente, muy pegados, sin manos y sin apartar la mirada, dile a {a} cómo quieres acabar.",5],
+["RETO","A partir de ahora, quien obedezca espera en silencio y quien mande lo hace encima y en voz baja.",5],
+["VERDAD","Con la boca, con las manos o encima: di cómo quieres que {a} te lo haga esta noche y en qué orden.",5],
+["CONFIESA","Frases guarros que quieres oír de {a} mientras lo hacéis. Pídeselas ahora, pegado a su labio.",5],
+["TOCA","Orden para {a}: contra la pared, quieto o quieta, mientras te doy mi orden completa al oído.",5],
+["RETO","Orden: en el borde de la cama, {a} tumbado o tumbada y tú de pie, dale tu orden más basto mirándole.",5]
+);
+/* El total de Sin filtros en el menú cuenta GROUP_EXTRA: se rehace. */
+["mixto","chicos","chicas"].forEach(function(g){
+  GROUP_EXTRA[g] = [];
+  GROUP_LEVEL_EXTRA[g].forEach(function(lv){ GROUP_EXTRA[g] = GROUP_EXTRA[g].concat(lv); });
+});
 
 /* --- Adaptación por grupo: en solo chicos / solo chicas no se asume
        que nadie se líe dentro del grupo ni la orientación de nadie. --- */
@@ -3047,16 +3187,14 @@ var players = groupPlayers;
 function isCouple(){ return coupleMode; }
 function activeLevels(){ return coupleMode ? COUPLE_LEVELS : LEVELS; }
 var turn = 0, mode = "filtros", level = 0, drawn = 0, busy = false, soundOn = true;
-var coupleSection = "todo"; /* todo | posturas | tocar | preguntas | retos */
+var coupleSection = "todo"; /* todo | tocar | preguntas | retos */
 var COUPLE_SECTIONS = [
-  {id:"todo",      ico:"🔥", name:"Todo junto", desc:"Mezcla de todo"},
-  {id:"posturas",  ico:"🛏️", name:"Posturas",   desc:"Probar, puntuar, favoritas"},
-  {id:"tocar",     ico:"✋", name:"Tocar",      desc:"Masajes, besos, vendar ojos"},
+  {id:"todo",      ico:"🔥", name:"Todo junto", desc:"Mezcla de todo, con órdenes"},
+  {id:"tocar",     ico:"✋", name:"Tocar",      desc:"Órdenes pegadas: encima, al oído, sin manos"},
   {id:"preguntas", ico:"💬", name:"Preguntas",  desc:"Íntimas y bastas"},
-  {id:"retos",     ico:"🎯", name:"Retos",      desc:"Hacer cosas entre vosotros"}
+  {id:"retos",     ico:"🎯", name:"Retos",      desc:"Órdenes y retos entre vosotros"}
 ];
 function sectionOfCard(c){
-  if(c[0]==="POSTURA") return "posturas";
   if(c[0]==="TOCA") return "tocar";
   if(c[0]==="RETO") return "retos";
   return "preguntas"; /* CONFIESA / VERDAD */
@@ -3132,14 +3270,13 @@ var homeView=$("homeView"), gameView=$("gameView"), cardEl=$("card"),
     whoEl=$("turnWho"), eyebrowEl=$("turnEyebrow"), cardNoEl=$("cardNo"), cardModeEl=$("cardMode"),
     drinkPill=$("drinkPill"), whoDrinks=$("whoDrinks"),
     drawBtn=$("drawBtn"), drawLabel=$("drawLabel"), btnRow=$("btnRow"),
-    upBtn=$("upBtn"), passBtn=$("passBtn"), lieBtn=$("lieBtn"),
-    passLabel=$("passLabel"), passSmall=$("passSmall"), deckInfo=$("deckInfo"),
+    upBtn=$("upBtn"), deckInfo=$("deckInfo"),
     toast=$("toast"), toastBig=$("toastBig"), toastSmall=$("toastSmall"), flash=$("flash"), timerEl=$("timer"), wdExtra=$("wdExtra");
 
 var flameSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
 var glassSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14l-1.6 7.2a5 5 0 0 1-4.9 3.8h-.9a5 5 0 0 1-5-3.8L5 3Z"/><path d="M12 14v6"/><path d="M8 21h8"/></svg>';
 
-var phrase = 'Sin filtros <span class="dot">●</span> <b>Si no respondes, bebes</b> <span class="dot">●</span> Pasar pagando = 2 tragos <span class="dot">●</span> <b>Pase libre = gratis</b> <span class="dot">●</span> Mentir = 3 <span class="dot">●</span> Lo de esta noche se niega mañana <span class="dot">●</span> ';
+var phrase = 'Sin filtros <span class="dot">●</span> <b>Si no respondes, bebes</b> <span class="dot">●</span> Yo nunca va a muerte, sin niveles <span class="dot">●</span> Lo de esta noche se niega mañana <span class="dot">●</span> ';
 $("marquee").innerHTML = phrase+phrase+phrase+phrase;
 
 var toastTimer=null;
@@ -3279,7 +3416,7 @@ function applyHeat(){
 function modeName(id){ for(var i=0;i<MODES.length;i++) if(MODES[i].id===id) return MODES[i].name; return id; }
 
 function startMode(id){
-  var sectionIds = {"pareja":"todo","pareja-posturas":"posturas","pareja-tocar":"tocar",
+  var sectionIds = {"pareja":"todo","pareja-tocar":"tocar",
                     "pareja-preguntas":"preguntas","pareja-retos":"retos"};
   if(sectionIds[id]){ coupleSection = sectionIds[id]; id = "pareja"; }
   if(coupleMode && ["pareja","nunca","ruleta","custom"].indexOf(id)<0) id="pareja";
@@ -3308,7 +3445,7 @@ function fitWho(text){
   whoEl.className = "who" + (n>22 ? " xlong" : n>13 ? " long" : "");
 }
 function setCard(o){
-  /* o: eyebrow, who, cat, text, instruction, pill, passAmount, extraLabel */
+  /* o: eyebrow, who, cat, text, instruction, pill, extraLabel */
   eyebrowEl.textContent = o.eyebrow;
   whoEl.textContent = o.who;
   fitWho(o.who);
@@ -3334,28 +3471,15 @@ function renderWhoDrinks(o){
 }
 function renderControls(o){
   var showUp = mode==="filtros" || mode==="pareja";
-  var showPass = ["filtros","pareja","verdad","reto","paranoia","custom"].indexOf(mode)>=0;
-  var showLie = ["filtros","pareja","verdad","custom"].indexOf(mode)>=0;
   upBtn.classList.toggle("hidden", !showUp);
-  passBtn.classList.toggle("hidden", !showPass);
-  lieBtn.classList.toggle("hidden", !showLie);
-  var visible = (showUp?1:0)+(showPass?1:0)+(showLie?1:0);
-  btnRow.className = "btn-row" + (visible===2?" two":visible===1?" one":visible===0?" hidden":"");
+  btnRow.className = "btn-row" + (showUp ? "" : " hidden");
   if(showUp){
     var upSpan = upBtn.querySelector("span");
-    if(upSpan) upSpan.textContent = level>=activeLevels().length-1 ? "BASTO" : "Sube";
+    if(upSpan) upSpan.textContent = "Sube el nivel";
   }
-  if(showPass){
-    passLabel.textContent = mode==="reto" ? "No lo hago" : "Paso";
-    passSmall.textContent = "bebe "+effectivePass(o);
-  }
-  drawLabel.textContent = mode==="ruleta" ? "Girar" : "Otra carta";
+  drawLabel.textContent = mode==="ruleta" ? "Girar" : "Otra";
 }
 
-function effectivePass(o){
-  var n = (o && o.passAmount) || 2;
-  return n;
-}
 function stopPatata(){
   if(patataTimer){ clearInterval(patataTimer); patataTimer=null; }
   if(timerEl){ timerEl.className="timer"; timerEl.textContent=""; }
@@ -3365,7 +3489,7 @@ function drawEvent(){
   if(coupleMode){
     var t = fillGender(COUPLE_EVENTS[deckFor("cpeventos", COUPLE_EVENTS.length)]);
     setCard({ eyebrow:"Evento", who:"¡Alto!", cat:"Evento", text:t,
-      instruction:"Ahora mismo, entre vosotros dos. <b>Sin negociar.</b>", pill:"Quien pase bebe 2" });
+      instruction:"Ahora mismo, entre vosotros dos. <b>Sin negociar.</b>", pill:"Entre los dos, ahora" });
     deckInfo.textContent = drawn+" cartas";
     doFlash(); sfxLevel(); buzz([40,40,80]);
     return;
@@ -3415,13 +3539,12 @@ function drawCard(advance){
       cat: coupleMode ? sectionName(sectionOfCard(card))+" · "+L.name : cat+" · "+L.name,
       text: fill(card[1], a, b),
       instruction: coupleMode
-        ? (["RETO","TOCA","POSTURA"].indexOf(cat)>=0
-            ? "Hazlo con <b>"+esc(pname(a))+"</b>, si los dos queréis. Si no, bebe "+amount+". <b>Pase libre gratis.</b>"
-            : "Dilo mirando a <b>"+esc(pname(a))+"</b>. O bebe "+amount+". <b>Pase libre gratis.</b>")
+        ? (["RETO","TOCA"].indexOf(cat)>=0
+            ? "Hazlo con <b>"+esc(pname(a))+"</b>, si los dos queréis. Si no, bebe "+amount+"." 
+            : "Dilo mirando a <b>"+esc(pname(a))+"</b>. O bebe "+amount+".")
         : CATS[cat],
       pill: isPoint ? "El más señalado bebe 2"
-                    : "Pasar = "+amount+" · mentir = 3 · pase libre gratis",
-      passAmount: amount
+                    : "Si no respondes, bebes "+amount
     });
     deckInfo.textContent = "Quedan "+deckLeft(deckKey);
     renderLevels();
@@ -3429,10 +3552,10 @@ function drawCard(advance){
   else if(mode==="nunca"){
     var poolN = coupleMode ? COUPLE_NUNCA : adaptPool(YO_NUNCA).concat(GROUP_NUNCA_EXTRA[groupType]);
     setCard({
-      eyebrow: coupleMode?"Los dos":"Todos a la vez", who:"Yo nunca…", cat:"Yo nunca",
+      eyebrow: coupleMode?"Los dos":"Todos a la vez", who:"Yo nunca…", cat:"Yo nunca · a muerte",
       text: fill(poolN[deckFor(poolKey("nunca"),poolN.length)], a, b),
-      instruction: coupleMode ? "Léela en voz alta. <b>Quien lo haya hecho, bebe 2.</b>"
-                              : "Léela en voz alta, "+esc(player)+". <b>Quien lo haya hecho, bebe 2.</b>",
+      instruction: coupleMode ? "Sin niveles, a muerte. Léela en voz alta. <b>Quien lo haya hecho, bebe 2.</b>"
+                              : "Sin niveles, a muerte. Léela en voz alta, "+esc(player)+". <b>Quien lo haya hecho, bebe 2.</b>",
       pill:"Quien lo haya hecho bebe 2"
     });
     deckInfo.textContent = "Quedan "+deckLeft(poolKey("nunca"));
@@ -3453,8 +3576,8 @@ function drawCard(advance){
       eyebrow:"Verdad o trago", who:player, cat:"Verdad o trago",
       text: fill(poolV[deckFor(poolKey("verdad"),poolV.length)], a, b),
       instruction: coupleMode ? "A la cara de <b>"+esc(pname(a))+"</b>. O bebe 2."
-                              : "A la cara. <b>O bebe 2.</b> Mentir = 3.",
-      pill:"Pasar = 2 · mentir = 3", passAmount:2
+                              : "A la cara. <b>O bebe 2.</b>",
+      pill:"Si no respondes, bebes 2"
     });
     deckInfo.textContent = "Quedan "+deckLeft(poolKey("verdad"));
   }
@@ -3466,7 +3589,7 @@ function drawCard(advance){
       text: fill(r[0], a, b),
       instruction: coupleMode ? "Con <b>"+esc(pname(a))+"</b>, si los dos queréis. Si no, bebe "+r[1]+"."
                               : "Hazlo ahora. Si no, <b>bebe "+r[1]+"</b>.",
-      pill:"No hacerlo = "+r[1], passAmount:r[1]
+      pill:"No hacerlo = "+r[1]
     });
     deckInfo.textContent = "Quedan "+deckLeft(poolKey("reto"));
   }
@@ -3499,7 +3622,7 @@ function drawCard(advance){
       eyebrow:"Paranoia", who:player, cat:"Paranoia",
       text:secret,
       instruction:"<b>"+esc(player)+"</b>: lee en silencio y susurra tu respuesta. A la de tres, <b>todos señalan a la vez</b>. El señalado bebe 2.",
-      pill:"El señalado bebe 2", passAmount:2,
+      pill:"El señalado bebe 2",
       extraLabel:"Lanzar la moneda",
       extraFn:function(){
         var cara=Math.random()<0.5;
@@ -3537,7 +3660,7 @@ function drawCard(advance){
         eyebrow:"Vuestras cartas", who:"Sin cartas", cat:"Vuestras cartas",
         text:"No hay cartas vuestras todavía.",
         instruction:"Vuelve atrás y escribe alguna en <b>«Vuestras cartas»</b>.",
-        pill:"Sin cartas", passAmount:2
+        pill:"Sin cartas"
       });
     } else {
       var idx=deckFor("custom",customCards.length);
@@ -3546,7 +3669,7 @@ function drawCard(advance){
         eyebrow:"Vuestra carta", who:player, cat:"Vuestras cartas",
         text:txt,
         instruction:"Respondes o <b>bebes 2</b>.",
-        pill:"Pasar = 2 · mentir = 3", passAmount:2
+        pill:"Si no respondes, bebes 2"
       });
       deckInfo.textContent = "Quedan "+deckLeft("custom");
     }
@@ -3557,7 +3680,7 @@ function drawCard(advance){
       eyebrow:"Debatid y ordenad", who:"Ranking", cat:"Ranking",
       text: fill(poolRk[deckFor(poolKey("ranking"),poolRk.length)], a, b),
       instruction:"Debatid a gritos y ordenad señalando. <b>El primero del ranking bebe 2.</b>",
-      pill:"El primero bebe 2", passAmount:2
+      pill:"El primero bebe 2"
     });
     deckInfo.textContent = "Quedan "+deckLeft(poolKey("ranking"));
   }
@@ -3629,7 +3752,7 @@ function spinRuleta(){
       var o={
         eyebrow:"Le ha tocado a", who:w, cat:"Ruleta de tragos",
         text:fill(pen[0], pickOther(winner)),
-        instruction:"", pill:"", passAmount:pen[2]
+        instruction:"", pill:""
       };
       if(pen[1]==="self"){
         o.instruction="<b>"+esc(w)+"</b> bebe "+pen[2]+". Ahora mismo.";
@@ -3675,20 +3798,6 @@ upBtn.addEventListener("click", function(){
   setTimeout(function(){ busy=false; drawCard(false); }, 620);
 });
 
-passBtn.addEventListener("click", function(){
-  if(busy || !current) return;
-  var n = effectivePass(current);
-  showToast(esc(pname(turn))+" <span>bebe "+n+"</span>","",1000); sfxDrink(); buzz([50,40,50]);
-  busy=true;
-  setTimeout(function(){ busy=false; drawCard(true); }, 1050);
-});
-lieBtn.addEventListener("click", function(){
-  if(busy || !current) return;
-  showToast("¡<span>Pillado</span>!","Bebe 3.",1000);
-  sfxDrink(); buzz([60,40,60]);
-  busy=true;
-  setTimeout(function(){ busy=false; drawCard(true); }, 1100);
-});
 
 $("backBtn").addEventListener("click", goHome);
 
@@ -3745,8 +3854,6 @@ document.addEventListener("keydown", function(e){
     e.preventDefault(); drawCard(true);
   } else if(e.code==="ArrowUp" && (mode==="filtros"||mode==="pareja")){
     e.preventDefault(); upBtn.click();
-  } else if((e.key==="p"||e.key==="P") && !passBtn.classList.contains("hidden")){
-    passBtn.click();
   }
 });
 
@@ -3763,15 +3870,15 @@ $("minorBtn").addEventListener("click", function(){
   buzz([40,40,40]);
 });
 
-/* ================= DESCARGAR / PASAR EL ARCHIVO =================
+/* ================= DESCARGAR / ENVIAR EL ARCHIVO =================
    La app se descarga a sí misma como un solo archivo HTML:
-   se pasa por WhatsApp como documento, sin enlaces que actualizar. */
+   se envía por WhatsApp como documento, sin enlaces que actualizar. */
 function invitationText(){
   if(coupleMode) return "💑 SIN FILTROS, modo pareja: preguntas guarras para dos, solo vosotros. " +
-    "Te paso el archivo: ábrelo y a jugar. Si no respondes, bebes 😏";
+    "Te envío el archivo: ábrelo y a jugar. Si no respondes, bebes 😏";
   var g = {mixto:"grupo mixto", chicos:"solo chicos", chicas:"solo chicas"}[groupType];
   return "🔥 SIN FILTROS: el juego de previa que empieza fuerte ("+g+"). " +
-    "Te paso el archivo: ábrelo y a jugar, sin enlace ni registro. Si no respondes, bebes 😏";
+    "Te envío el archivo: ábrelo y a jugar, sin enlace ni registro. Si no respondes, bebes 😏";
 }
 function appHTML(){
   var clone = document.documentElement.cloneNode(true);
@@ -3903,15 +4010,7 @@ function addCustom(){
 $("customAddBtn").addEventListener("click", addCustom);
 $("customInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); addCustom(); } });
 
-/* ================= PASE LIBRE / AGUA / PANTALLA ================= */
-$("freeBtn").addEventListener("click", function(){
-  if(busy) return;
-  stopPatata();
-  showToast("Pase <span>libre</span>","",1000);
-  buzz(18); sfxDraw();
-  busy=true;
-  setTimeout(function(){ busy=false; drawCard(true); }, 900);
-});
+/* ================= AGUA / PANTALLA ================= */
 $("waterBtn").addEventListener("click", function(){
   waterMode=!waterMode;
   this.textContent = waterMode ? "Tragos: agua/refresco" : "Tragos: alcohol";
