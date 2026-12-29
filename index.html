@@ -824,17 +824,51 @@
   .timer{ font-size:3.4rem; letter-spacing:.02em; }
   .timer .t-unit{ font-size:1.5rem; color:var(--muted); margin-left:.15rem; }
   .timer.done{ color:var(--red); text-shadow:0 0 34px rgba(255,49,49,.8); }
-  body[data-mode="cancion"] .vignette{ opacity:.3; }
   body[data-mode="minijuegos"] .vignette{ opacity:.26; }
-  /* v14 canciones: carta un poco más compacta para que el botón
-     de pista/temporizador no quede bajo la barra fija en móvil */
-  body[data-mode="cancion"] .turn{ margin-top:.55rem; }
-  body[data-mode="cancion"] .turn .who{ font-size:clamp(2rem,8vw,3rem); }
-  body[data-mode="cancion"] .turn .who.long{ font-size:clamp(1.75rem,7vw,2.5rem); }
-  body[data-mode="cancion"] .cat{ margin-top:.65rem; }
-  body[data-mode="cancion"] .question{ margin-top:.65rem; font-size:clamp(1.5rem,6.2vw,2.25rem); }
-  body[data-mode="cancion"] .timer{ font-size:2.6rem; margin-top:.5rem; }
-  body[data-mode="cancion"] .instruction{ padding-top:.65rem; font-size:.94rem; }
+
+  /* ===== v15: color por audiencia y nivel (nocturno, como antes) =====
+     Mixto violeta/magenta · chicos azul/cian · chicas rosa/coral ·
+     pareja vino/rosa. Destrucción usa la audiencia; Basto se va al
+     rojo fuego conservando el segundo color de la audiencia. */
+  :root{ --aud:#8b3dff; --aud2:#ff2e88; }
+  body{ background:
+      radial-gradient(740px 540px at 85% -10%, color-mix(in srgb,var(--heat) 42%,transparent), transparent 62%),
+      radial-gradient(640px 560px at -15% 80%, color-mix(in srgb,var(--heat2) 28%,transparent), transparent 60%),
+      radial-gradient(520px 420px at 55% 115%, color-mix(in srgb,var(--heat) 22%,transparent), transparent 62%),
+      #08060f; }
+  body[data-level="1"]{ background:
+      radial-gradient(760px 560px at 85% -10%, rgba(230,0,35,.52), transparent 62%),
+      radial-gradient(680px 600px at -15% 82%, color-mix(in srgb,var(--heat2) 34%,transparent), transparent 60%),
+      radial-gradient(520px 420px at 55% 115%, rgba(255,13,51,.30), transparent 62%), #0a0205; }
+  body[data-level="1"]{ --heat:#ff0d33; }
+  body[data-level="1"] .card{ border-color:rgba(255,13,51,.8);
+    box-shadow:0 30px 76px rgba(0,0,0,.7),0 0 96px rgba(255,13,51,.52),inset 0 1px 0 rgba(255,255,255,.26); }
+  body[data-level="0"] .card, body[data-level="1"] .card{
+    border-color:color-mix(in srgb,var(--heat) 68%,#fff 6%);
+    box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 84px color-mix(in srgb,var(--heat) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.22); }
+  .poster-badges svg, details.custom-box summary svg{ color:var(--heat2); }
+  /* cada audiencia, su color en el selector */
+  .group-grid button[data-group="mixto"]{ --gc:#8b3dff; --gc2:#ff2e88; }
+  .group-grid button[data-group="chicos"]{ --gc:#2e7bff; --gc2:#00c2ff; }
+  .group-grid button[data-group="chicas"]{ --gc:#ff2e7e; --gc2:#ff8a3d; }
+  .group-grid button[data-group="pareja"]{ --gc:#e0115f; --gc2:#ff7a9e; }
+  .group-grid button{ border-color:color-mix(in srgb,var(--gc) 45%,transparent);
+    background:linear-gradient(140deg,color-mix(in srgb,var(--gc) 16%,transparent),color-mix(in srgb,var(--gc2) 8%,transparent) 60%,rgba(0,0,0,.35)); }
+  .group-grid .g-ico{ color:color-mix(in srgb,var(--gc2) 70%,#fff); }
+  .group-grid button.active{ border-color:color-mix(in srgb,var(--gc) 75%,#fff 10%); color:#fff;
+    background:linear-gradient(125deg,var(--gc),var(--gc2));
+    box-shadow:0 14px 38px color-mix(in srgb,var(--gc) 48%,transparent),inset 0 1px 0 rgba(255,255,255,.3); }
+  .group-grid button.active .g-ico{ color:#fff; }
+  /* Destrucción viste la audiencia; Basto, rojo fuego */
+  .level[data-level="0"]{ --lc:var(--aud); border-color:color-mix(in srgb,var(--aud) 50%,transparent);
+    background:linear-gradient(140deg,color-mix(in srgb,var(--aud) 18%,transparent),color-mix(in srgb,var(--aud2) 9%,transparent) 60%,rgba(0,0,0,.4)); }
+  .level[data-level="0"] .name{ color:color-mix(in srgb,var(--aud) 45%,#fff); }
+  .level[data-level="0"].active{ border-color:var(--aud);
+    background:linear-gradient(140deg,color-mix(in srgb,var(--aud) 62%,transparent),color-mix(in srgb,var(--aud2) 42%,transparent) 60%,rgba(0,0,0,.3));
+    box-shadow:0 16px 44px color-mix(in srgb,var(--aud) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.3); }
+  .level[data-level="0"].active .name{ color:#fff; text-shadow:0 0 20px color-mix(in srgb,var(--aud) 85%,#fff); }
+  .level[data-level="0"] .flames svg:nth-child(-n+4){ color:color-mix(in srgb,var(--aud) 55%,#fff);
+    filter:drop-shadow(0 0 5px var(--aud)); }
 </style>
 </head>
 <body class="locked">
@@ -1225,16 +1259,16 @@ var PARANOIA = [
   "¿Quién dura menos según tu intuición?",
   "¿Quién tiene la fantasía más guarra?",
   "¿Quién acabará liándose esta noche?",
-  "¿Quién miente más sobre su vida sexual?",
+  "¿Quién exagera más su número cuando presume?",
   "¿Quién te pone más de esta mesa?",
   "¿Quién es más probable que escriba a su ex esta noche?",
   "¿Quién tiene el móvil más comprometido?",
   "¿Quién ha hecho algo guarro con alguien de aquí?",
   "¿Quién es el más guarro aunque parezca un santo?",
-  "¿Quién tiene peor gusto eligiendo ligues?",
-  "¿Quién se enamora antes de su casi algo?",
+  "¿Quién elige siempre al que peor le conviene, y lo sabe?",
+  "¿Quién guarda mensajes de su ex como si fueran reliquias?",
   "¿Quién guarda el secreto más gordo de la mesa?",
-  "¿Quién mañana va a negar más cosas de esta noche?"
+  "¿Quién mañana dirá «yo no hice eso» mintiendo a la cara?"
 ];
 
 /* ---------- PATATA CALIENTE: categorías contrarreloj ---------- */
@@ -1267,8 +1301,7 @@ var EVENTS = [
   {t:"Todos beben 1 trago. Sin excepciones y sin negociar.", k:"all", n:1},
   {t:"Quien lea esta carta reparte 2 tragos como quiera. Poder absoluto.", k:"turnShare", n:2},
   {t:"El grupo elige a la víctima: bebe 2 tragos. Esto es una previa, no un spa.", k:"choose", n:2},
-  {t:"Regla de la casa: hasta el próximo evento, quien se ría primero en cada carta bebe 1 trago.", k:"rule", n:0},
-  {t:"Los peces en el río: cantadla entre todos y cada vez que salga «beben», todo el mundo bebe 1 trago sin parar de cantar.", k:"peces", n:1}
+  {t:"Regla de la casa: hasta el próximo evento, quien se ría primero en cada carta bebe 1 trago.", k:"rule", n:0}
 ];
 
 /* ============================================================
@@ -1337,8 +1370,7 @@ var COUPLE_EVENTS = [
   "Regla: hasta el próximo evento, prohibido decir el nombre del otro. Quien lo diga, bebe 1 trago.",
   "Regla: todo se dice susurrando. Quien hable normal, bebe 1 trago.",
   "Los dos bebéis 1 trago y confesáis qué queréis esta noche.",
-  "Elegid entre los dos: beso o los dos bebéis 2 tragos.",
-  "Los peces en el río: cantadla los dos y cada vez que salga «beben», los dos bebéis 1 trago sin parar de cantar."
+  "Elegid entre los dos: beso o los dos bebéis 2 tragos."
 ];
 
 
@@ -1352,7 +1384,6 @@ var MODES = [
   { id:"nunca",    ico:"ghost", name:"Yo nunca", meta:"A muerte, sin niveles", couple:true, big:true },
   { id:"ruleta",   ico:"wheel", name:"Ruleta", meta:"", couple:true, big:true },
   { id:"minijuegos", ico:"swords", name:"Minijuegos", meta:"", big:true },
-  { id:"cancion",  ico:"music", name:"Adivina la canción", meta:"", couple:true, big:true },
   { id:"probable", ico:"crosshair", name:"¿Quién es más probable?", meta:"" },
   { id:"verdad",   ico:"chat", name:"Verdad o trago", meta:"" },
   { id:"reto",     ico:"target", name:"Reto o trago", meta:"" },
@@ -1452,9 +1483,9 @@ PARANOIA.push(
 "¿Quién es más probable que escriba a su ex esta noche?",
 "¿Quién ha hecho algo guarro con alguien de aquí?",
 "¿Quién es el más guarro aunque parezca un santo?",
-"¿Quién tiene peor gusto eligiendo ligues?",
+"¿Quién se lía siempre con el que peor le trata?",
 "¿Quién guarda el secreto más gordo de la mesa?",
-"¿Quién mañana va a negar más cosas de esta noche?",
+"¿Quién mañana fingirá que no se acuerda de nada?",
 "¿Quién ha pensado en alguien de aquí en la cama esta semana?"
 );
 DUELO.push(
@@ -1466,10 +1497,10 @@ DUELO.push(
 "¿Quién enviaría antes una foto comprometida?",
 "¿Quién tiene la fantasía más guarra? Cada uno suelta una pista.",
 "¿Quién dura menos según la mesa? Sin piedad.",
-"¿Quién tiene el móvil más comprometido ahora mismo?",
+"¿Quién tiene el historial de búsqueda más comprometido?",
 "¿Quién es más probable que se despierte mañana en cama ajena?",
 "¿Quién es más follable según el grupo? Que se miren y aguanten.",
-"¿Quién mañana va a negar más cosas de esta noche?"
+"¿Quién de los dos negará más mañana lo de esta noche?"
 );
 DILEMA.push(
 ["Un trío con dos desconocidos","Una noche perfecta con tu casi algo"],
@@ -1477,7 +1508,7 @@ DILEMA.push(
 ["Sexo increíble con alguien que te cae mal","Sexo normalito con alguien que te encanta"],
 ["Besar a {a} delante de todos","Beber un chupito fuerte"],
 ["Liarte con alguien del pueblo y que se sepa","Liarte con un desconocido y no verlo más"],
-["Perder el móvil esta noche","Que el grupo lo revise entero"],
+["Que tu ex te desbloquee esta noche","Que tu crush te bloquee esta noche"],
 );
 VERDAD.push(
 "¿Cuál es tu postura favorita y con quién la descubriste? O bebes 2 tragos.",
@@ -1487,7 +1518,7 @@ VERDAD.push(
 "¿Qué es lo más ridículo que has hecho por un ligue? O bebes 2 tragos.",
 );
 RETO.push(
-["Di en voz alta lo que le dirías a tu crush si entrara ahora.",4],
+["Di en voz alta el mensaje que le mandarías a tu crush ahora mismo si no hubiera consecuencias.",4],
 );
 PROBABLE.push(
 "¿Quién es más probable que acabe liándose esta noche con alguien de esta mesa?",
@@ -1619,7 +1650,7 @@ DILEMA.push(
 /* --- Paranoia: +18 --- */
 PARANOIA.push(
 "¿Quién tiene un casi algo ahora mismo y lo niega?",
-"¿Quién tiene la galería más comprometida?",
+"¿Quién tiene la papelera de fotos más comprometida?",
 "¿Quién escribirá «¿duermes?» esta noche?",
 "¿Quién acabará en casa de un desconocido?",
 "¿Quién se pone más cariñoso borracho?",
@@ -1857,7 +1888,7 @@ chicos: [
 "¿Quién es más probable que tenga un crush con una amiga del grupo sin contarlo?",
 "¿Quién es más probable que compita con un amigo por ligar con la misma?",
 "¿Quién es más probable que pierda dinero apostando esta semana?",
-"¿Quién es más probable que mire el perfil de su ex mañana?",
+"¿Quién es más probable que mire el perfil de la nueva de su ex mañana y se raye?",
 "¿Quién es más probable que suelte la peor frase ligando esta noche?",
 "¿Quién es más probable que falle borracho y ponga una excusa?",
 "¿Quién es más probable que se duerma en mitad de liarse?",
@@ -2160,7 +2191,7 @@ PROBABLE.push(
 "¿Quién es más probable que todavía tenga fotos guarras de un ex en el móvil?",
 "¿Quién es más probable que se líe en un sitio público?",
 "¿Quién es más probable que hable guarro en la cama?",
-"¿Quién es más probable que acabe esta noche sin ropa en cama ajena?"
+"¿Quién es más probable que despierte mañana sin saber en qué casa está?"
 );
 
 COUPLE_LEVELS[0].cards.push(
@@ -2678,7 +2709,7 @@ GROUP_LEVEL_EXTRA.mixto[0].push(
 GROUP_LEVEL_EXTRA.chicos[0].push(
 ["SEÑALA","¿Quién de vosotros exagera más su número delante de los colegas? Señalad y que confiese el de verdad o beba 3."],
 ["CONFIESA","Tu peor noche ligando: la que cuentas solo cuando estás muy borracho. Que {a} decida si es tan mala como dices.",3],
-["SEÑALA","¿Quién tiene la galería más comprometida de la mesa? Señalad, que beba y no enseñe nada."],
+["SEÑALA","¿Quién tiene el chat más comprometido de la mesa? Señalad, que beba y no enseñe nada."],
 ["NOMBRE","Crush que ninguno de tus colegas sospecha: inicial y qué te hace cuando aparece. Que {b} intente adivinarla.",3]
 );
 GROUP_LEVEL_EXTRA.chicas[0].push(
@@ -2796,7 +2827,7 @@ YO_NUNCA.push(
 PROBABLE.push(
 "¿Quién es más probable que tenga un ligue secreto ahora mismo?",
 "¿Quién es más probable que acabe la noche en una casa que no es la suya?",
-"¿Quién es más probable que se líe con alguien de su trabajo o de su clase este mes?",
+"¿Quién es más probable que se líe con alguien de la mesa de al lado esta noche?",
 "¿Quién es más probable que mande el primer «¿duermes?» de esta noche?",
 "¿Quién es más probable que tenga la historia más fuerte sin contar de la mesa?",
 "¿Quién es más probable que repita con su ex antes de que acabe el mes?",
@@ -2843,13 +2874,13 @@ DILEMA.push(
 );
 PARANOIA.push(
 "¿Quién tiene un ligue secreto ahora mismo?",
-"¿Quién acabará esta noche en casa de alguien?",
+"¿Quién acabará descalzo o descalza antes de que acabe la noche?",
 "¿Quién ha pensado algo guarro de alguien de esta mesa hoy?",
 "¿Quién escribirá a su ex antes de que acabe la noche?",
 "¿Quién esconde la historia más fuerte de la mesa?",
 "¿Quién se liaría con alguien de aquí si pudiera sin consecuencias?",
 "¿Quién mañana negará algo de esta noche?",
-"¿Quién tiene el móvil más comprometido ahora mismo?"
+"¿Quién tiene el chat fijado más comprometido?"
 );
 PATATA.push(
 "Excusas para irte de casa de un ligue",
@@ -2870,14 +2901,14 @@ RULETA.push(
 ["Bebe 1 trago por cada casi algo que tengas ahora mismo. Cuenta en voz alta.","self",2]
 );
 EVENTS.push(
-{t:"Regla de la casa: hasta el próximo evento, prohibido decir «yo». Quien lo diga, bebe 1 trago.", k:"rule", n:0},
+{t:"Regla de la casa: hasta el próximo evento, todo se dice en tercera persona. Quien hable de sí mismo en primera, bebe 1 trago.", k:"rule", n:0},
 {t:"Regla de la casa: hasta el próximo evento, todo se dice brindando antes. Quien hable sin brindar, bebe 1 trago.", k:"rule", n:0},
-{t:"Regla de la casa: hasta el próximo evento, quien se ría en una carta bebe 1 trago.", k:"rule", n:0},
+{t:"Regla de la casa: hasta el próximo evento, prohibido decir «vale». Quien lo diga, bebe 1 trago.", k:"rule", n:0},
 {t:"Regla de la casa: hasta el próximo evento, prohibido mirar el móvil. Quien lo mire, bebe 2 tragos.", k:"rule", n:0},
 {t:"Brindis de la casa: todos beben 1 trago y dicen el nombre de su crush o beben 1 más.", k:"all", n:1},
 {t:"Brindis fuerte: todos beben 2 tragos. Por la noche que viene.", k:"all", n:2},
 {t:"Todos beben 1 trago menos quien lea esta carta. Tú miras y te ríes.", k:"allButTurn", n:1},
-{t:"Quien lea esta carta asigna un chupito flojo a quien quiera. Poder absoluto.", k:"choose", n:3},
+{t:"Quien lea esta carta reparte un chupito flojo con brindis guarro incluido: la víctima bebe y brinda mirando a la mesa.", k:"choose", n:3},
 {t:"El grupo elige a la víctima: bebe un chupito flojo. Esto es una previa, no un spa.", k:"choose", n:3},
 {t:"Cambio de sitios: todos se mueven un puesto a la derecha. El orden nuevo manda.", k:"shuffle", n:0},
 {t:"Agua para todos: un vaso de agua ahora y seguimos. La noche es larga.", k:"none", n:0},
@@ -2948,9 +2979,9 @@ GROUP_NUNCA_EXTRA.mixto.push(
 GROUP_VERDAD_EXTRA.chicas.push("¿Has fingido en la cama? ¿Con quién? O bebes 2 tragos.","¿Lo más guarro que has enviado por foto y a quién? O bebes 2 tragos.","¿Por quién lloras borracha siempre? Nombre o bebes 2 tragos.");
 GROUP_VERDAD_EXTRA.chicos.push("¿Has fallado borracho en plena faena y qué excusa pusiste? O bebes 2 tragos.","¿Lo más guarro que has enviado por foto y a quién? O bebes 2 tragos.","¿Por quién pierdes la cabeza aunque tus colegas te lo adviertan? Nombre o bebes 2 tragos.");
 GROUP_VERDAD_EXTRA.mixto.push("Del otro sexo de la mesa, ¿quién te ha mirado hoy pensando algo? O bebes 2 tragos.","¿Has tenido tensión con alguien de esta mesa? Nombre o bebes 2 tragos.","Si tuvieras que besar a alguien de la mesa esta noche, ¿a quién? O bebes 2 tragos.");
-GROUP_PROBABLE_EXTRA.chicas.push("¿Quién es más probable que acabe esta noche en casa de un tío?","¿Quién es más probable que escriba a su ex borracha esta noche?","¿Quién es más probable que tenga la galería más comprometida de la mesa?");
+GROUP_PROBABLE_EXTRA.chicas.push("¿Quién es más probable que acabe esta noche en casa de un tío?","¿Quién es más probable que escriba a su ex borracha esta noche?","¿Quién es más probable que tenga capturas guardadas para chantajear con cariño?");
 GROUP_PROBABLE_EXTRA.chicos.push("¿Quién es más probable que acabe esta noche en casa de una tía?","¿Quién es más probable que escriba a su ex borracho esta noche?","¿Quién es más probable que presuma más de lo que liga?");
-GROUP_PROBABLE_EXTRA.mixto.push("¿Quién es más probable que acabe liándose con alguien de esta mesa?","¿Quién es más probable que mañana cuente todo en su grupo?","¿Quién es más probable que se ponga celoso o celosa esta noche?");
+GROUP_PROBABLE_EXTRA.mixto.push("¿Quién es más probable que acabe durmiendo en el sofá de alguien de esta mesa?","¿Quién es más probable que mañana cuente todo en su grupo?","¿Quién es más probable que se ponga celoso o celosa esta noche?");
 GROUP_RETO_EXTRA.chicas.push(["Piedra, papel o tijera contra {a} a muerte súbita. La que pierda, bebe un chupito flojo.",3],["Haz tu entrada de discoteca como si te mirara tu crush. O bebe un chupito flojo.",3],["Brinda por el tío que más te ha hecho llorar, sin reírte. O bebe un chupito flojo.",3]);
 GROUP_RETO_EXTRA.chicos.push(["Pulso contra {a} ahora mismo. El perdedor bebe un chupito flojo.",3],["Haz 15 flexiones contando en voz alta. Si paras, bebes un chupito flojo.",3],["Brinda por la que más te ha hecho sufrir, sin reírte. O bebe un chupito flojo.",3]);
 GROUP_RETO_EXTRA.mixto.push(["Duelo chico contra chica: elegid un chico y una chica a piedra, papel o tijera. Quien pierda, bebe un chupito flojo.",3],["Di tu mejor frase ligando mirando a {a} sin reírte. O bebe un chupito flojo.",3],["Brinda por {a} como si fuera su boda con alguien de la mesa. O bebe un chupito flojo.",3]);
@@ -2961,7 +2992,7 @@ GROUP_DILEMA_EXTRA.chicas.push(["Que la nueva de tu ex te siga en Instagram","Qu
 GROUP_DILEMA_EXTRA.chicos.push(["Que el nuevo de tu ex te siga en Instagram","Que tu crush te deje de seguir"],["Que tus colegas elijan tu próximo ligue","Que lo elija tu ex"]);
 GROUP_DILEMA_EXTRA.mixto.push(["Que ellos confiesen su número real","Que ellas confiesen el suyo"],["Liarte con {a} esta noche y que se entere todo el grupo","No liarte con nadie esta noche"]);
 GROUP_PARANOIA_EXTRA.chicas.push("¿Quién sube stories con indirecta para alguien concreto?","¿Quién ha mirado el perfil de la nueva de su ex esta semana?","¿Quién acabará descalza esta noche?");
-GROUP_PARANOIA_EXTRA.chicos.push("¿Quién sube fotos de gym pensando en alguien?","¿Quién ha mirado el perfil de su ex esta semana?","¿Quién se dormirá en el sofá esta noche?");
+GROUP_PARANOIA_EXTRA.chicos.push("¿Quién sube fotos de gym pensando en alguien?","¿Quién ha mirado el perfil de su ex esta semana y ha hecho captura?","¿Quién se dormirá en el sofá esta noche?");
 GROUP_PARANOIA_EXTRA.mixto.push("¿Qué chico y qué chica se liarían esta noche si pudieran?","¿Quién acabará bailando pegado a alguien de la mesa?","¿Quién ha stalkeado a alguien de la mesa antes de venir?");
 GROUP_PATATA_EXTRA.chicas.push("Indirectas de story que todas hemos usado","Cosas que pasan en el baño de la discoteca en manada","Frases de «amiga, date cuenta»");
 GROUP_PATATA_EXTRA.chicos.push("Frases de postureo de gym","Apuestas tontas que has hecho con colegas","Sitios imposibles donde has meado de fiesta");
@@ -3023,7 +3054,7 @@ COUPLE_LEVELS[1].cards.push(
 ["TOCA","Si los dos queréis, ducha juntos ahora o esta noche a una hora puesta. Si no, bebe un chupito fuerte.",4],
 ["CONFIESA","Di las frases guarras que quieres oír de {a} mientras lo hacéis. Pídeselas mirándole."],
 ["VERDAD","¿Cómo quieres que {a} te lo haga esta noche: despacio y mirándoos, o sin piedad? Dilo claro."],
-["RETO","Imita cómo suenas cuando {a} lo hace bien. Actuación completa o bebe un chupito fuerte.",4],
+["RETO","Dile a {a} qué parte de su cuerpo te obsesiona últimamente, sin apartar la mirada. O bebe un chupito fuerte.",4],
 ["CONFIESA","Vuestra noche más basta juntos: cuéntala entera y di qué parte quieres repetir hoy."]
 );
 COUPLE_NUNCA.push(
@@ -3078,7 +3109,7 @@ COUPLE_EVENTS.push(
 "Regla: hasta el próximo evento, todo se dice susurrando al oído. Quien hable normal, bebe 1 trago.",
 "Brindis: los dos bebéis 1 trago y os decís qué queréis esta noche.",
 "Los dos bebéis 1 trago y confesáis un deseo para esta semana.",
-"Elegid entre los dos: beso largo o los dos bebéis 2 tragos.",
+"Elegid entre los dos: brindis guarro al oído o los dos bebéis 2 tragos.",
 "Regla: hasta el próximo evento, solo os llamáis por un apodo cariñoso. Quien diga el nombre, bebe 1 trago.",
 "Los dos bebéis 2 tragos y os dais una orden cada uno para esta noche."
 );
@@ -3211,13 +3242,13 @@ RETO.push(
 ["Imita cómo finges que no conoces a alguien con quien te liaste. O bebe un chupito flojo.",3],
 ["Brinda por la persona que más te ha hecho perder la cabeza. Nombre incluido o bebe un chupito flojo.",3],
 ["Actúa la llamada a un amigo pidiendo que te rescate de una cita horrible. O bebe un chupito flojo.",3],
-["Di tu peor frase ligando como si la usaras ahora con {a}. Si el grupo se ríe, bebe {a}.",3],
+["Di la frase que usarías para ligar con {a} si no hubiera nadie más. Si el grupo se ríe, bebe {a}.",3],
 ["Imita cómo llegas a casa de madrugada intentando no hacer ruido. O bebe un chupito flojo.",3],
 ["Cuenta la vez que perdiste algo en casa de un ligue. O bebe un chupito flojo.",3],
 ["Haz un brindis guarro por tu casi algo de siempre. O bebe un chupito flojo.",3],
 ["Actúa cómo le dices a tu ex que no vais a volver… otra vez. O bebe un chupito flojo.",3],
 ["Imita tu cara cuando te dejan en visto después de una noche. O bebe un chupito flojo.",3],
-["Di en voz alta lo que le dirías a tu crush si entrara ahora. O bebe un chupito flojo.",3],
+["Actúa cómo le pedirías el número a tu crush si estuviera delante. O bebe un chupito flojo.",3],
 ["Baila en el centro como última canción de feria. O bebe un chupito flojo.",3],
 ["Cuenta tu mayor vergüenza en vacaciones en 20 segundos. O bebe un chupito flojo.",3],
 ["Imita a alguien de la mesa cuando le gusta una persona. Si lo adivinan, bebe esa persona.",3],
@@ -3270,7 +3301,7 @@ DILEMA.push(
 ["Acabar la noche liándote con quien querías","Acabar la noche con quien menos esperabas y que sea mejor"],
 ["Que {a} te desee en secreto","Desear tú a {a} y que lo sepa todo el grupo"],
 ["Dormir en casa de {a} esta noche","Que {a} duerma en la tuya"],
-["Perder el móvil esta noche","Perder la dignidad esta noche"],
+["Quedarte sin batería esta noche","Perder la dignidad esta noche"],
 ["Que tu madre lea tus mensajes de hoy","Que los lea tu jefe o tu profesor"],
 ["Volver con tu ex una noche","No volver nunca y quedarte con las ganas"],
 ["Que tu casi algo se líe con otra persona delante de ti","Liarte tú delante de tu casi algo"],
@@ -3306,7 +3337,7 @@ PARANOIA.push(
 "¿Quién se despertará mañana sin saber dónde está?",
 "¿Quién lleva dos ligues a la vez?",
 "¿Quién se liará en una playa este verano?",
-"¿Quién repetiría tres noches seguidas con la misma persona?",
+"¿Quién repetiría con la misma persona aunque le convenga cero?",
 "¿Quién manda mensajes guarros con alguien al lado?",
 "¿Quién se liaría con alguien mucho mayor?",
 "¿Quién acabaría con el amigo o la amiga de quien le gusta?",
@@ -3316,7 +3347,7 @@ PARANOIA.push(
 "¿Quién acabará la noche sin zapatos?",
 "¿Quién se enamorará de un ligue de una noche?",
 "¿Quién bloqueará a alguien después de liarse?",
-"¿Quién tiene más nombres olvidados en la agenda?",
+"¿Quién tiene contactos guardados sin nombre y solo con un emoji?",
 "¿Quién besaría a un desconocido en un festival?",
 "¿Quién esconde un casi algo que nadie conoce?",
 "¿Quién ha pensado algo guarro de alguien de esta mesa hoy?",
@@ -3324,7 +3355,7 @@ PARANOIA.push(
 "¿Quién acabará en casa de alguien esta noche?",
 "¿Quién mañana negará algo de esta noche?",
 "¿Quién tiene el móvil más comprometido?",
-"¿Quién se liaría con alguien de aquí si pudiera?",
+"¿Quién acabará pidiendo el número a alguien antes de que acabe la noche?",
 "¿Quién esconde la historia más fuerte?",
 "¿Quién tiene un plan secreto para esta noche?",
 "¿Quién acabará bailando pegado a alguien de la mesa?",
@@ -3379,7 +3410,7 @@ PATATA.push(
 /* Ruleta +11 */
 RULETA.push(
 ["Bebe 1 trago y di el nombre de tu crush. O bebe 2 tragos.","self",2],
-["Brindis: todos beben 1 trago. Quien tenga un casi algo, bebe 1 más.","all",1],
+["Brindis: todos beben 1 trago. Quien haya escrito a su ex esta semana, bebe 1 más.","all",1],
 ["Elige quién bebe 2 tragos. Al que más le des, que lo justifique.","choose",2],
 ["Reparte 2 tragos entre la mesa. Al menos uno al otro sexo si lo hay.","share",2],
 ["Bebe 2 tragos si hoy has mirado el perfil de tu ex. Si no, bebe 1 trago.","self",2],
@@ -3479,7 +3510,7 @@ COUPLE_LEVELS[0].cards.push(
 ["RETO","Mira a {a} 20 segundos sin reírte y sin apartar la vista. El primero que se ría, bebe 2 tragos.",2]
 );
 COUPLE_LEVELS[1].cards.push(
-["CONFIESA","Lo más guarro que habéis hecho juntos y quieres repetir esta noche. Dilo mirando a {a}."],
+["CONFIESA","Lo más guarro que quieres probar con {a} y nunca le has pedido. Dilo mirando a {a}."],
 ["VERDAD","¿Qué juguete quieres probar con {a} o usar esta noche?"],
 ["RETO","Desnudaos mutuamente despacio, si los dos queréis. O bebe un chupito fuerte.",4],
 ["CONFIESA","¿Te pone que te aten las manos suave o atar a {a}? Di tu verdad."],
@@ -3535,138 +3566,6 @@ VERDAD.push(
 DILEMA.push(["Que tu ex te escriba queriendo volver esta noche","Que tu crush te escriba por fin esta noche"]);
 
 
-/* ============================================================
-   v14 — ADIVINA LA CANCIÓN + SIGUE LA LETRA.
-   Leyendo la letra sin ritmo no se reconoce nada: quien lleva
-   la carta la CANTA o la tararea con su ritmo («si lo lees
-   plano, no vale»). Por eso los textos son arranques o ganchos
-   que se reconocen cantados, cortos. Sin audio ni enlaces:
-   el canto lo pone la mesa.
-   CANCIONES: [gancho cantado, título, artista] · 15 s, con
-   pista por capas (inicial del artista → respuesta).
-   SIGUE: [cantar y parar antes del gancho, cómo sigue,
-   título, artista] · 10 s, con capas (qué canción es →
-   cómo sigue).
-   Libre, Cuéntame y Un beso y una flor se quedan por el
-   gancho: esta generación se las sabe cantadas. Fuera la
-   cola de verbena de padres; dentro Gasolina, Travesuras,
-   Columbia, Polaris, Madrid City, Un año más y villancicos.
-   ============================================================ */
-var CANCIONES = [
-["Sí, sabes que ya llevo…","Despacito","Luis Fonsi y Daddy Yankee"],
-["Voy caminando por la vida…","Caminando por la vida","Melendi"],
-["Dejaré mi tierra por ti…","Un beso y una flor","Nino Bravo"],
-["Era una mañana triste…","Por la raja de tu falda","Estopa"],
-["Cuánto más vueltas le doy…","Jardín con enanitos","Melendi"],
-["Ella es callaíta…","Callaita","Bad Bunny"],
-["Baby, ¿qué más? Hace rato…","Provenza","Karol G"],
-["La que te dijo que un vacío…","TQG","Karol G y Shakira"],
-["No fue culpa tuya ni tampoco mía…","Monotonía","Shakira y Ozuna"],
-["Perdón, ya cogí otro avión…","BZRP Music Sessions #53","Shakira"],
-["Baby, ya yo me enteré…","Dákiti","Bad Bunny y Jhay Cortez"],
-["Tití me preguntó si tengo muchas…","Tití me preguntó","Bad Bunny"],
-["Hace tiempo que no agarro a nadie…","Ojitos lindos","Bad Bunny"],
-["Yo no sé si es el alcohol…","Yonaguni","Bad Bunny"],
-["Tú no eres una santa…","La santa","Bad Bunny y Daddy Yankee"],
-["Baby, no me llames…","Despechá","Rosalía"],
-["Dios nos libre del dinero…","Con altura","Rosalía y J Balvin"],
-["El viento soba tu cabello…","Todo de ti","Rauw Alejandro"],
-["Te vi con él, te noté rara…","La bachata","Manuel Turizo"],
-["Quédate, que la noche sin ti…","BZRP Music Sessions #52","Quevedo"],
-["Hoy se bebe, hoy se gasta…","Pepas","Farruko"],
-["¿Cómo te llamas, baby?…","Con calma","Daddy Yankee"],
-["Yo te miro y se me corta…","Bailando","Enrique Iglesias"],
-["Dime si es verdad…","El perdón","Nicky Jam y Enrique Iglesias"],
-["La noche está para un reguetón…","Hasta el amanecer","Nicky Jam"],
-["Si necesita reguetón, dale…","Ginza","J Balvin"],
-["Si el ritmo te lleva a mover…","Mi gente","J Balvin"],
-["Estoy enamorado de los cuatro…","Felices los 4","Maluma"],
-["Deja de mentirte…","Hawái","Maluma"],
-["A mí me gustan mayores…","Mayores","Becky G"],
-["Si tú me llama', nos vamo'…","Sin pijama","Becky G y Natti Natasha"],
-["Tengo la camisa negra…","La camisa negra","Juanes"],
-["A Dios le pido que si me muero…","A Dios le pido","Juanes"],
-["Voy a reír, voy a bailar…","Vivir mi vida","Marc Anthony"],
-["La mano arriba, cintura sola…","Danza Kuduro","Don Omar"],
-["Llegó el momento, caen las murallas…","Waka Waka","Shakira"],
-["Ay, amor, me duele tanto…","La tortura","Shakira"],
-["Tiritas pa' este corazón partío…","Corazón partío","Alejandro Sanz"],
-["Me gustan los aviones, me gustas tú…","Me gustas tú","Manu Chao"],
-["En la vida conocí mujer igual…","La flaca","Jarabe de Palo"],
-["Depende, de qué depende…","Depende","Jarabe de Palo"],
-["Aquí me tiene bien clavado…","Clavado en un bar","Maná"],
-["Pensé que era un buen momento…","20 de enero","La Oreja de Van Gogh"],
-["Te voy a escribir la canción…","La playa","La Oreja de Van Gogh"],
-["Entre las dudas y el azar…","Princesas","Pereza"],
-["Cuerpo a cuerpo, cara a cara…","Vino tinto","Estopa"],
-["Fui a la orilla del río…","Tu calorro","Estopa"],
-["La gente me señala…","A quién le importa","Alaska y Dinarama"],
-["Marta me llamó a las seis…","Marta, Sebas, Guille y los demás","Amaral"],
-["Estoy cansado de salir de noche…","Besos","El Canto del Loco"],
-["Te puedes vender…","Entre dos tierras","Héroes del Silencio"],
-["Sobreviviré, buscaré un hogar…","Sobreviviré","Mónica Naranjo"],
-/* los de siempre, por el gancho cantado */
-["Cuéntame cómo te ha ido…","Cuéntame","Fórmula V"],
-["Libre, como el sol cuando amanece…","Libre","Nino Bravo"],
-["A ella le gusta la gasolina…","Gasolina","Daddy Yankee"],
-["Ella me levantó, ella me levantó…","Ella me levantó","Daddy Yankee"],
-["Ay, vamos, ay, vamos, a pegarnos un poquito más…","Ay vamos","J Balvin"],
-["Dime si con él te pasa lo que te pasa conmigo…","Travesuras","Nicky Jam"],
-["Y nos fuimos en una, empezamo' a la una…","Columbia","Quevedo"],
-["Estoy en mi peak, ando en un Polaris…","Polaris","Saiko"],
-["Quiero que sepas que no te he olvida'o…","Madrid City","Ana Mena"],
-["Ave María, ¿cuándo serás mía?…","Ave María","David Bisbal"],
-["No sé si quedan amigos ni si existe el amor…","Peter Pan","El Canto del Loco"],
-["En un día de estos en que suelo pensar…","Rosas","La Oreja de Van Gogh"],
-["Soldadito marinero, conociste a una sirena…","Soldadito marinero","Fito & Fitipaldis"],
-["Aserejé, ja, de je, de jebe…","Aserejé","Las Ketchup"],
-["Yo quiero bailar toda la noche…","Yo quiero bailar","Sonia y Selena"],
-["En la Puerta del Sol, como el año que fue…","Un año más","Mecano"],
-/* villancicos: se cantan entre todos, el ritmo lo sabe todo el mundo */
-["Ande, ande, ande, la Marimorena…","La Marimorena","Villancico popular"],
-["Campana sobre campana, y sobre campana una…","Campana sobre campana","Villancico popular"],
-["Alegría, alegría, alegría, que ha nacido Dios…","Alegría que ha nacido Dios","Villancico popular"]
-];
-
-/* SIGUE LA LETRA: cantar con ritmo y parar antes del gancho.
-   La mesa tiene 10 segundos para cantar cómo sigue. */
-var SIGUE = [
-["Libre, como el sol cuando amanece, yo soy…","libre como el mar","Libre","Nino Bravo"],
-["Cuéntame cómo te ha ido, si has conocido…","la felicidad","Cuéntame","Fórmula V"],
-["Dejaré mi tierra por ti, dejaré mis campos y me iré…","lejos de aquí","Un beso y una flor","Nino Bravo"],
-["Pasito a pasito, suave, suavecito…","nos vamos pegando poquito a poquito","Despacito","Luis Fonsi y Daddy Yankee"],
-["A ella le gusta la gasolina…","dame más gasolina","Gasolina","Daddy Yankee"],
-["Ay, vamos, ay, vamos…","a pegarnos un poquito más","Ay vamos","J Balvin"],
-["Dime si con él te pasa…","lo que te pasa conmigo","Travesuras","Nicky Jam"],
-["Y nos fuimos en una, empezamo' a la una…","y con la nota rápida…","Columbia","Quevedo"],
-["Quiero que sepas que no te he olvida'o…","que me he compra'o un vestido","Madrid City","Ana Mena"],
-["Por eso esperaba con la carita empapada…","a que llegaras con rosas","Rosas","La Oreja de Van Gogh"],
-["Soldadito marinero, conociste a una sirena…","de esas que dicen te quiero si ven la cartera llena","Soldadito marinero","Fito & Fitipaldis"],
-["Aserejé, ja, de je, de jebe…","tu de jebere seibiunouva","Aserejé","Las Ketchup"],
-["Yo quiero bailar toda la noche…","baila, baila, bailando va","Yo quiero bailar","Sonia y Selena"],
-["En la Puerta del Sol, como el año que fue…","otra vez el champán y las uvas","Un año más","Mecano"],
-["Voy caminando por la vida, sin pausa pero sin prisa…","procurando no hacer ruido, vestido con una sonrisa","Caminando por la vida","Melendi"],
-["Ella es callaíta, pero pa'l sexo es atrevida…","yo sé, marihuana y bebida","Callaita","Bad Bunny"],
-["Baby, ¿qué más? Hace rato que no sé nada de ti…","estaba con alguien, pero ya estoy free","Provenza","Karol G"],
-["La que te dijo que un vacío se llena con otra persona…","te miente","TQG","Karol G y Shakira"],
-["Perdón, ya cogí otro avión, aquí no vuelvo, no te quiero ver…","llora, pero no me llames","BZRP Music Sessions #53","Shakira"],
-["Baby, no me llames, que yo estoy ocupá'…","olvidando tus males","Despechá","Rosalía"],
-["Dios nos libre del dinero…","volverme viral","Con altura","Rosalía y J Balvin"],
-["Hoy se bebe, hoy se gasta…","hoy se fuma como un rasta","Pepas","Farruko"],
-["A mí me gustan mayores…","de esos que llaman señores","Mayores","Becky G"],
-["Tengo la camisa negra porque negra tengo el alma…","yo por ti perdí la calma","La camisa negra","Juanes"],
-["Voy a reír, voy a bailar, vivir mi vida…","la la la la","Vivir mi vida","Marc Anthony"],
-["La mano arriba, cintura sola…","da media vuelta, danza kuduro","Danza Kuduro","Don Omar"],
-["Me gustan los aviones, me gustas tú…","me gusta viajar, me gustas tú","Me gustas tú","Manu Chao"],
-["Pensé que era un buen momento, por fin se hacía realidad…","todo lo que un día soñé","20 de enero","La Oreja de Van Gogh"],
-["Entre las dudas y el azar…","se cuela un rayo de sol","Princesas","Pereza"],
-["La gente me señala, me apunta con el dedo…","susurra a mis espaldas y a mí me importa un bledo","A quién le importa","Alaska y Dinarama"],
-["Sobreviviré, buscaré un hogar…","entre los escombros de mi soledad","Sobreviviré","Mónica Naranjo"],
-["Ande, ande, ande, la Marimorena, ande, ande, ande…","que es la Nochebuena","La Marimorena","Villancico popular"],
-["Campana sobre campana, y sobre campana una…","asómate a la ventana, verás al Niño en la cuna","Campana sobre campana","Villancico popular"],
-["Alegría, alegría, alegría…","que ha nacido Dios","Alegría que ha nacido Dios","Villancico popular"]
-];
-
 /* --- v13: más minijuegos en persona, para todos los grupos --- */
 LEVELS[0].cards.push(
 ["MINIJUEGO","Sin decir sí ni no: {a} te hace preguntas durante 15 segundos. Si dices sí o no, bebes 2 tragos.",2],
@@ -3689,6 +3588,42 @@ COUPLE_LEVELS[0].cards.push(
 COUPLE_LEVELS[1].cards.push(
 ["MINIJUEGO","Duelo de baile pegados: 15 segundos cada uno, mirándoos. El que se ría primero, bebe un chupito flojo.",3],
 ["MINIJUEGO","Aguanta sin besar: 15 segundos pegados, labio contra labio sin tocar. El primero que bese, bebe un chupito flojo.",3]
+);
+
+
+/* v15 — refuerzo donde el mazo era corto: pareja (verdad, retos,
+   ruleta, eventos) y eventos de grupo. Sin canciones. */
+COUPLE_VERDAD.push(
+"¿Qué es lo último que soñaste con {a} y no le has contado? O bebes 2 tragos.",
+"¿En qué momento de hoy has pensado en {a} de forma guarra? O bebes 2 tragos.",
+"¿Qué prenda de {a} te pone más y por qué? O bebes 2 tragos.",
+"¿Cuál es tu recuerdo más guarro con {a} en un sitio donde no debíais? O bebes 2 tragos.",
+"¿Qué es lo que más te gusta que te haga {a} sin que se lo pidas? O bebes 2 tragos.",
+"Si esta noche solo pudierais hacer una cosa, ¿cuál elegirías? O bebes 2 tragos."
+);
+COUPLE_RETO.push(
+["Mírale a {a} a los ojos 15 segundos sin reírte y sin tocarle. Si te ríes, bebe un chupito flojo.",3],
+["Dile a {a} al oído qué quieres que pase cuando lleguéis a casa. O bebe un chupito flojo.",3],
+["Deja que {a} elija dónde te da un beso, si los dos queréis. Si no, bebe un chupito flojo.",3],
+["Actúa cómo le pedirías a {a} que se quede esta noche si acabárais de conoceros. O bebe 2 tragos.",2],
+["Susúrrale a {a} tu fantasía más repetida, con detalle. O bebe un chupito fuerte.",4],
+["Brinda por {a} mirándole a los ojos y di qué te pone de su forma de mirarte. O bebe 2 tragos.",2]
+);
+COUPLE_RULETA.push(
+["Bebe 1 trago y dile a tu pareja qué quieres esta noche, sin rodeos.","self",1],
+["Los dos bebéis 1 trago pegados, sin apartar la mirada.","all",1],
+["Tu pareja bebe 2 tragos. Tú eliges el brindis guarro.","others",2],
+["Reparte 2 tragos: uno para cada uno, y brindáis por lo que viene.","share",2]
+);
+COUPLE_EVENTS.push(
+"Brindis: los dos bebéis 1 trago y os decís qué queréis esta noche, sin «ya veremos».",
+"Regla: hasta el próximo evento, todo se dice pegados, al oído. Quien se separe, bebe 1 trago.",
+"Los dos bebéis 2 tragos y elegid: beso largo o confesión guarra de cada uno."
+);
+EVENTS.push(
+{t:"Regla de la casa: hasta el próximo evento, quien mire el móvil bebe 2 tragos. La mesa manda.", k:"rule", n:0},
+{t:"Brindis general: todos beben 1 trago mirando a quien peor va a acabar la noche.", k:"all", n:1},
+{t:"Quien lea esta carta elige a dos personas: brindan mirándose y beben 2 tragos cada una.", k:"choose", n:2}
 );
 
 /* Sin duplicadas: se limpia cada mazo y los extras de grupo contra su base. */
@@ -3813,7 +3748,6 @@ var ruletaTimer = null, upTimer = null;
 function stopRuleta(){ if(ruletaTimer){ clearInterval(ruletaTimer); ruletaTimer=null; } if(cardEl) cardEl.classList.remove("spinning"); busy=false; }
 var current = null; /* carta actual */
 var decks = {}, lastIdx = {};
-var cancionDraws = 0; /* cartas del modo canción: Los peces entra cada 8 */
 
 function shuffled(n){ var a=[],i,j,t; for(i=0;i<n;i++)a.push(i); for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;} return a; }
 function deckFor(key, size){
@@ -3896,7 +3830,6 @@ var ICONS = {
   pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.8 3.6a2.1 2.1 0 0 1 3 3L8.5 17.9 4 19.5l1.6-4.5z"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M15.5 5.4a3.5 3.5 0 0 1 0 6.2M17.8 14.2A6.2 6.2 0 0 1 21.2 20"/></svg>',
   beer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h11V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20z"/><path d="M16.5 11h2.2a2.8 2.8 0 0 1 0 5.6h-2.2"/><path d="M5.5 8.5a2.6 2.6 0 0 1 .6-5.1 3.4 3.4 0 0 1 6-1.2 3 3 0 0 1 4.4 2.4 2.4 2.4 0 0 1 0 3.9"/></svg>',
-  music:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5V5l12-2.5V16"/><circle cx="6" cy="18.5" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
   cocktail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h17L12 13z"/><path d="M12 13v7M7.5 20.5h9"/><path d="M16.5 4.5 19 2"/></svg>'
 };
 function icon(name){ return ICONS[name] || ICONS.flame; }
@@ -4005,7 +3938,6 @@ function renderModes(){
     if(m.id==="paranoia") meta = (adaptPool(PARANOIA).length+GROUP_PARANOIA_EXTRA[groupType].length)+" preguntas";
     if(m.id==="patata") meta = (PATATA.length+GROUP_PATATA_EXTRA[groupType].length)+" categorías · 10 s";
     if(m.id==="minijuegos") meta = minijuegosPool().length+" minijuegos en persona";
-    if(m.id==="cancion") meta = (CANCIONES.length+SIGUE.length)+" cartas cantando · 10-15 s";
     var b=document.createElement("button");
     b.type="button"; b.className="mode"+(m.featured?" featured":m.big?" big":"");
     b.innerHTML = '<span class="m-ico" aria-hidden="true">'+icon(m.ico)+'</span>' +
@@ -4035,17 +3967,25 @@ function renderLevels(){
     grid.appendChild(b);
   });
 }
+/* Color por audiencia; en Basto, rojo fuego con el acento de la audiencia. */
+var PALETTES = {
+  mixto:  { heat:"#8b3dff", heat2:"#ff2e88" },
+  chicos: { heat:"#2e7bff", heat2:"#00c2ff" },
+  chicas: { heat:"#ff2e7e", heat2:"#ff8a3d" },
+  pareja: { heat:"#e0115f", heat2:"#ff7a9e" }
+};
 function applyHeat(){
-  var heat = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat : "#8b3dff";
-  var heat2 = (mode==="filtros"||mode==="pareja") ? activeLevels()[level].heat2 : "#ff2e88";
-  if(mode==="ruleta"){ heat="#ff3131"; heat2="#ffb01a"; }
-  if(mode==="duelo"){ heat="#ff2e63"; heat2="#ff7a1a"; }
-  if(mode==="cancion"){ heat="#8b3dff"; heat2="#ff2e88"; }
-  if(mode==="minijuegos"){ heat="#ff2e63"; heat2="#8b3dff"; }
-  document.documentElement.style.setProperty("--heat", heat);
-  document.documentElement.style.setProperty("--heat2", heat2);
+  var p = PALETTES[groupType] || PALETTES.mixto;
+  var inLevels = (mode==="filtros"||mode==="pareja") && !gameView.classList.contains("hidden");
+  var basto = inLevels && level>=1;
+  var root = document.documentElement.style;
+  root.setProperty("--heat", basto ? "#ff0d33" : p.heat);
+  root.setProperty("--heat2", p.heat2);
+  root.setProperty("--aud", p.heat);
+  root.setProperty("--aud2", p.heat2);
+  document.body.dataset.group = groupType;
   document.body.dataset.mode = mode;
-  if(mode==="filtros"||mode==="pareja") document.body.dataset.level = level;
+  if(inLevels) document.body.dataset.level = level;
   else document.body.removeAttribute("data-level");
 }
 function minijuegosPool(){
@@ -4066,9 +4006,9 @@ function startMode(id){
                     "pareja-preguntas":"preguntas","pareja-retos":"retos",
                     "pareja-minijuegos":"minijuegos"};
   if(sectionIds[id]){ coupleSection = sectionIds[id]; id = "pareja"; }
-  if(coupleMode && ["pareja","nunca","ruleta","cancion","custom"].indexOf(id)<0) id="pareja";
+  if(coupleMode && ["pareja","nunca","ruleta","custom"].indexOf(id)<0) id="pareja";
   if(!coupleMode && id==="pareja") id="filtros";
-  mode=id; drawn=0; cancionDraws=0; current=null; stopPatata(); stopCardTimer(); stopRuleta();
+  mode=id; drawn=0; current=null; stopPatata(); stopCardTimer(); stopRuleta();
   if(id==="filtros"||id==="pareja") level = 0;
   homeView.classList.add("hidden"); gameView.classList.remove("hidden");
   window.scrollTo(0,0);
@@ -4080,14 +4020,10 @@ function startMode(id){
 }
 function goHome(){
   stopPatata(); stopCardTimer(); stopRuleta(); hideBasto(); busy=false;
-  document.body.removeAttribute("data-level");
-  document.body.removeAttribute("data-mode");
-  document.documentElement.style.removeProperty("--heat");
-  document.documentElement.style.removeProperty("--heat2");
   if(upTimer){ clearTimeout(upTimer); upTimer=null; }
   gameView.classList.add("hidden"); homeView.classList.remove("hidden");
   window.scrollTo(0,0);
-  renderPlayers(); renderModes();
+  applyHeat(); renderPlayers(); renderModes();
 }
 
 /* ================= CARTA ================= */
@@ -4213,13 +4149,9 @@ function drawEvent(){
   drawn++;
   if(coupleMode){
     var t = fillGender(COUPLE_EVENTS[deckFor("cpeventos", COUPLE_EVENTS.length)]);
-    var isPeces = t.indexOf("Los peces en el río")===0;
-    setCard({ eyebrow:isPeces?"Villancico de beber":"Evento", who:isPeces?"Los dos a cantar":"¡Alto!",
-      cat:isPeces?"Los peces en el río":"Evento", text:t,
-      instruction:isPeces ? "Cantadla <b>los dos</b>. <b>Cada «beben», los dos bebéis "+drinkLabel(1)+"</b> sin parar de cantar."
-                          : "Ahora mismo, entre vosotros dos. <b>Sin negociar.</b>",
-      pill:isPeces ? "Cada «beben» = "+drinkLabel(1)+" para los dos" : "Entre los dos, ahora",
-      timerSecs:isPeces?30:0 });
+    setCard({ eyebrow:"Evento", who:"¡Alto!", cat:"Evento", text:t,
+      instruction:"Ahora mismo, entre vosotros dos. <b>Sin negociar.</b>",
+      pill:"Entre los dos, ahora" });
     deckInfo.textContent = drawn+" cartas";
     doFlash(); sfxLevel(); buzz([40,40,80]);
     return;
@@ -4238,12 +4170,6 @@ function drawEvent(){
     turn=0; o.pill="Nuevo orden"; renderScoreStrip();
   }
   else if(ev.k==="choose"){ o.pill="La víctima bebe "+drinkLabel(ev.n); }
-  else if(ev.k==="peces"){
-    o.eyebrow="Villancico de beber"; o.who="Todos a cantar"; o.cat="Los peces en el río";
-    o.instruction="Cantadla <b>entre todos</b>, una vuelta al estribillo y basta. <b>Cada «beben», todo el mundo bebe "+drinkLabel(1)+"</b> sin parar de cantar.";
-    o.pill="Cada «beben» = "+drinkLabel(1)+" para todos";
-    o.timerSecs=30;
-  }
   setCard(o);
   deckInfo.textContent = drawn+" cartas";
   doFlash(); sfxLevel(); buzz([40,40,80]);
@@ -4251,6 +4177,7 @@ function drawEvent(){
 }
 function drawCard(advance){
   if(busy) return;
+  applyHeat();
   stopPatata(); stopCardTimer();
   var every = 6;
   if(advance && drawn>0 && (drawn+1)%every===0 && ["ruleta","patata"].indexOf(mode)<0){
@@ -4457,97 +4384,6 @@ function drawCard(advance){
       pill:"Quien pierda bebe "+drinkLabel(mjAmt)
     });
     deckInfo.textContent = "Quedan "+deckLeft(poolKey("minijuegos"));
-  }
-  else if(mode==="cancion"){
-    /* Los peces en el río entra fijo cada pocas cartas: se canta
-       entre todos y cada «beben» bebe todo el mundo. Sin audio:
-       el ritmo de este villancico lo sabe toda la mesa. */
-    cancionDraws++;
-    if(cancionDraws%8===4){
-      setCard({
-        eyebrow:"Villancico de beber", who:"Todos a cantar", cat:"Los peces en el río",
-        text:"«Pero mira cómo beben… Beben y beben y vuelven a beber…»",
-        instruction:"Cantadla <b>entre todos</b>, con palmas si hace falta. <b>Cada vez que salga «beben», todo el mundo bebe "+drinkLabel(1)+"</b> sin parar de cantar. Una vuelta al estribillo y basta. Quien se salte un trago o se pierda, bebe "+drinkLabel(2)+" extra al acabar.",
-        pill:"Cada «beben» = "+drinkLabel(1)+" para todos",
-        timerSecs:30
-      });
-      deckInfo.textContent = "Villancico · a cantar";
-    } else {
-    var totalSongs = CANCIONES.length + SIGUE.length;
-    var songIdx = deckFor(poolKey("cancion"), totalSongs);
-    var isSigue = songIdx >= CANCIONES.length;
-    var song = isSigue ? SIGUE[songIdx - CANCIONES.length] : CANCIONES[songIdx];
-    var stage = 0;
-    if(isSigue){
-      /* Sigue la letra: cantar con ritmo, parar antes del gancho
-         y 10 segundos para que la mesa cante cómo sigue. Capas:
-         empieza el tiempo → pista (qué canción es) → cómo sigue. */
-      setCard({
-        eyebrow:"Sigue la letra", who:player, cat:"Sigue la letra · 10 s",
-        text:"«"+song[0]+"»",
-        instruction: coupleMode
-          ? "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo con el ritmo, si lo lees plano no vale</b>. Para donde pone los puntos: <b>"+esc(pname(a))+"</b> tiene 10 segundos para cantar cómo sigue. Si no lo clava, bebe "+drinkLabel(2)+"."
-          : "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo con el ritmo, si lo lees plano no vale</b>. Para donde pone los puntos: los demás tenéis 10 segundos para cantar cómo sigue. Si nadie lo clava, bebéis todos menos "+esc(player)+" "+drinkLabel(2)+".",
-        pill: coupleMode ? "Si "+pname(a)+" no sigue, bebe "+drinkLabel(2)
-                         : "Si nadie sigue, beben los demás "+drinkLabel(2),
-        timerSecs:10,
-        extraLabel:"He parado · empieza el tiempo",
-        extraFn:function(){
-          stage++;
-          if(stage===1){
-            runCardTimer(10);
-            wdExtra.textContent = "Pista: qué canción es";
-            buzz(20);
-          } else if(stage===2){
-            instrEl.innerHTML = waterize("Es <b>«"+esc(song[2])+"»</b> de <b>"+esc(song[3])+"</b>. Venga, cantad cómo sigue antes de que acabe el tiempo.");
-            wdExtra.textContent = "Ver cómo sigue";
-            buzz(15);
-          } else {
-            stopCardTimer();
-            timerEl.className="timer"; timerEl.textContent="";
-            instrEl.innerHTML = waterize("Seguía: <b>«…"+esc(song[1])+"»</b> — «"+esc(song[2])+"» de "+esc(song[3])+". "+
-              (coupleMode ? "Si "+esc(pname(a))+" no lo ha cantado, bebe "+drinkLabel(2)+"."
-                          : "Quien no lo haya cantado, bebe "+drinkLabel(2)+"."));
-            wdExtra.classList.add("hidden"); whoDrinks.classList.add("hidden");
-            buzz([30,30,60]);
-          }
-        }
-      });
-    } else {
-      /* Adivina: gancho cantado o tarareado, nunca leído plano.
-         Capas: pista (inicial del artista) → respuesta. */
-      setCard({
-        eyebrow:"Adivina la canción", who:player, cat:"Adivina · 15 segundos",
-        text:"«"+song[0]+"»",
-        instruction: coupleMode
-          ? "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo o tararéalo con el ritmo, si lo lees plano no vale</b>. <b>"+esc(pname(a))+"</b>: título o artista en 15 segundos. Si no acierta, bebe "+drinkLabel(2)+"."
-          : "<b>"+esc(player)+"</b>, cógete el móvil tú solo y <b>cántalo o tararéalo con el ritmo, si lo lees plano no vale</b>. Los demás: título o artista en 15 segundos. Si nadie acierta, bebéis todos menos "+esc(player)+" "+drinkLabel(2)+".",
-        pill: coupleMode ? "Si no acierta "+pname(a)+", bebe "+drinkLabel(2)
-                         : "Si nadie acierta, beben los demás "+drinkLabel(2),
-        timerSecs:15, autoTimer:true,
-        extraLabel:"Pista",
-        extraFn:function(){
-          stage++;
-          if(stage===1){
-            instrEl.innerHTML = waterize(song[2]==="Villancico popular"
-              ? "Pista: es un <b>villancico</b> de toda la vida. Seguid cantándolo, que el tiempo corre."
-              : "Pista: el artista empieza por <b>"+esc(song[2].charAt(0))+"</b>. Seguid cantándola, que el tiempo corre.");
-            wdExtra.textContent = "Ver respuesta";
-            buzz(15);
-          } else {
-            stopCardTimer();
-            timerEl.className="timer"; timerEl.textContent="";
-            instrEl.innerHTML = waterize("Era <b>«"+esc(song[1])+"»</b> de <b>"+esc(song[2])+"</b>. "+
-              (coupleMode ? "Si "+esc(pname(a))+" no la ha dicho, bebe "+drinkLabel(2)+"."
-                          : "Quien no la haya dicho, bebe "+drinkLabel(2)+"."));
-            wdExtra.classList.add("hidden"); whoDrinks.classList.add("hidden");
-            buzz([30,30,60]);
-          }
-        }
-      });
-    }
-    deckInfo.textContent = "Quedan "+deckLeft(poolKey("cancion"));
-    }
   }
   else if(mode==="ruleta"){
     spinRuleta();
@@ -4826,9 +4662,9 @@ function setGroup(id){
   coupleMode = id==="pareja";
   if(coupleMode!==wasCouple) players = coupleMode ? couplePlayers : groupPlayers;
   turn = 0; drawn = 0; current = null; decks = {}; lastIdx = {};
-  if(coupleMode && ["pareja","nunca","ruleta","cancion","custom"].indexOf(mode)<0) mode="pareja";
+  if(coupleMode && ["pareja","nunca","ruleta","custom"].indexOf(mode)<0) mode="pareja";
   if(!coupleMode && mode==="pareja") mode="filtros";
-  renderPickers(); renderPlayers(); renderModes(); renderScoreStrip();
+  applyHeat(); renderPickers(); renderPlayers(); renderModes(); renderScoreStrip();
   var g = GROUPS.filter(function(x){ return x.id===id; })[0];
   showToast("<span>"+esc(g.name)+"</span>", coupleMode ? "Solo vosotros dos." : "", 1000);
 }
@@ -4836,7 +4672,7 @@ function renderPickers(){
   var box=$("contextSeg"); box.innerHTML="";
   GROUPS.forEach(function(g){
     var b=document.createElement("button");
-    b.type="button";
+    b.type="button"; b.dataset.group=g.id;
     b.innerHTML = '<span class="g-ico" aria-hidden="true">'+icon(g.ico)+"</span>"+esc(g.name) + "<small>"+esc(g.desc)+"</small>";
     b.className = groupType===g.id ? "active" : "";
     b.setAttribute("aria-pressed", groupType===g.id?"true":"false");
